@@ -174,12 +174,40 @@ elements; from `s5` the step doubles to two units so large gutters don't multipl
 
 ## Radius — "pills press, tiles read"
 
-| Token | Value | Used by |
-|---|---|---|
-| `--r-s` | 0.875rem (14px) | icon chips/tiles, inputs/textareas, thumbnails, the advice banner |
-| `--r-m` | 1.25rem (20px) | cards, the FAB |
-| `--r-l` | 2rem (32px) | the hero, dialogs/bottom sheets, the empty state |
-| `--r-full` | 999px | buttons, tags, the tab bar, the segmented control, meter tracks, the toast |
+Two shape languages, not one dial: a pill (`--r-full`) always means "press here" and stays a full
+capsule regardless of anything below — scaling it would blur the one distinction this system leans
+on hardest. A tile's roundness, by contrast, is one dial every tile shares.
+
+### The tile ladder
+
+`--r-1` through `--r-8` is the full scale a tile's corner radius is drawn from — a stated ladder, not
+hand-picked per component, the same discipline the type and spacing scales already follow. The three
+names every component in this document already uses (`--r-s`, `--r-m`, `--r-l`) are kept as aliases
+onto specific steps, so nothing elsewhere changes; reach for a raw `--r-N` directly only when a new
+component needs a size the three names don't cover.
+
+| Token | Value | Alias | Used by |
+|---|---|---|---|
+| `--r-1` | 0 | | square — an exceptional, deliberate choice, never a default |
+| `--r-2` | 4px | | barely rounded |
+| `--r-3` | 8px | | subtle |
+| `--r-4` | 14px | `--r-s` | icon chips/tiles, inputs/textareas, thumbnails, the advice banner |
+| `--r-5` | 20px | `--r-m` | cards, the FAB |
+| `--r-6` | 28px | | between a card and the hero |
+| `--r-7` | 32px | `--r-l` | the hero, dialogs/bottom sheets, the empty state |
+| `--r-8` | 44px | | a larger hero/decorative variant |
+| `--r-full` | 999px | | buttons, tags, the tab bar, the segmented control, meter tracks, the toast |
+
+### Roundness as a live setting
+
+Every step above is actually `calc(base × var(--radius-scale))` (`--r-1`'s base is 0, so it stays
+square at any scale). `--radius-scale` defaults to `1` — today's values, unchanged — and a project can
+override it live with `html[data-radius="1".."8"]`, the same mechanism `data-theme`/`data-nav` already
+use: no JavaScript beyond setting the attribute, and every tile in the system gets sharper or rounder
+together, instantly. `"5"` is the normal amount (one step past dead centre); `"1"` flattens every tile
+to a square, `"8"` nearly doubles today's roundness. This is a tool for a project to pick a house style
+(or offer as a person's own preference, the same way Appearance does for light/dark) — not something
+this document's own components switch between themselves.
 
 ## Elevation
 

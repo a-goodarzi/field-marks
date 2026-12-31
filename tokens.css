@@ -72,13 +72,31 @@
 
   /* ---- Shape: pills press, tiles read ----
      Anything you tap that behaves like a single control (buttons, tags, the segmented control, the
-     tab bar, meters) is a full pill — the "press here" shape. Anything you read as a surface (cards,
-     chips, dialogs) is a squared, confidently-rounded tile — the "look here" shape. Two shapes, used
-     consistently, instead of rounding everything the same amount. */
-  --r-s: 0.875rem;  /* 14px · chips, inputs, thumbnails */
-  --r-m: 1.25rem;   /* 20px · cards */
-  --r-l: 2rem;      /* 32px · hero, dialogs/sheets, empty state */
-  --r-full: 999px;  /* pills: buttons, tags, tab bar, segmented, meters */
+     tab bar, meters) is a full pill — the "press here" shape, and stays one regardless of the
+     roundness level below: it's a distinct shape language, not a point on a roundness dial. Anything
+     you read as a surface (cards, chips, dialogs) is a squared, tile that gets rounder or sharper
+     together as one dial — the "look here" shape. Two shapes, used consistently, instead of rounding
+     everything the same amount.
+
+     --r-1…--r-8 is the full tile ladder, scaled together by --radius-scale (below) so a project can
+     dial the whole system sharper or rounder with one live setting (html[data-radius], same mechanism
+     as html[data-theme]) instead of hand-picking eight new values. --r-s/--r-m/--r-l are the existing
+     semantic names every component already uses — kept as aliases onto specific steps, so nothing
+     elsewhere needs to change; a new component can reach for a raw --r-N step directly instead for
+     finer control than the three semantic names offer. */
+  --radius-scale: 1;
+  --r-1: 0;                                    /* square: an exceptional, deliberate choice */
+  --r-2: calc(0.25rem * var(--radius-scale));   /* 4px  · barely rounded */
+  --r-3: calc(0.5rem  * var(--radius-scale));   /* 8px  · subtle */
+  --r-4: calc(0.875rem * var(--radius-scale));  /* 14px · = --r-s: chips, inputs, thumbnails */
+  --r-5: calc(1.25rem * var(--radius-scale));   /* 20px · = --r-m: cards */
+  --r-6: calc(1.75rem * var(--radius-scale));   /* 28px · between m and l */
+  --r-7: calc(2rem   * var(--radius-scale));    /* 32px · = --r-l: hero, dialogs/sheets, empty state */
+  --r-8: calc(2.75rem * var(--radius-scale));   /* 44px · a bigger hero/decorative variant */
+  --r-s: var(--r-4);
+  --r-m: var(--r-5);
+  --r-l: var(--r-7);
+  --r-full: 999px;  /* pills: buttons, tags, tab bar, segmented, meters — never scaled, see above */
 
   /* ---- Elevation: warm ink shadows, never pure black ----
      Shadow colour is drawn from the same warm ink hue as --text, not neutral black, so elevation
@@ -107,6 +125,18 @@
    leaving color-scheme: light dark above to follow the OS as normal */
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
+
+/* a project's or person's roundness choice; no attribute = --radius-scale: 1 above, today's look.
+   8 presets, same spacing as the --r-1…--r-8 ladder's own steps so "5" reads as "the normal amount,
+   one step past the middle" rather than an arbitrary number. */
+html[data-radius="1"] { --radius-scale: 0; }
+html[data-radius="2"] { --radius-scale: 0.3; }
+html[data-radius="3"] { --radius-scale: 0.6; }
+html[data-radius="4"] { --radius-scale: 0.85; }
+html[data-radius="5"] { --radius-scale: 1; }
+html[data-radius="6"] { --radius-scale: 1.25; }
+html[data-radius="7"] { --radius-scale: 1.5; }
+html[data-radius="8"] { --radius-scale: 1.85; }
 
 /* Farsi has its own two voices: Vazirmatn for sentences, Estedad for numbers and titles. */
 html[lang="fa"] { --font: "Vazirmatn", system-ui, sans-serif; --font-display: "Estedad", "Vazirmatn", system-ui, sans-serif; }
