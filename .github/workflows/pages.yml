@@ -24,8 +24,7 @@ jobs:
     env:
       # This repo uses GitHub's experimental SHA-256 object format; actions/checkout's default git
       # init otherwise defaults to SHA-1 and then fails to resolve the triggering commit against the
-      # SHA-256 remote ("couldn't find remote ref <64-char sha>"). Testing whether this is enough —
-      # if it isn't, the repo itself needs recreating as a standard SHA-1 repo instead.
+      # SHA-256 remote ("couldn't find remote ref <64-char sha>") on every push-triggered run.
       GIT_DEFAULT_HASH: sha256
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +37,7 @@ jobs:
       - run: |
           mkdir _site
           cp index.html tokens.css style.css _site/
-          cp -r demo vendor _site/
+          cp -r vendor _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -14,7 +14,7 @@ numerals, instrument dials, a label printed once and never restyled. Two decisio
 instead of defaulting to the generic "Inter + indigo-500 on white" look:
 
 1. **Numbers and titles get a different, louder voice than sentences.** A tall, geometric display
-   face (Bricolage Grotesque, set at weight 800) sets every big figure and every title. Body
+   face (Bricolage Grotesque, set at a heavy weight) sets every big figure and every title. Body
    text is the plain, friendly Figtree. The contrast between the two is the
    whole point: every standout number reads like it's being called out, every sentence around it
    reads like someone talking to you.
@@ -38,7 +38,7 @@ rounding every corner the same amount.
   — there is no manual toggle and none of this needs JavaScript.
 - `style.css` — every reusable component, built only from the tokens above.
 - `vendor/` — fonts and icons, self-hosted in the shipped package, no CDN, no internet needed at
-  runtime: Figtree, Bricolage Grotesque, Vazirmatn and Estedad (all OFL), Phosphor 2.1.2 (MIT). The
+  runtime: Figtree, Bricolage Grotesque, Vazirmatn and Estedad (all OFL), Phosphor icons (MIT). The
   files themselves aren't kept in this repo's git history — `scripts/build-fonts.mjs` pulls them from
   their own npm packages at build time (see README.md § Licenses); a published release already has
   them baked in, so a project installing this package needs no build step of its own.
@@ -213,9 +213,9 @@ unchanged).
 
 ## Iconography
 
-Phosphor 2.1.2, outline `<i class="ph ph-name">` / filled `<i class="phf ph-name">` (active tab, icon
-chips) — unchanged mechanism, `icons.css` still lists only the icons actually used, with the code to
-add a new one from phosphoricons.com documented at the top of that file.
+Phosphor, outline `<i class="ph ph-name">` / filled `<i class="phf ph-name">` (active tab, icon
+chips). `vendor/icons.css` is generated at build time from the full Phosphor set (see `scripts/
+build-fonts.mjs`) — every icon the font ships is available under this naming, nothing to add by hand.
 
 Icon sizing is its own small scale (glyphs aren't text, so they don't sit on the type scale):
 
@@ -473,5 +473,5 @@ Anything a person may want to say uses the one voice sheet (`openSay(date, ask)`
 send, with the text box under it. Do not build a second recorder. Hands-free in a workout is the exception: it listens
 on and off by itself (handsfree.js). The speech model of the chosen language is fetched ahead.
 
-`icon()` and `ph` use the outline font, `chip()` and `phf` the filled one: a new icon needs its line in
-`vendor/icons.css` for each style it is used in.
+`icon()` and `ph` use the outline font, `chip()` and `phf` the filled one — any icon in Phosphor's set
+works under either class without adding anything to `vendor/icons.css`.
