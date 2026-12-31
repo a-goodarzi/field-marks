@@ -4,6 +4,14 @@ All notable changes to this design system are listed here. An agent updating a p
 `field-marks` should read every entry between the project's current version and the new one before
 writing any UI — a token's value, a component's markup, or a stated rule may have changed.
 
+## Unreleased
+
+- `tokens.css`: 4 more accent themes — `navy` (a third deliberately-tuned exception, the conventional
+  darker/richer "enterprise" read, distinct from `slate`'s pale quiet and `indigo`'s vivid blue-purple
+  despite a similar hue), `plum`, `gold`, `crimson` (mechanical, filling the remaining open gaps on the
+  hue wheel). 12 themes total (11 named + the Ember default). DESIGN.md and the site demo updated to
+  match.
+
 ## 1.0.0 — 2026-12-31
 
 Initial release, extracted from the Body app's production design system.

@@ -119,11 +119,13 @@ inconsistency the Home/Workouts/Medicine pass left behind.
 ### Accent themes
 
 Ember (hue 29) is the default brand hue — the one colour used for action, the current/record marker,
-and the FAB/hero gradient. A project can swap it for one of seven alternates, live, with one attribute:
+and the FAB/hero gradient. A project can swap it for one of eleven alternates, live, with one
+attribute:
 
 ```html
 <html data-accent="ocean">
-<!-- or "forest", "violet", "rose", "teal", "indigo", "slate"; no attribute = Ember -->
+<!-- or "forest", "teal", "violet", "indigo", "rose", "slate", "navy", "plum", "gold", "crimson";
+     no attribute = Ember -->
 ```
 
 Same mechanism as `data-theme`/`data-nav`/`data-radius` — no JavaScript beyond setting it, and nothing
@@ -140,15 +142,23 @@ and every neutral stays exactly as `:root` defines it, only `--brand`/`--brand-1
 | `violet` | 290 | purple |
 | `indigo` | 265 | blue-purple, between ocean and violet |
 | `rose` | 350 | pink-red |
-| `slate` | 250 | deliberately quiet (chroma 0.04–0.06, not 0.19) — not a safety constraint like `ocean`, just a project that wants "action" to read as quiet confidence rather than energy, e.g. an enterprise/productivity tool where Ember's full chroma everywhere would feel too loud |
+| `slate` | 250 | deliberately quiet (chroma 0.04–0.06, not 0.19) — not a safety constraint like `ocean`, just a project that wants "action" to read as quiet confidence rather than energy, e.g. a productivity tool where Ember's full chroma everywhere would feel too loud |
+| `navy` | 258 | deliberately darker and richer, not quiet like `slate` or vivid like `indigo` (chroma ~0.11–0.13, lightness ~0.38–0.68 — notably lower than every other theme) — the conventional **enterprise** read: a navy suit, not a pastel or a vivid brand colour, conservative and trustworthy rather than energetic or calm |
+| `plum` | 325 | magenta-purple, between rose and violet |
+| `gold` | 50 | warm amber-gold, between Ember and the `--amber` signal hue |
+| `crimson` | 10 | deep red, between `rose` and Ember |
 
-`forest`/`violet`/`rose`/`teal`/`indigo` follow Ember's own derivation exactly — `--brand-1` is
-hue+11, `--brand-2` is hue−11, `--gradient-strong`'s stops are hue+4/hue−13, same chroma and lightness
-bands — so adding another full-strength accent later is a one-line hue choice, not a hand-tuned
-exception. `ocean` and `slate` are the two deliberate departures, each for the stated reason above —
-pick a new theme's chroma mechanically unless it has an equally concrete reason not to. Hues are
-spaced around the wheel deliberately (29/150/185/220–235/250/265/290/350), never within ~25° of each
-other or of a signal hue, so no two themes — or a theme and a signal colour — read as the same colour.
+`forest`/`teal`/`violet`/`indigo`/`rose`/`plum`/`gold`/`crimson` follow Ember's own derivation exactly
+— `--brand-1` is hue+11, `--brand-2` is hue−11, `--gradient-strong`'s stops are hue+4/hue−13, same
+chroma and lightness bands — so adding another full-strength accent later is a one-line hue choice,
+not a hand-tuned exception. `ocean`, `slate` and `navy` are the three deliberate departures, each for
+the stated reason above — pick a new theme's chroma mechanically unless it has an equally concrete
+reason not to. Hues are spaced around the wheel deliberately (10/29/50/150/185/220–235/250/258/265/
+290/300/325/350), never within ~15–25° of each other or of a signal hue, so no two themes — or a
+theme and a signal colour — read as the same colour; where two themes do sit close in hue (`slate`/
+`navy`/`indigo` all in the 250–265 range), they're differentiated by chroma and lightness instead,
+the same way `ocean` already differs from `--blue` by being quieter rather than by a very different
+hue.
 
 **Only the accent moves.** A theme never touches a signal colour's meaning (weight stays Azure,
 medicine stays Moss, and so on) — it would undermine "colour alone tells you what kind of thing
