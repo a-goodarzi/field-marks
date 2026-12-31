@@ -347,8 +347,22 @@ server so it follows the person to another device.
 tile, since it's the single most important target on the screen and a tile reads "press me" even
 more than a pill at this size), `--gradient`, `--shadow-brand`. Active: `scale(0.9)` via `--ease-snap`.
 
-**`.tabs`** — bottom bar (sidebar ≥ 60rem); active icon gets `--brand-soft` background, `--brand`
-colour, transition over `--dur-1`. The sidebar wordmark (`.logo`) sets "Body" in `--font-display`.
+**`.tabs`** — bottom bar (sidebar ≥ 60rem) by default; active icon gets `--brand-soft` background,
+`--brand` colour, transition over `--dur-1`. The sidebar wordmark (`.logo`) sets the app's name in
+`--font-display`.
+
+A person can override the default placement, or ask for a floating look, from Profile → Menu
+(see "Read at a glance" below); both are plain attributes on `<html>`, so nothing about `.tabs`
+itself needs to change to support them:
+
+- `html[data-nav="top"|"left"|"right"]` forces that placement regardless of viewport width — the
+  icon-only sidebar styling (`left`/`right`) or the full-width top bar, instead of the default
+  responsive switch. `.logo` is hidden in all three (there's no room for a wordmark at this size).
+- `html[data-float]` turns `.tabs` into a see-through, icon-only capsule (`--r-full`, blurred
+  translucent `--surface`) floating above the content near the bottom edge, labels still present for
+  screen readers only (`font-size: 0`) — "classic bar or floating capsule" is the only choice offered
+  as a "look," never combined with a side placement (`data-nav="left"|"right"`).
+- Both attributes compose with `.fab`'s position so it never overlaps a non-bottom nav.
 
 **`.meter`** — `--r-full` track (`--surface-2`), fill transitions `width` over `--dur-2` with
 `--ease-linear` (continuous, measured — not a snap). `.over`: `--brand`. Tone modifiers follow the
