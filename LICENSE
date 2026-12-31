@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+---
+
+The fonts and icons in vendor/ are not stored in this repo — they're pulled at build time from their
+own npm packages (see package.json devDependencies and scripts/build-fonts.mjs) and keep those
+packages' own licenses: Figtree, Bricolage Grotesque, Vazirmatn and Estedad are SIL Open Font
+License (via @fontsource-variable/*, https://fontsource.org), Phosphor Icons are MIT
+(@phosphor-icons/web, https://phosphoricons.com). See README.md § Licenses for the exact packages
+and links.

@@ -1,0 +1,477 @@
+# Field Marks design system
+
+This replaces ad hoc, one-off styling outright. Nothing here is a one-off pick: every colour,
+size and motion value is a step on a stated scale, defined once in `tokens.css`, and every component
+below is built only from those tokens. Build a brand-new component from this document alone and it
+will automatically match.
+
+## Identity
+
+Built for apps read in short, decisive glances rather than browsed at length — a number checked
+mid-task, a word drilled in passing, a stat glanced at and acted on — not a SaaS dashboard. The
+system borrows its confidence from everyday things made purely to be read at a glance: stamped
+numerals, instrument dials, a label printed once and never restyled. Two decisions make it unique
+instead of defaulting to the generic "Inter + indigo-500 on white" look:
+
+1. **Numbers and titles get a different, louder voice than sentences.** A tall, geometric display
+   face (Bricolage Grotesque, set at weight 800) sets every big figure and every title. Body
+   text is the plain, friendly Figtree. The contrast between the two is the
+   whole point: every standout number reads like it's being called out, every sentence around it
+   reads like someone talking to you.
+2. **Colour is warm, not cold, and built from one formula.** Every neutral carries a faint warm (28°)
+   tint instead of the cold blue-grey of a generic dashboard. Every accent hue is generated with the
+   same method (`oklch(L C H)`, matched lightness bands between light and dark mode) so the palette
+   reads as one family, not five unrelated brand colours. Two hues — Ember and Volt — are allowed to
+   run hot (higher chroma) because they carry meaning: Ember is "do something", Volt is "something
+   good just happened". Everything else stays quieter on purpose.
+
+Shape follows one rule throughout: **pills press, tiles read.** Anything that behaves like a single
+tap target — buttons, tags, the tab bar, the segmented control, meter tracks — is a full pill, the
+"press here" shape. Anything you read as a surface — cards, chips, dialogs, the empty state — is a
+confidently-rounded square tile, the "look here" shape. Two shapes, used consistently, instead of
+rounding every corner the same amount.
+
+## Files
+
+- `tokens.css` — every colour, type step, spacing step, radius, shadow and motion value.
+  Light and dark follow the device automatically via `color-scheme: light dark` and CSS `light-dark()`
+  — there is no manual toggle and none of this needs JavaScript.
+- `style.css` — every reusable component, built only from the tokens above.
+- `vendor/` — fonts and icons, self-hosted in the shipped package, no CDN, no internet needed at
+  runtime: Figtree, Bricolage Grotesque, Vazirmatn and Estedad (all OFL), Phosphor 2.1.2 (MIT). The
+  files themselves aren't kept in this repo's git history — `scripts/build-fonts.mjs` pulls them from
+  their own npm packages at build time (see README.md § Licenses); a published release already has
+  them baked in, so a project installing this package needs no build step of its own.
+  A consuming app adds its own third-party widgets (date pickers, etc.) and recolours them through
+  these tokens rather than introducing new raw values.
+
+## Colour system
+
+Every colour is `oklch(L C H)` (or, for the near-neutral paper/ink tones, a hex chosen to match —
+see below) inside `light-dark(light, dark)`. Light mode sits lower in lightness for contrast on
+paper; dark mode sits higher for contrast on ink. That single rule governs every colour in the app.
+
+### Neutrals — "paper & ink"
+
+A warm hue (28°, the Ember family) at very low chroma runs through every neutral, so the UI never
+reads as cold steel-and-glass. Given directly as sRGB hex (rather than oklch) so the browser's own
+chrome — `<meta name=theme-color>`, the PWA manifest — can match the app pixel-for-pixel; the hex
+values below *are* the warm-tinted oklch neutrals, just pre-converted.
+
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--bg` | `#f7f4f1` | `#15110d` | page background |
+| `--surface` | `#fffdfb` | `#1f1914` | cards, dialogs, the tab bar |
+| `--surface-2` | `#efe9e3` | `#2a211a` | recessed fields, meter tracks, inactive segments |
+| `--text` | `#1c1712` | `#f7f1ea` | body text |
+| `--text-2` | `#6b6058` | `#a89c8e` | muted text, meta, placeholders |
+| `--line` | `#e6ded5` | `#352b22` | hairline borders between rows |
+
+Contrast: `--text` on `--bg`/`--surface` exceeds 15:1 in both modes; `--text-2` on `--surface` is
+≥ 4.6:1 in both modes — both clear WCAG AA for body text (4.5:1).
+
+### Signal palette — one method, five voices
+
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--brand` | `oklch(57% 0.19 29)` | `oklch(74% 0.16 32)` | Ember — action, current value, the one record marker per screen |
+| `--volt` | `oklch(62% 0.19 122)` | `oklch(84% 0.18 122)` | Volt — reserved for celebration: streaks, PRs, positive deltas |
+| `--blue` | `oklch(52% 0.14 240)` | `oklch(76% 0.12 240)` | Azure — weight & body data |
+| `--green` | `oklch(46% 0.12 155)` | `oklch(72% 0.13 155)` | Moss — medicine, done/success |
+| `--amber` | `oklch(54% 0.15 75)` | `oklch(78% 0.13 75)` | Gold — food, calories, caution |
+| `--violet` | `oklch(52% 0.13 300)` | `oklch(76% 0.12 300)` | Iris — age, history, admin |
+
+Derivation: Ember and Volt (the two "loud" colours) sit at chroma 0.16–0.19. The four supporting
+hues sit at chroma 0.12–0.14 — quieter on purpose, so colour alone tells you what *kind* of thing
+you're looking at (blue chip = a weight row, amber chip = food, etc.) without the UI shouting five
+things at once. Hue angles are spread around the wheel (29°, 75°, 122°, 155°, 240°, 300°) rather
+than clustered, so each stays visually distinct even for colour-vision-deficient users (confirmed
+against a deuteranopia/protanopia simulation: Ember/amber/moss/azure/iris remain separable by
+lightness even when hue is compressed).
+
+- `--brand-soft` / `--volt-soft`: the hue at `L ≈ 93–94%` light / `L ≈ 27–30%` dark, `C ≈ 0.04–0.09`
+  — the tint used behind an icon chip or an active tab.
+- `--brand-1` (`oklch(66% 0.19 40)`) / `--brand-2` (`oklch(53% 0.19 18)`): the two stops of
+  `--gradient`, used only on the FAB.
+- `--gradient-strong` (`oklch(58% 0.19 33) → oklch(44% 0.17 16)`): a deeper pair of the same hue
+  family, used wherever white text or icons sit on top (hero, avatar, primary buttons) — this is the
+  one place the palette is allowed a gradient, and it stays within the Ember hue family rather than
+  reaching for an unrelated second colour.
+
+**`--volt` is used in exactly four places, all genuinely "something good just happened," nowhere
+else:** a habit's streak badge once it reaches 3 days in a row (Home, `habits.js`), the "Best so far"
+badge shown live during a workout once today's set beats the previous best (`workout.js`), the
+"New record" rows in the post-workout summary and the Progress → Trends "Personal records" list
+(`workout.js`, `progress.js`), and the Progress → What-if weight-trend line when the predicted
+change moves the same direction as the goal (`plan.js`). All five reuse the same `.tag.volt` /
+`.chip.volt` tone mechanism (`.volt { --tone: var(--volt); }`) — no new markup pattern, no new
+colour. Nowhere else in the app claims a record, a streak or a trend it hasn't actually computed
+from logged data.
+
+The What-if "on track" badge follows one explicit rule, since "good news" depends on direction: a
+goal of kind `lose` wants a negative predicted weekly change, `gain` or `muscle` want positive, and
+`fit` has no weight direction at all, so it never gets the badge. A change under 0.05 kg/week counts
+as noise, not a direction, and also gets no badge. This is the only place in the app where a goal's
+direction is used to colour a number; it exists because the What-if panel already predicts a weekly
+change from data the person entered, and leaving a goal-aligned prediction in plain text was the one
+inconsistency the Home/Workouts/Medicine pass left behind.
+
+### Documented exceptions (the only colours not drawn from a token)
+
+- Pure white (`#fff`) as text/icon/stroke colour sitting on a gradient or a saturated signal fill
+  (hero, avatar, primary button, FAB icon, the tour spotlight ring) — white is not itself a brand
+  colour, it's the one legible choice on top of one.
+- `.moves img`'s white background — the exercise-diagram artwork is drawn on white paper; themeing it
+  would misrepresent the image.
+- `.body-map .skin` / `.muscle` — anatomical skin/muscle tones. These describe a body, not the UI
+  chrome, and are deliberately left outside the brand palette.
+- `.pill`'s `rgb(0 0 0 / 0.2)` scrim and `#tour-spot`'s full-screen `rgb(0 0 0 / 0.62)` dimmer — both
+  are translucent **darkening overlays**, not surfaces, so they stay pure black/alpha rather than a
+  themed colour that would itself need a light/dark variant.
+
+## Type system
+
+Two faces, one scale.
+
+- **Figtree** (`--font`) — every sentence, label, button and form field. A friendly geometric sans.
+  Weights used: 500 (body), 600 (fields), 700 (labels), 800 (buttons, `h3`).
+- **Bricolage Grotesque**, weight 800 (`--font-display`) — numbers and titles, and nothing else: `h1`,
+  `h2`, the nav wordmark, the hero weight figure, `.stat strong`, `.kcal strong`, `.bmi-value` and the
+  Play mode countdown. Narrow enough that a greeting with a name stays on one line. Paired with slightly
+  negative letter-spacing (−0.01em to −0.03em).
+- **Farsi:** Vazirmatn for sentences, Estedad for numbers and titles.
+
+Scale: base **1rem (16px)**, ratio **1.25 (a major third)**, each step = `base × 1.25ⁿ` rounded to 3
+decimals. No value on this list is hand-picked.
+
+| Token | rem | px (16px root) | n | Typical use |
+|---|---|---|---|---|
+| `--fs-xs` | 0.64 | 10.24 | −2 | scale labels, fine print |
+| `--fs-s` | 0.8 | 12.8 | −1 | muted text, form labels |
+| `--fs-m` | 1 | 16 | 0 | body text (base), `h2` |
+| `--fs-l` | 1.25 | 20 | 1 | sheet/dialog titles, `.stat strong` |
+| `--fs-xl` | 1.563 | 25 | 2 | `h1` page titles, Play-mode move name |
+| `--fs-xxl` | 1.953 | 31.25 | 3 | `.kcal strong` (calories/volume tallies) |
+| `--fs-display` | 2.441 | 39.06 | 4 | `.bmi-value` |
+| `--fs-hero` | 3.052 | 48.84 | 5 | the hero weight figure, Play-mode countdown |
+
+Line-height: 1.5 for running body text (`body`); 1.15–1.2 for display headings; 1.05 for hero/display
+numerals (tight on purpose — a big stamped number doesn't need line-height breathing room).
+
+## Spacing
+
+Base unit **4px** (`0.25rem`). `s1`–`s4` step by one unit at a time for fine control between related
+elements; from `s5` the step doubles to two units so large gutters don't multiply into clutter.
+
+| Token | rem | px | Step |
+|---|---|---|---|
+| `--s1` | 0.25 | 4 | 1× |
+| `--s2` | 0.5 | 8 | 2× |
+| `--s3` | 0.75 | 12 | 3× |
+| `--s4` | 1 | 16 | 4× |
+| `--s5` | 1.5 | 24 | 6× |
+| `--s6` | 2 | 32 | 8× |
+
+## Radius — "pills press, tiles read"
+
+| Token | Value | Used by |
+|---|---|---|
+| `--r-s` | 0.875rem (14px) | icon chips/tiles, inputs/textareas, thumbnails, the advice banner |
+| `--r-m` | 1.25rem (20px) | cards, the FAB |
+| `--r-l` | 2rem (32px) | the hero, dialogs/bottom sheets, the empty state |
+| `--r-full` | 999px | buttons, tags, the tab bar, the segmented control, meter tracks, the toast |
+
+## Elevation
+
+Shadow colour is drawn from the warm ink hue (`oklch(20% 0.02 45 / α)`), never neutral black, so
+elevation reads as "lifted off warm paper" rather than a generic grey drop-shadow.
+
+| Token | Value | Used by |
+|---|---|---|
+| `--shadow` | `0 1px 2px oklch(20% .02 45/8%), 0 8px 24px oklch(20% .02 45/8%)` | resting cards, segmented's selected pill |
+| `--shadow-raised` | `0 4px 10px oklch(20% .02 45/12%), 0 20px 44px oklch(20% .02 45/16%)` | dialogs/sheets, the toast, the tour card |
+| `--shadow-brand` | `0 10px 24px oklch(57% .19 29/38%)` | the hero, the FAB, the avatar's implicit glow via `--gradient-strong` |
+
+## Motion
+
+Three durations, three easings — matched to *why* something is moving, not just *what*.
+
+| Token | Value | Meaning |
+|---|---|---|
+| `--dur-1` | 120ms | micro-feedback: hover, focus, an icon button's background |
+| `--dur-2` | 220ms | standard: a sheet opening, a tab switching, a meter filling |
+| `--dur-3` | 420ms | notable (reserved for next pass): a PR reveal, the tour spotlight's first move |
+| `--ease-snap` | `cubic-bezier(.34,1.56,.64,1)` | a slight overshoot/"catch" — only for things the user just triggered on purpose: a button press, the FAB, a toast arriving, a sheet opening |
+| `--ease-out` | `cubic-bezier(.16,1,.3,1)` | plain deceleration for passive/automatic motion: view fades, hover states, the tour spotlight sliding |
+| `--ease-linear` | `linear` | continuous, measured motion: a meter's width filling |
+
+`--ease-snap` is this system's signature motion and is deliberately rationed: it's used for `.btn`,
+`.btn.primary`, `.icon-btn`, `.fab` (press feedback) and for dialogs/toasts (arrival), never for
+passive transitions — overshoot everywhere would read as bouncy rather than confident.
+`prefers-reduced-motion: reduce` disables every animation/transition app-wide (existing global rule,
+unchanged).
+
+## Iconography
+
+Phosphor 2.1.2, outline `<i class="ph ph-name">` / filled `<i class="phf ph-name">` (active tab, icon
+chips) — unchanged mechanism, `icons.css` still lists only the icons actually used, with the code to
+add a new one from phosphoricons.com documented at the top of that file.
+
+Icon sizing is its own small scale (glyphs aren't text, so they don't sit on the type scale):
+
+| Context | Size |
+|---|---|
+| `.icon-btn` glyph | 1.25rem |
+| `.chip` glyph | 1.35rem |
+| `.tabs i` glyph | 1.4rem |
+| `.fab` glyph | 1.6rem |
+
+Colour/category table (unchanged from the previous system, now generated from the palette above):
+
+| Meaning | Icon | Tone |
+|---|---|---|
+| Weight | scales, chart-line-up | `--blue` (Azure) |
+| Food, calories | fork-knife, fire | `--amber` (Gold) |
+| Medicine | pill | `--green` (Moss) |
+| Age, history | cake, calendar-blank | `--violet` (Iris) |
+| Workouts, app | barbell | `--brand` (Ember) |
+| Streaks, records | fire, flag | `--volt` (Volt) |
+
+## Component inventory
+
+Every state below is implemented in `style.css` exactly as written — nothing here is aspirational.
+
+**`.btn`** — pill, `--r-full`, min-height `--tap` (44px), `background: var(--surface-2)`.
+Hover: background mixes 15% of `--text` into `--surface-2`. Active: `scale(0.96)` via `--ease-snap`.
+Disabled: `opacity: .5` (existing rule), transform/filter cleared. Focus: global `:focus-visible` ring
+(`--brand`, 2px, 2px offset).
+**`.btn.primary`** — `background: var(--gradient-strong)`, white text. Hover: `brightness(1.08)`.
+Active: `brightness(0.94)` + the inherited `scale(0.96)`.
+**`.btn.toggle[aria-pressed=true]`** — `--brand-soft` background, `--brand` text (unchanged mechanism).
+
+**`.icon-btn`** — circular, `--tap` square, transparent. Hover: `--surface-2` background, `--text`
+colour. Active: `scale(0.88)`. Disabled: `opacity: .3`, default cursor (existing rule).
+`.icon-btn.ticked`: `--green` (medicine taken).
+
+**`.chip`** — `--tap` square, `--r-s`, `color: var(--tone, var(--brand))`,
+`background: color-mix(var(--tone) 14%, transparent)`. Tone modifiers: `.blue .green .amber .violet
+.volt` (`.volt` only on a personal-record marker — see Colour system above).
+
+**`.tag`** — pill, same `--tone` mechanism as `.chip`, used for the BMI label and similar single-word
+status badges.
+
+**`.card`** — `--surface`, `--r-m`, `--shadow`. **`.hero`** — `--r-l`, `--gradient-strong`,
+`--shadow-brand`, white text; its `.value` sets the hero number in `--font-display` at `--fs-hero`.
+
+**`.stat`** — tile inside a card; `strong` uses `--font-display` at `--fs-l`.
+
+**`.avatar-lg`** — a `--fs-l`/`--font-display` scale-up of `.avatar` (still the gradient-fill circle,
+still white text) for the one place an avatar is the subject of the view rather than a header
+ornament: the identity strip at the top of Profile.
+
+**`.section-label`** — a plain-text group heading between cards on a settings-style page (Profile):
+Figtree 800, `--fs-s`, `--text-2`, uppercase, `0.06em` letter-spacing. Not a card, not a `<h2>` — it
+sits directly in the `.view` grid and gets spacing for free from that grid's `gap`. Used to break a
+long flat list of setting cards into "You", "Your day", "Sharing & privacy", "Your data", "About"
+instead of one undifferentiated stack.
+
+**Inputs (`input`, `select`, `textarea`)** — `--surface-2` fill, `--r-s`, 1px transparent border.
+Focus: border becomes `--brand`, outline removed. Disabled: `opacity: .5`, `cursor: not-allowed`.
+Error: `[aria-invalid="true"]` sets the border to `--brand` (ready for forms to flag a field; the
+adjacent `.error` paragraph still carries the message, unchanged). `input.big` (weight/rep entry):
+`--font-display` at `--fs-xl`.
+
+**`label`** — `--text-2`, `--fs-s`, weight 700. **`form` / `.pair`** — unchanged grid layout.
+
+**`.segmented`** — pill track (`--surface-2`), buttons transition background/colour/shadow over
+`--dur-1`. Selected (`[aria-pressed=true]`): `--surface` background, `--shadow`.
+
+**Every multi-group view is tabs.** Any view whose cards fall into more than one group becomes a
+`.segmented` control plus one `.panel` per group (`hidden` on every panel but the first), instead of
+one long scroll. Progress (Weight / Body / Trends / What-if) was the original case; every other view
+with more than one group now follows it, with the same markup (`.segmented` with `data-panel`
+buttons, sibling `.panel` elements with matching ids, wired once per page through the shared
+`wireTabs(tabsId, prefix, panels)` helper in `app.js`) and the same visual language, no new
+component:
+
+| View | Tabs |
+|---|---|
+| Progress | Weight · Body · Trends · What if |
+| Admin | People · Access · Coach · System |
+| Home | Today · Trends |
+| Food | Today · Plan & recipes |
+| Workouts | Today · Tools & reference |
+| Medicine | Today · History & list |
+| Coach | Plan · Ask · Memory |
+
+A banner that applies regardless of tab (Profile's identity strip and Admin link, Home's hero and
+any nudge/shared-with-you card) sits above the `.segmented` control, outside every panel. A tour step
+that points inside a non-default panel must switch to it first (see `tour.js`'s Food → "What can I
+eat?" step, which clicks `[data-panel="plan"]` before finding its target) — a `.panel[hidden]` has no
+layout, so pointing at something inside one without switching first collapses the spotlight.
+
+**`dialog`** (bottom sheet / centred dialog ≥ 40rem) — `--surface`, `--r-l` (top corners only on
+mobile), `--shadow-raised`. Entrance: `up` keyframe over `--dur-2` with `--ease-snap` (the "catch").
+Backdrop: `oklch(14% .02 45 / 55%)` + blur.
+
+**Two full-screen exceptions: `#tour` and `#onboard-sheet`** (the setup wizard) take over the whole
+viewport instead of being a sheet over the page. Both share one hard rule: **never set `display:
+flex` or `display: grid` on the `<dialog>` element itself** — only plain `position: fixed` children
+(`#tour-spot`/`#tour-card`; the wizard's `.wizard-head`/`.wizard-body`/`.wizard-foot`) lay out inside
+it. Setting a non-default `display` directly on a `<dialog>` broke its modal/top-layer rendering in
+testing (the dialog stopped covering the viewport and other fixed page chrome showed through) — the
+dialog's own `display` must stay at its default (`block`).
+
+**`.spinner` / `.wizard-generating`** — a plain rotating ring (`border-top-color: var(--brand)`,
+`spin` keyframe, `--ease-linear`), used once: the wizard's last step swaps its question for "Setting
+things up…" and this spinner while the real save/build API calls run, with a 1.2 s floor so it is
+never on screen too briefly to register. It is real work being shown, not a fake delay — the floor
+only pads a fast answer, it never shortens a slow one.
+
+**Appearance (light / dark / system).** The app otherwise never asks the person to repeat an OS
+setting, but light/dark is the one exception people reasonably want to override per-app. A `.segmented`
+of System / Light / Dark (asked once in the wizard, changeable later in Profile → Day → Appearance)
+sets `data-theme` on `<html>`, which `tokens.css` reads to force `color-scheme` (System sets no
+attribute, leaving the existing `color-scheme: light dark` to follow the OS as before). The choice is
+saved to `localStorage` (read by a small inline script at the very top of `<head>`, before any
+stylesheet, so a forced theme never flashes the OS one on load) and mirrored to `prefs.theme` on the
+server so it follows the person to another device.
+
+**`.toast`** — pill, `--text`/`--bg` inverted, `--shadow-raised` plus an inset top hairline in
+`--volt` (every save is a small win). Entrance: `toast-in` keyframe, `--dur-2`/`--ease-snap`.
+
+**`.left` (tile)** — `--surface-2`, `--r-s`, name in `--fs-xs` 800 muted, value in `--font-display` at `--fs-l`.
+**`.facts`** — the tag row under a name: `--fs-xs` pills on `--surface-2`; `near` and `danger` levels in diabetes mode.
+
+**`.fab`** — `--r-m` (square-ish, not a pill — the one circle-adjacent control that's deliberately a
+tile, since it's the single most important target on the screen and a tile reads "press me" even
+more than a pill at this size), `--gradient`, `--shadow-brand`. Active: `scale(0.9)` via `--ease-snap`.
+
+**`.tabs`** — bottom bar (sidebar ≥ 60rem); active icon gets `--brand-soft` background, `--brand`
+colour, transition over `--dur-1`. The sidebar wordmark (`.logo`) sets "Body" in `--font-display`.
+
+**`.meter`** — `--r-full` track (`--surface-2`), fill transitions `width` over `--dur-2` with
+`--ease-linear` (continuous, measured — not a snap). `.over`: `--brand`. Tone modifiers follow the
+same pattern as `.chip`/`.tag`: `.goal` (`--violet`, the calorie-goal ring) and `.brand` (`--brand`,
+used for the setup wizard's step progress — a passive, measured fill, not a button, so it earns
+`--ease-linear` rather than `--ease-snap`).
+
+**`.scale`** (BMI bar) — four `--tone`-driven segments (blue/green/amber/brand), unchanged mechanism.
+
+**flatpickr** (birth date) — recoloured entirely through the tokens above (`--surface`, `--text`,
+`--brand`, `--surface-2`, `--text-2`); no flatpickr-specific colour values were introduced, so it
+updates automatically if the palette ever changes.
+
+## Rules
+
+- Touch targets at least 44px (`--tap`). One main action per screen: the `+` button.
+- Forms open in a sheet; delete always asks first; every save shows a toast.
+- Text goes into the page with `textContent`, never `innerHTML`.
+- No new colour value anywhere outside `tokens.css` except the documented exceptions above (white on
+  a saturated fill, the anatomical body-map tones, and the two pure-black darkening overlays).
+- `--volt` marks a real, already-computed win (a 3+ day streak, a beaten personal record) — see
+  Colour system above for the exact four spots. Never used to invent a celebration the data doesn't
+  support.
+
+## Read at a glance
+
+A page is read on a phone, mid-workout or mid-meal. **Show numbers and short labels, not sentences.** Food, Progress,
+Pills and Workouts all follow this, and every new screen starts here.
+
+| What you have | What to use | Helper |
+|---|---|---|
+| A number that matters (weight change, sleep, sets) | a **tile**: short name, big value, small unit, at most one tag or a few words | `tile(name, value, { unit, note, tag, tone, share })` in a `ul.left-grid` (`.three` for three across) |
+| Facts about one thing (dose, macros, exercises, dates) | **tags** under its name, never a `·` chain | `factTags([[text, level]])` |
+| A food, dish or suggestion | name, macro tags, large calories at the end | `macroTags(food)`, `kcalBlock(kcal)` |
+| One value per row (records, history, weekly averages) | name and date on the left, the value on the right in `.record` | |
+| Progress towards a target | the value, "x of y", and a `.meter`; a green "Enough" tag when reached | |
+| Longer text somebody else wrote (warm-up, cool-down) | a row that opens a sheet | `foldRow()` |
+| Text the coach wrote (it may use Markdown) | render it, never show the marks | `markdown(text)` in coach.js |
+| Something that needs attention | one tag in `.amber` ("Too fast", "Low") next to the number | |
+
+Rules:
+
+- A label is one to four words. An explanation is at most one short muted line per card; drop it if the numbers say it.
+- Keep a sentence only where it protects someone: medical limits, "not a full check", privacy.
+- A tag is neutral by default. Colour only when it asks for something (amber), is a real win (volt), or is done (green).
+- Delete lives inside the thing (its sheet or its history), not as a second icon squeezing the name in a list.
+- A list with nothing in it shows nothing.
+- The menu has two looks the person picks (Profile → Menu → Look): classic bar, or a floating capsule with icons only (`html[data-float]`, never for a side menu); In every menu the person's avatar is the Profile button, always there; the header has no second picture.
+- Profile: large avatar at the top (opens the maker), then rows with an icon chip and the current setting, grouped You · Look and feel · Reminders · Privacy · My data (`PROFILE_ROWS` in app.js).
+- A new page or feature gets a step in the tour (`TOUR` in tour.js), with its admin switch so it is skipped when off.
+- Every card and tool also has a switch in `FEATURES` (shell.js), filed under its page, so an admin can turn off anything. Only Home, Profile and Admin themselves cannot be switched off.
+- Signed numbers use `unicode-bidi: plaintext`, so the sign stays in front in Farsi (already set for tiles, tags and `.record`).
+
+## Translation (Farsi) and RTL
+
+- No call site anywhere needs to know about translation. `el(tag, text, attrs)` (app.js) runs every
+  text argument, and `placeholder`/`aria-label`/`title`/`alt` attrs, through `t()` (i18n.js) before
+  setting them — that covers everything built in JS, which is nearly everything in this app. A full
+  document walk plus a `MutationObserver` (both in i18n.js) catch the rest: static markup written
+  directly in index.html, and the handful of places that set `.textContent` or an attribute directly
+  instead of through `el()`. Nothing needs editing when new UI text is added; `t()` just won't find a
+  translation for it in `i18n/fa.json` until one is added there, and silently falls back to the
+  English text in the meantime.
+- `t(s)` is an exact-match lookup in `app/static/i18n/fa.json` (English string → Farsi), only applied
+  when the resolved language is `fa`. Language is `localStorage.lang` ("system" follows
+  `navigator.language`), mirrored to `prefs.lang` so it follows a person across devices, the same
+  pattern `prefs.theme` already uses. Regenerate the extraction `i18n/messages.pot` lists strings
+  still missing a translation (`tools/extract_strings.py`); it does not touch the app.
+- `html[dir]` (set in an early inline `<script>` in `<head>`, before first paint, same as the theme
+  script) does most of the RTL work for free: flex/grid main-axis order and every
+  logical-property rule in `style.css` (`margin-inline-*`, `padding-inline-*`, `inset-inline-*`,
+  `border-inline-*`, `text-align: start`) follow it automatically. Prefer a logical property to a
+  physical `left`/`right` one in any new rule, the same way `.guide-link` already used
+  `text-align: start` before this existed.
+- A chevron (`.ph-caret-left`/`.ph-caret-right`, filled or not) still means "forward" when mirrored,
+  so `html[dir="rtl"] .ph-caret-left, .ph-caret-right { transform: scaleX(-1); }` flips it — this is
+  the one case a new icon can't skip thinking about RTL for.
+- Numbers and dates read the same direction in every language, so the flatpickr calendar, the weight
+  chart (`#chart`) and the BMI/5-a-day scale (`.scale`) are pinned `direction: ltr` regardless of
+  page direction, rather than mirrored.
+- Farsi gets its own typeface (`html[lang="fa"]` overrides `--font`/`--font-display` to Vazirmatn
+  and Estedad, tokens.css) rather than reusing Figtree/Bricolage, which have no Farsi glyphs.
+- A sentence built from pieces at runtime (`` `${count} of ${total} sets` ``) can't be looked up by
+  `t()`, since the piece in the middle is different every time — use the `` tf`...` `` tagged
+  template (i18n.js) instead; it turns the literal parts into a placeholder pattern (`"{} of {}
+  sets"`), looks *that* up in `i18n/fa-patterns.json`, and drops the values back in. Any `t()`/`tf()`
+  call that runs before the Farsi dictionaries finish loading (anything self-initializing at module
+  load — a bare `fetch(...).then(...)` or an immediately-invoked render, not something `load()`
+  calls later) must `await loadI18n()` first, or its *pattern*-built text is wrong forever: a plain
+  `t()` miss self-heals later via the full-page walk, but a `tf()` miss has already baked the wrong
+  words into an otherwise-correct-looking string (`"4 min · 6 moves"`) that no later walk can recover
+  the pattern from.
+- Every number shown in the app also needs to be in Farsi digits (۰۱۲۳۴۵۶۷۸۹) when the page is — this
+  runs in the same place as the text substitution (`syncTextNode`/`syncAttr`, i18n.js), not as a
+  separate pass, so it covers the same ground `t()`/`tf()` do automatically.
+- A date formatted with `toLocaleDateString` needs `dateLocale()` (i18n.js), not a bare `"en-GB"`, or
+  its month/weekday names stay English. `dateLocale()` returns `"fa-IR-u-ca-gregory"` for Farsi — the
+  `-u-ca-gregory` part matters: plain `"fa-IR"` would switch to the Persian calendar, which would
+  disagree with every date actually stored and shown elsewhere in the app.
+- The coach's own replies (plan, check-in, ask, meal, food-estimate) are free text Claude writes
+  fresh each time, so the dictionary can never cover them — the frontend sends the resolved language
+  as `lang` (query param for the body-less endpoints, a `lang` field otherwise) on every coach
+  request, and the backend (`app/coach.py`, `localize()`) appends a Farsi instruction to the system
+  prompt when it is `"fa"`. Exercise *names* in a structured reply must stay exactly the English name
+  from `EXERCISES`/`LIB` regardless of language — the frontend's own dictionary translates those for
+  display, and the app matches sets/plans against that exact English text.
+
+## More to see
+
+No fold-out sections and no disclosure triangles. Something that is not always shown is a full-width row with a
+caret on the right that opens a bottom sheet (`foldRow()` in common.js; a `<details>` in index.html is turned into one).
+
+The same goes for pick lists: write a normal `<select>`; `pickList()` in common.js shows it as the value with a caret
+and opens the choices in a sheet. No native drop-down arrows.
+
+There are no empty-state boxes: a list with nothing in it shows nothing, and the + button is the way to add.
+(`.empty` above is no longer used.)
+
+## Saying instead of typing
+
+Anything a person may want to say uses the one voice sheet (`openSay(date, ask)` in coach.js): record, listen, redo,
+send, with the text box under it. Do not build a second recorder. Hands-free in a workout is the exception: it listens
+on and off by itself (handsfree.js). The speech model of the chosen language is fetched ahead.
+
+`icon()` and `ph` use the outline font, `chip()` and `phf` the filled one: a new icon needs its line in
+`vendor/icons.css` for each style it is used in.
