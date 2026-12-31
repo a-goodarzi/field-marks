@@ -29,6 +29,12 @@ Initial release, extracted from the Body app's production design system.
   for and pull updates before starting UI work, fix issues here first rather than patching around
   them locally.
 - `index.html` + a GitHub Pages deploy workflow (`.github/workflows/pages.yml`): the site itself is
-  the living component reference, with a working light/dark/system toggle — there's no separate
-  landing page and demo page. Pages can't run a build step on its own, so the workflow fetches the
-  fonts/icons and copies only the served files into the deployed artifact.
+  the living component reference, using the real fixed-position components (the nav bar, the FAB, a
+  triggered dialog and toast) rather than flattened mockups — load it on a phone or a wide window and
+  `.tabs` genuinely switches between a bottom bar and the left sidebar at 60rem, the same as any app
+  built on this system. Light and dark are shown side by side, forced per panel, rather than as an
+  in-page toggle (switching themes is a feature DESIGN.md's "Appearance" section gives to a consuming
+  app, not something this site needs to reimplement). Sample content is domain-generic — this system
+  isn't specific to a fitness app. There's no separate landing page and demo page. Pages can't run a
+  build step on its own, so the workflow fetches the fonts/icons and copies only the served files
+  into the deployed artifact.

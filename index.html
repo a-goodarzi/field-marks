@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Field Marks</title>
 <meta name="description" content="A design system built so any agent or developer can build matching UI without guessing values.">
-<!-- applied before first paint, same pattern DESIGN.md documents for a consuming app's own forced theme -->
-<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="vendor/icons.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* site-page-only scaffolding: never part of the shipped design system */
-  body { padding: var(--s5) var(--s4) calc(6rem + env(safe-area-inset-bottom)); max-width: 44rem; margin: 0 auto; }
-  header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--s4); }
+  /* site-page-only scaffolding: never part of the shipped design system. Everything else on this
+     page (appbar, main, card, hero, tabs, fab, dialog, toast) is the real, unmodified component —
+     fixed position and all — so the page is itself a live, correctly responsive example: resize the
+     window or load it on a phone to see .tabs switch between a bottom bar and the left sidebar at
+     60rem, exactly as it would in any app built on this system. */
   pre { margin: 0; padding: var(--s4); border-radius: var(--r-s); background: var(--surface-2); overflow-x: auto; font-size: var(--fs-s); }
-  .links { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s4); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s4) 0; }
   section { margin-top: var(--s6); }
   section > h2 { margin-bottom: var(--s3); }
   .row-wrap { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
@@ -25,199 +25,214 @@
   .type-row { display: flex; align-items: baseline; gap: var(--s3); }
   .type-row span.tok { width: 7rem; color: var(--text-2); font-size: var(--fs-s); }
   .grid-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--s3); }
-  dialog#demo-dialog { position: static; display: block; margin: 0; }
+  .envs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+  .envs > div { border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); }
+  .envs .env-label { padding: var(--s2) var(--s4); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); background: var(--surface-2); }
+  @media (max-width: 40rem) { .envs { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-  <header>
-    <div>
-      <h1>Field Marks</h1>
-      <p style="color:var(--text-2);max-width:32rem">A design system built so any agent or developer can build
-        matching UI without guessing values: every colour, size, radius and motion value is a named token, not a
-        one-off pick. Warm neutral palette, one type scale, pills for anything tappable, rounded tiles for anything
-        read as a surface.</p>
-    </div>
-    <div class="segmented" id="theme-tabs" style="width:12rem;flex:none">
-      <button data-theme="system" aria-pressed="true">System</button>
-      <button data-theme="light" aria-pressed="false">Light</button>
-      <button data-theme="dark" aria-pressed="false">Dark</button>
-    </div>
+  <header class="appbar">
+    <div><h1>Field Marks</h1><p style="margin:0;color:var(--text-2)">A design system built so any agent or developer can build matching UI without guessing values.</p></div>
+    <span class="avatar" aria-hidden="true"></span>
   </header>
 
-  <pre>npm install field-marks</pre>
-
-  <div class="links">
-    <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
-    <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
-  </div>
-
-  <p style="color:var(--text-2);font-size:var(--fs-s)">
-    MIT. Fonts and icons are fetched from their own OFL/MIT-licensed packages at build time — see
-    <a href="https://github.com/a-goodarzi/field-marks#licenses">README.md § Licenses</a>.
-  </p>
-
-  <p style="color:var(--text-2)">Every element below is real <code>style.css</code>/<code>tokens.css</code> —
-    nothing on this page is reproduced or approximated. The toggle above sets the same
-    <code>data-theme</code> this system's "Appearance" setting uses (see DESIGN.md); "System" follows
-    your OS automatically either way.</p>
-
-  <section>
-    <h2>Neutrals</h2>
-    <div class="row-wrap">
-      <div class="swatch"><i style="background:var(--bg)"></i><span>--bg</span></div>
-      <div class="swatch"><i style="background:var(--surface)"></i><span>--surface</span></div>
-      <div class="swatch"><i style="background:var(--surface-2)"></i><span>--surface-2</span></div>
-      <div class="swatch"><i style="background:var(--text)"></i><span>--text</span></div>
-      <div class="swatch"><i style="background:var(--text-2)"></i><span>--text-2</span></div>
-      <div class="swatch"><i style="background:var(--line)"></i><span>--line</span></div>
+  <main>
+    <pre>npm install field-marks</pre>
+    <div class="links">
+      <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
+      <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
     </div>
-  </section>
+    <p style="color:var(--text-2);font-size:var(--fs-s)">
+      MIT. Fonts and icons are fetched from their own OFL/MIT-licensed packages at build time — see
+      <a href="https://github.com/a-goodarzi/field-marks#licenses">README.md § Licenses</a>. The nav
+      below (or at the side, past 60rem wide) and the + button are the real, working components, not
+      a mockup.
+    </p>
 
-  <section>
-    <h2>Signal palette</h2>
-    <div class="row-wrap">
-      <div class="swatch"><i style="background:var(--brand)"></i><span>--brand (Ember)</span></div>
-      <div class="swatch"><i style="background:var(--volt)"></i><span>--volt</span></div>
-      <div class="swatch"><i style="background:var(--blue)"></i><span>--blue (Azure)</span></div>
-      <div class="swatch"><i style="background:var(--green)"></i><span>--green (Moss)</span></div>
-      <div class="swatch"><i style="background:var(--amber)"></i><span>--amber (Gold)</span></div>
-      <div class="swatch"><i style="background:var(--violet)"></i><span>--violet (Iris)</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Type scale</h2>
-    <div class="type-row"><span class="tok">--fs-hero</span><strong style="font:800 var(--fs-hero)/1.05 var(--font-display)">131</strong></div>
-    <div class="type-row"><span class="tok">--fs-display</span><strong style="font:800 var(--fs-display)/1.1 var(--font-display)">23.4</strong></div>
-    <div class="type-row"><span class="tok">--fs-xxl</span><strong style="font:800 var(--fs-xxl)/1.1 var(--font-display)">2,500 kcal</strong></div>
-    <div class="type-row"><span class="tok">--fs-xl</span><h1 style="margin:0">Page title</h1></div>
-    <div class="type-row"><span class="tok">--fs-l</span><h2 style="margin:0">Card heading</h2></div>
-    <div class="type-row"><span class="tok">--fs-m</span><p style="margin:0">Body text, the default voice for every sentence.</p></div>
-    <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s);color:var(--text-2)">Muted meta text</span></div>
-    <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs);color:var(--text-2)">Fine print</span></div>
-  </section>
-
-  <section>
-    <h2>Buttons</h2>
-    <div class="row-wrap">
-      <button class="btn">Secondary</button>
-      <button class="btn primary">Primary <i class="ph ph-plus"></i></button>
-      <button class="btn toggle" aria-pressed="true">Toggled on</button>
-      <button class="btn" disabled>Disabled</button>
-      <button class="icon-btn"><i class="ph ph-trash"></i></button>
-      <button class="icon-btn ticked"><i class="ph ph-check"></i></button>
-    </div>
-  </section>
-
-  <section>
-    <h2>Chips &amp; tags</h2>
-    <div class="row-wrap">
-      <span class="chip"><i class="ph ph-barbell"></i></span>
-      <span class="chip blue"><i class="ph ph-scales"></i></span>
-      <span class="chip green"><i class="ph ph-pill"></i></span>
-      <span class="chip amber"><i class="ph ph-check"></i></span>
-      <span class="chip violet"><i class="ph ph-cake"></i></span>
-      <span class="chip volt"><i class="ph ph-trend-up"></i></span>
-    </div>
-    <div class="row-wrap" style="margin-top:var(--s2)">
-      <span class="tag" style="--tone:var(--green)">Normal</span>
-      <span class="tag" style="--tone:var(--amber)">Too fast</span>
-      <span class="tag" style="--tone:var(--brand)">Current</span>
-      <span class="tag done">Taken</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Segmented control</h2>
-    <div class="segmented" style="max-width:24rem">
-      <button aria-pressed="true">Today</button>
-      <button aria-pressed="false">Trends</button>
-    </div>
-  </section>
-
-  <section>
-    <h2>Cards, hero &amp; stats</h2>
-    <div class="hero" style="padding:var(--s5);color:#fff">
-      <div style="font-size:var(--fs-s);opacity:.85">Current weight</div>
-      <div class="value" style="font:800 var(--fs-hero)/1.05 var(--font-display)">131 kg</div>
-    </div>
-    <div class="card" style="margin-top:var(--s4);padding:var(--s4)">
-      <div class="grid-demo">
-        <div class="stat"><small>Calories left</small><strong>2,500</strong></div>
-        <div class="stat"><small>Protein</small><strong>180 g</strong></div>
-        <div class="stat"><small>Carbs</small><strong>250 g</strong></div>
+    <section>
+      <h2>Both environments, automatically</h2>
+      <p style="color:var(--text-2)">No toggle needed in a consuming app — <code>color-scheme: light dark</code> plus
+        <code>light-dark()</code> in <code>tokens.css</code> follows the OS on its own. Shown side by side, forced,
+        so you can see both without changing your system setting (a project can still let someone override it per
+        DESIGN.md's "Appearance" section — that's a feature of the app, not of this page).</p>
+      <div class="envs">
+        <div style="color-scheme:light">
+          <p class="env-label">Light</p>
+          <div style="padding:var(--s4);background:var(--bg)">
+            <a class="hero" style="pointer-events:none">
+              <small>Current total</small>
+              <div class="value num">148</div>
+            </a>
+          </div>
+        </div>
+        <div style="color-scheme:dark">
+          <p class="env-label">Dark</p>
+          <div style="padding:var(--s4);background:var(--bg)">
+            <a class="hero" style="pointer-events:none">
+              <small>Current total</small>
+              <div class="value num">148</div>
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2>Meter &amp; scale</h2>
-    <div class="meter"><span style="width:60%"></span></div>
-    <div class="scale">
-      <span style="--tone:var(--blue)"></span><span style="--tone:var(--green)"></span>
-      <span style="--tone:var(--amber)"></span><span></span>
-      <b style="left:45%"></b>
-    </div>
-  </section>
+    <section>
+      <h2>Neutrals</h2>
+      <div class="row-wrap">
+        <div class="swatch"><i style="background:var(--bg)"></i><span>--bg</span></div>
+        <div class="swatch"><i style="background:var(--surface)"></i><span>--surface</span></div>
+        <div class="swatch"><i style="background:var(--surface-2)"></i><span>--surface-2</span></div>
+        <div class="swatch"><i style="background:var(--text)"></i><span>--text</span></div>
+        <div class="swatch"><i style="background:var(--text-2)"></i><span>--text-2</span></div>
+        <div class="swatch"><i style="background:var(--line)"></i><span>--line</span></div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Inputs</h2>
-    <form class="pair" style="max-width:24rem;display:grid;gap:var(--s3)">
-      <label>Name<input type="text" placeholder="Protein shake"></label>
-      <label>Weight<input class="big" type="number" placeholder="131"></label>
-      <label>Note<textarea placeholder="Optional"></textarea></label>
-    </form>
-  </section>
+    <section>
+      <h2>Signal palette</h2>
+      <div class="row-wrap">
+        <div class="swatch"><i style="background:var(--brand)"></i><span>--brand (Ember)</span></div>
+        <div class="swatch"><i style="background:var(--volt)"></i><span>--volt</span></div>
+        <div class="swatch"><i style="background:var(--blue)"></i><span>--blue (Azure)</span></div>
+        <div class="swatch"><i style="background:var(--green)"></i><span>--green (Moss)</span></div>
+        <div class="swatch"><i style="background:var(--amber)"></i><span>--amber (Gold)</span></div>
+        <div class="swatch"><i style="background:var(--violet)"></i><span>--violet (Iris)</span></div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Dialog (shown inline for the demo; it's a real &lt;dialog&gt; element)</h2>
-    <dialog id="demo-dialog" open>
-      <h2>Add a weigh-in</h2>
-      <form class="pair" style="margin-top:var(--s4)">
-        <label>Weight (kg)<input class="big" type="number" placeholder="131"></label>
+    <section>
+      <h2>Type scale</h2>
+      <div class="type-row"><span class="tok">--fs-hero</span><strong style="font:800 var(--fs-hero)/1.05 var(--font-display)">148</strong></div>
+      <div class="type-row"><span class="tok">--fs-display</span><strong style="font:800 var(--fs-display)/1.1 var(--font-display)">23.4</strong></div>
+      <div class="type-row"><span class="tok">--fs-xxl</span><strong style="font:800 var(--fs-xxl)/1.1 var(--font-display)">2,500 pts</strong></div>
+      <div class="type-row"><span class="tok">--fs-xl</span><h1 style="margin:0">Page title</h1></div>
+      <div class="type-row"><span class="tok">--fs-l</span><h2 style="margin:0">Card heading</h2></div>
+      <div class="type-row"><span class="tok">--fs-m</span><p style="margin:0">Body text, the default voice for every sentence.</p></div>
+      <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s);color:var(--text-2)">Muted meta text</span></div>
+      <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs);color:var(--text-2)">Fine print</span></div>
+    </section>
+
+    <section>
+      <h2>Buttons</h2>
+      <div class="row-wrap">
+        <button class="btn">Secondary</button>
+        <button class="btn primary">Primary <i class="ph ph-plus"></i></button>
+        <button class="btn toggle" aria-pressed="true">Toggled on</button>
+        <button class="btn" disabled>Disabled</button>
+        <button class="icon-btn"><i class="ph ph-trash"></i></button>
+        <button class="icon-btn ticked"><i class="ph ph-check"></i></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chips &amp; tags</h2>
+      <div class="row-wrap">
+        <span class="chip"><i class="ph ph-star"></i></span>
+        <span class="chip blue"><i class="ph ph-gauge"></i></span>
+        <span class="chip green"><i class="ph ph-check-circle"></i></span>
+        <span class="chip amber"><i class="ph ph-lightning"></i></span>
+        <span class="chip violet"><i class="ph ph-bookmark"></i></span>
+        <span class="chip volt"><i class="ph ph-trend-up"></i></span>
+      </div>
+      <div class="row-wrap" style="margin-top:var(--s2)">
+        <span class="tag" style="--tone:var(--green)">On track</span>
+        <span class="tag" style="--tone:var(--amber)">Needs attention</span>
+        <span class="tag" style="--tone:var(--brand)">Current</span>
+        <span class="tag done">Done</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Segmented control</h2>
+      <div class="segmented" style="max-width:24rem">
+        <button aria-pressed="true">Today</button>
+        <button aria-pressed="false">Trends</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cards, hero &amp; stats</h2>
+      <a class="hero" style="pointer-events:none">
+        <small>Current total</small>
+        <div class="value num">148</div>
+      </a>
+      <div class="card" style="margin-top:var(--s4)">
+        <div class="card-head"><h2>This week</h2><i class="ph ph-caret-right"></i></div>
+        <div class="kcal"><span class="chip"><i class="ph ph-gauge"></i></span><strong class="num">42</strong></div>
+        <div class="grid-demo" style="margin-top:var(--s3)">
+          <div class="stat"><small>Remaining</small><strong>2,500</strong></div>
+          <div class="stat"><small>Metric B</small><strong>180</strong></div>
+          <div class="stat"><small>Metric C</small><strong>250</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Meter &amp; scale</h2>
+      <div class="meter"><span style="width:60%"></span></div>
+      <div class="scale">
+        <span style="--tone:var(--blue)"></span><span style="--tone:var(--green)"></span>
+        <span style="--tone:var(--amber)"></span><span></span>
+        <b style="left:45%"></b>
+      </div>
+    </section>
+
+    <section>
+      <h2>Inputs</h2>
+      <form class="pair" style="max-width:24rem;display:grid;gap:var(--s3)">
+        <label>Name<input type="text" placeholder="e.g. Morning routine"></label>
+        <label>Amount<input class="big" type="number" placeholder="148"></label>
+        <label>Note<textarea placeholder="Optional"></textarea></label>
       </form>
-      <div class="row-wrap" style="margin-top:var(--s4)">
-        <button class="btn">Cancel</button>
-        <button class="btn primary">Save</button>
+    </section>
+
+    <section>
+      <h2>Dialog &amp; toast</h2>
+      <p style="color:var(--text-2)">Also real, triggered here rather than forced open, so the entrance animation and
+        backdrop are the genuine ones.</p>
+      <div class="row-wrap">
+        <button class="btn primary" id="open-dialog">Open a dialog</button>
+        <button class="btn" id="show-toast">Show a toast</button>
       </div>
-    </dialog>
-  </section>
+    </section>
+  </main>
 
-  <section>
-    <h2>Toast (shown inline for the demo; it's normally a fixed overlay)</h2>
-    <div class="toast" style="position:static;translate:none;width:max-content">Saved</div>
-  </section>
+  <button type="button" class="fab" id="fab"><i class="ph ph-plus"></i></button>
 
-  <section>
-    <h2>Tab bar (shown inline for the demo; it's normally fixed to the viewport edge)</h2>
-    <nav class="tabs" style="position:static;max-width:24rem;border-radius:var(--r-full);border:1px solid var(--line)">
-      <a href="#" aria-current="true"><i class="ph ph-house"></i>Home</a>
-      <a href="#"><i class="ph ph-barbell"></i>Train</a>
-      <a href="#"><i class="ph ph-chart-line-up"></i>Progress</a>
-    </nav>
-  </section>
+  <nav class="tabs">
+    <div class="logo">Field Marks</div>
+    <a href="#top" aria-current="true"><i class="ph ph-house"></i>Home</a>
+    <a href="#"><i class="ph ph-star"></i>Saved</a>
+    <a href="#"><i class="ph ph-chart-line-up"></i>Progress</a>
+  </nav>
 
-  <section>
-    <h2>FAB</h2>
-    <button class="fab" style="position:static"><i class="ph ph-plus"></i></button>
-  </section>
+  <dialog id="demo-dialog" aria-labelledby="demo-title">
+    <div class="sheet-head"><h2 id="demo-title">Add an entry</h2><button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div>
+    <form class="pair" style="margin-top:var(--s4)">
+      <label>Amount <input class="big" type="number" placeholder="148"></label>
+    </form>
+    <div class="row-wrap" style="margin-top:var(--s4)">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="button" class="btn primary" data-close>Save</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden>Saved</div>
 
 <script>
-  // Minimal version of the mechanism DESIGN.md's "Appearance" section documents: a person's
-  // explicit choice overrides the OS; "system" clears it and lets color-scheme: light dark (tokens.css)
-  // follow the OS as normal. No server sync here — this page only has itself to persist to.
-  var tabs = document.getElementById("theme-tabs");
-  var saved = (function () { try { return localStorage.getItem("theme"); } catch (e) { return null; } })();
-  tabs.querySelectorAll("button").forEach(function (b) {
-    b.setAttribute("aria-pressed", b.dataset.theme === (saved || "system"));
-    b.onclick = function () {
-      var mode = b.dataset.theme;
-      document.documentElement.dataset.theme = mode === "light" || mode === "dark" ? mode : "";
-      try { localStorage.setItem("theme", mode); } catch (e) {}
-      tabs.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
-    };
-  });
+  var dialog = document.getElementById("demo-dialog");
+  document.getElementById("open-dialog").onclick = function () { dialog.showModal(); };
+  dialog.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { dialog.close(); }; });
+
+  var toast = document.getElementById("toast");
+  document.getElementById("show-toast").onclick = function () {
+    toast.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toast.hidden = true; }, 2000);
+  };
 </script>
 </body>
 </html>

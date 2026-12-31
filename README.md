@@ -7,8 +7,9 @@ type scale, pills for anything tappable, rounded tiles for anything read as a su
 `DESIGN.md` is the full write-up (identity, colour/type/spacing derivation, every component, rules);
 `tokens.css` and `style.css` are the real, working source — not a rewrite — so anything built from
 the doc alone will already match pixel-for-pixel. **This site itself (`index.html`) is the living
-reference** — every component on it is real `style.css`/`tokens.css`, nothing reproduced or
-approximated, including a working light/dark/system toggle.
+reference** — every component on it is real `style.css`/`tokens.css`, including the fixed-position
+ones (the nav bar genuinely switches between a bottom bar and a left sidebar at 60rem wide, the FAB,
+a triggered dialog and toast), nothing reproduced or approximated.
 
 **If you're an agent:** read `AGENTS.md` before doing any UI work in a project that depends on this
 package — it covers checking for and pulling updates first, and what to do if you find a gap in the
