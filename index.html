@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Marks</title>
+<meta name="description" content="A design system built so any agent or developer can build matching UI without guessing values.">
+<link rel="stylesheet" href="vendor/icons.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; padding: var(--s5) var(--s4); }
+  main { max-width: 36rem; display: grid; gap: var(--s5); }
+  pre { margin: 0; padding: var(--s4); border-radius: var(--r-s); background: var(--surface-2); overflow-x: auto; font-size: var(--fs-s); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s3); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Field Marks</h1>
+  <p>A design system built so any agent or developer can build matching UI without guessing
+    values: every colour, size, radius and motion value is a named token, not a one-off pick.
+    Warm neutral palette, one type scale, pills for anything tappable, rounded tiles for anything
+    read as a surface.</p>
+
+  <pre>npm install field-marks</pre>
+
+  <div class="links">
+    <a class="btn primary" href="demo/">See every component <i class="ph ph-caret-right"></i></a>
+    <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
+    <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
+  </div>
+
+  <p style="color:var(--text-2);font-size:var(--fs-s)">
+    MIT. Fonts are OFL, Phosphor icons are MIT — see
+    <a href="https://github.com/a-goodarzi/field-marks/tree/main/vendor">vendor/</a> for each license.
+  </p>
+</main>
+</body>
+</html>
