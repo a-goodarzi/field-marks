@@ -12,6 +12,18 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
+  "scripts": {
+    "build:fonts": "node scripts/build-fonts.mjs",
+    "build": "npm run build:fonts",
+    "prepack": "npm run build:fonts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "6.0.3",
+    "@fontsource-variable/estedad": "6.0.0",
+    "@fontsource-variable/figtree": "6.0.1",
+    "@fontsource-variable/vazirmatn": "6.0.2",
+    "@phosphor-icons/web": "2.1.2"
+  },
   "exports": {
     "./tokens.css": "./tokens.css",
     "./style.css": "./style.css",

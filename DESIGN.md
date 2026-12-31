@@ -37,8 +37,11 @@ rounding every corner the same amount.
   Light and dark follow the device automatically via `color-scheme: light dark` and CSS `light-dark()`
   — there is no manual toggle and none of this needs JavaScript.
 - `style.css` — every reusable component, built only from the tokens above.
-- `vendor/` — fonts and icons, self-hosted, no CDN, no internet needed at runtime: Figtree, Bricolage
-  Grotesque, Vazirmatn and Estedad (all OFL), Phosphor 2.1.2 (MIT). Each has its own `LICENSE-*.txt`.
+- `vendor/` — fonts and icons, self-hosted in the shipped package, no CDN, no internet needed at
+  runtime: Figtree, Bricolage Grotesque, Vazirmatn and Estedad (all OFL), Phosphor 2.1.2 (MIT). The
+  files themselves aren't kept in this repo's git history — `scripts/build-fonts.mjs` pulls them from
+  their own npm packages at build time (see README.md § Licenses); a published release already has
+  them baked in, so a project installing this package needs no build step of its own.
   A consuming app adds its own third-party widgets (date pickers, etc.) and recolours them through
   these tokens rather than introducing new raw values.
 
