@@ -28,6 +28,11 @@ Initial release, extracted from the Body app's production design system.
 - `AGENTS.md`: instructions for an agent working in a project that depends on this package — check
   for and pull updates before starting UI work, fix issues here first rather than patching around
   them locally.
+- `DESIGN.md`'s `.tabs` entry now documents the placement/float attributes (`data-nav`, `data-float`)
+  that were already in `style.css` but undocumented there.
+- `index.html`: a "Menu placement" section (Top/Left/Right/Floating, each a real independent instance
+  via an `<iframe>`, since the rule is keyed to `<html>` itself) and a "Right to left" side-by-side
+  comparison (logical properties, the mirrored "forward" chevron, the Farsi typeface switch).
 - `index.html` + a GitHub Pages deploy workflow (`.github/workflows/pages.yml`): the site itself is
   the living component reference, using the real fixed-position components (the nav bar, the FAB, a
   triggered dialog and toast) rather than flattened mockups — load it on a phone or a wide window and

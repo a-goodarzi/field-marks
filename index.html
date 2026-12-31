@@ -29,6 +29,7 @@
   .envs > div { border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); }
   .envs .env-label { padding: var(--s2) var(--s4); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); background: var(--surface-2); }
   @media (max-width: 40rem) { .envs { grid-template-columns: 1fr; } }
+  .nav-preview, .dir-preview { display: block; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
 </style>
 </head>
 <body>
@@ -190,6 +191,34 @@
     </section>
 
     <section>
+      <h2>Menu placement</h2>
+      <p style="color:var(--text-2)">This page's own nav follows the viewport (bottom under 60rem, sidebar from 60rem
+        up — see above). A project can also force a placement, or a see-through floating capsule, with one attribute
+        on <code>&lt;html&gt;</code> (DESIGN.md → Appearance): <code>data-nav="top"|"left"|"right"</code>, or
+        <code>data-float</code>. Each preview below is a real, independent instance of this system with that
+        attribute set — an <code>&lt;iframe&gt;</code>, not a redrawn mockup, since the rule is keyed to the root
+        element.</p>
+      <div class="grid-demo">
+        <div><p class="env-label">Top</p><iframe class="nav-preview" data-nav="top" style="width:100%;height:9rem"></iframe></div>
+        <div><p class="env-label">Left</p><iframe class="nav-preview" data-nav="left" style="width:100%;height:14rem"></iframe></div>
+        <div><p class="env-label">Right</p><iframe class="nav-preview" data-nav="right" style="width:100%;height:14rem"></iframe></div>
+        <div><p class="env-label">Floating</p><iframe class="nav-preview" data-float style="width:100%;height:14rem"></iframe></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Right to left</h2>
+      <p style="color:var(--text-2)">Sets <code>dir="rtl"</code> (and usually <code>lang</code>) on
+        <code>&lt;html&gt;</code> — logical properties throughout <code>style.css</code> follow automatically, and a
+        chevron that means "forward" mirrors with it (DESIGN.md → Translation and RTL). Forced per panel, like the
+        light/dark comparison above.</p>
+      <div class="envs">
+        <div><p class="env-label">LTR</p><iframe class="dir-preview" data-dir="ltr" data-lang="en" style="width:100%;height:7rem"></iframe></div>
+        <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa" style="width:100%;height:7rem"></iframe></div>
+      </div>
+    </section>
+
+    <section>
       <h2>Dialog &amp; toast</h2>
       <p style="color:var(--text-2)">Also real, triggered here rather than forced open, so the entrance animation and
         backdrop are the genuine ones.</p>
@@ -223,6 +252,39 @@
   <div class="toast" id="toast" role="status" hidden>Saved</div>
 
 <script>
+  // Each preview is a full, independent document — the rules it demonstrates (data-nav, data-float,
+  // dir) are keyed to <html> itself, so a scoped wrapper div can't trigger them; an iframe can.
+  function previewDoc(htmlAttrs, bodyHtml) {
+    var attrs = Object.keys(htmlAttrs).map(function (k) {
+      return htmlAttrs[k] === true ? k : k + '="' + htmlAttrs[k] + '"';
+    }).join(" ");
+    return "<!doctype html><html " + attrs + "><head><meta charset=utf-8>" +
+      '<link rel=stylesheet href="vendor/icons.css"><link rel=stylesheet href="tokens.css">' +
+      '<link rel=stylesheet href="style.css"></head><body style="margin:0">' + bodyHtml + "</body></html>";
+  }
+
+  var navBody = '<main style="padding:1rem 1rem 6rem"><p style="color:var(--text-2);font-size:.85rem;margin:0">Page content</p></main>' +
+    '<nav class="tabs"><div class="logo">FM</div>' +
+    '<a href="#" aria-current="true"><i class="ph ph-house"></i>Home</a>' +
+    '<a href="#"><i class="ph ph-star"></i>Saved</a>' +
+    '<a href="#"><i class="ph ph-chart-line-up"></i>Progress</a></nav>';
+  document.querySelectorAll(".nav-preview").forEach(function (f) {
+    var attrs = "float" in f.dataset ? { "data-float": true } : { "data-nav": f.dataset.nav };
+    f.srcdoc = previewDoc(attrs, navBody);
+  });
+
+  function dirBody(lang) {
+    var en = lang === "en";
+    return '<main style="padding:1.25rem"><a class="row" href="#" style="pointer-events:none">' +
+      '<span class="chip"><i class="ph ph-star"></i></span>' +
+      '<span class="grow"><strong>' + (en ? "Saved items" : "موارد ذخیره‌شده") + "</strong>" +
+      '<span class="muted">' + (en ? "12 total" : "۱۲ مورد") + "</span></span>" +
+      '<i class="ph ph-caret-right"></i></a></main>';
+  }
+  document.querySelectorAll(".dir-preview").forEach(function (f) {
+    f.srcdoc = previewDoc({ dir: f.dataset.dir, lang: f.dataset.lang }, dirBody(f.dataset.lang));
+  });
+
   var dialog = document.getElementById("demo-dialog");
   document.getElementById("open-dialog").onclick = function () { dialog.showModal(); };
   dialog.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { dialog.close(); }; });
