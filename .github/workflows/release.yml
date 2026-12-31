@@ -1,0 +1,52 @@
+name: Release
+
+# Pushing a tag like v1.0.0 builds the package, pulls that version's notes straight out of
+# CHANGELOG.md (so there's one place to write them, not two), publishes a GitHub Release with a
+# ready-to-install tarball attached, and (if an NPM_TOKEN secret is set) publishes to npm too.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      # This repo uses GitHub's experimental SHA-256 object format; actions/checkout's default git
+      # init otherwise produces a SHA-1 local repo that can't resolve the triggering commit against
+      # the SHA-256 remote on a push-triggered run (see .github/workflows/pages.yml for the same fix).
+      GIT_DEFAULT_HASH: sha256
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+      - run: npm install
+      - run: npm run build
+
+      - name: Extract this version's CHANGELOG section
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v ver="## $version" '
+            $0 ~ "^## " { if (found) exit; if (index($0, ver) == 1) { found=1; next } }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "No CHANGELOG.md section found starting with \"## $version\" — add one before tagging." >&2
+            exit 1
+          fi
+
+      - run: npm pack
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md ./*.tgz
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Publish to npm
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

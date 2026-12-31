@@ -19,6 +19,8 @@ system itself.
 
 ```sh
 npm install field-marks
+# or
+yarn add field-marks
 ```
 
 ```html
@@ -67,6 +69,34 @@ the complete Phosphor icon set, into `vendor/`, generating `vendor/fonts.generat
 Read `AGENTS.md`. In short: check the installed version against the latest release, update first,
 read every `CHANGELOG.md` entry in between, then write new UI — never patch around a design-system
 gap locally. If you hit a real gap, fix it here (branch + PR), release it, then pull the update.
+
+## Versioning
+
+Releases are tagged on GitHub (`vX.Y.Z`, [semver](https://semver.org)) and published as
+[GitHub Releases](https://github.com/a-goodarzi/field-marks/releases) — pushing a `v*.*.*` tag runs
+`.github/workflows/release.yml`, which builds the package, attaches it to an auto-created release
+whose notes are pulled straight from the matching `CHANGELOG.md` entry, and (when an `NPM_TOKEN`
+repo secret is set — an npm "Automation" token from your npmjs.com account settings) publishes the
+same build to the npm registry in the same run.
+
+Bare `npm install field-marks` (or `yarn add field-marks`) always installs whichever version
+currently carries the registry's `latest` dist-tag — in effect, whatever version the most recent
+`npm publish` ran with, not automatically "the highest version number" if releases were ever
+published out of order. A pre-release can be published under a different tag (`npm publish --tag
+next`) without ever touching what plain `npm install field-marks` resolves to.
+
+To pin an exact version instead of tracking `latest` (or `main`):
+
+- **npm, once published to the registry:** `npm install field-marks@1.0.0`, or pin a range in
+  `package.json` (`"field-marks": "1.0.0"` for an exact version, `"^1.0.0"` to also accept non-breaking
+  updates).
+- **npm, straight from GitHub (works today, no registry publish needed):**
+  `npm install github:a-goodarzi/field-marks#v1.0.0`
+- **Plain git:** `git clone --branch v1.0.0 --depth 1 https://github.com/a-goodarzi/field-marks.git`,
+  or add it as a submodule pinned to that tag.
+- **No pin at all** (not recommended for anything but trying the system out) tracks `main`, which can
+  change under you at any time — see `AGENTS.md` for why a real project should always pin and update
+  deliberately instead.
 
 ## Licenses
 
