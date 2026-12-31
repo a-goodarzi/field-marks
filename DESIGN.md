@@ -209,6 +209,27 @@ to a square, `"8"` nearly doubles today's roundness. This is a tool for a projec
 (or offer as a person's own preference, the same way Appearance does for light/dark) — not something
 this document's own components switch between themselves.
 
+**How to use it:**
+
+- **Pick a fixed house style once**, at the document level, same as choosing a brand colour — nothing
+  to wire up:
+  ```html
+  <html data-radius="7">
+  ```
+- **Offer it as a person's own setting**, the same pattern Appearance's `applyTheme()` already uses
+  (save the choice, apply it before first paint so it never flashes the default):
+  ```js
+  function applyRadius(level) {           // level: "1".."8"
+    document.documentElement.dataset.radius = level;
+    localStorage.setItem("radius", level);
+  }
+  // next load, before first paint (e.g. the same inline <script> in <head> that restores theme):
+  var r = localStorage.getItem("radius");
+  if (r) document.documentElement.dataset.radius = r;
+  ```
+- **Leave it unset** to keep today's exact values (`--radius-scale: 1`) — no attribute, no behaviour
+  change, nothing to migrate for a project that doesn't want this.
+
 ## Elevation
 
 Shadow colour is drawn from the warm ink hue (`oklch(20% 0.02 45 / α)`), never neutral black, so

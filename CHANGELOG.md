@@ -35,7 +35,12 @@ Initial release, extracted from the Body app's production design system.
   single live `--radius-scale` multiplier (default `1`, today's values unchanged) switched via
   `html[data-radius="1".."8"]` — the same mechanism as `data-theme`/`data-nav` — so a project can dial
   every tile sharper or rounder together, instantly, without hand-picking new values per component.
-  `--r-full` (pills) is deliberately never scaled — DESIGN.md's Radius section explains why.
+  `--r-full` (pills) is deliberately never scaled — DESIGN.md's Radius section explains why, and now
+  also gives concrete "how to use it" snippets (a fixed house style, or a saved person's preference
+  the same way Appearance's `applyTheme()` works).
+- `index.html`: a "Radius" section — swatches for all 8 ladder steps, and four real, independent
+  `<iframe>` instances of the same sample card at different `data-radius` levels, showing every tile
+  getting sharper/rounder together while the pill button in the same card stays a pill throughout.
 - `index.html`: a "Menu placement" section (Top/Left/Right/Floating, each a real independent instance
   via an `<iframe>`, since the rule is keyed to `<html>` itself) and a "Right to left" side-by-side
   comparison (logical properties, the mirrored "forward" chevron, the Farsi typeface switch).

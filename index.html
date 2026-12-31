@@ -29,7 +29,7 @@
   .envs > div { border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); }
   .envs .env-label { padding: var(--s2) var(--s4); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); background: var(--surface-2); }
   @media (max-width: 40rem) { .envs { grid-template-columns: 1fr; } }
-  .nav-preview, .dir-preview { display: block; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
+  .nav-preview, .dir-preview, .radius-preview { display: block; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
 </style>
 </head>
 <body>
@@ -114,6 +114,33 @@
       <div class="type-row"><span class="tok">--fs-m</span><p style="margin:0">Body text, the default voice for every sentence.</p></div>
       <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s);color:var(--text-2)">Muted meta text</span></div>
       <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs);color:var(--text-2)">Fine print</span></div>
+    </section>
+
+    <section>
+      <h2>Radius</h2>
+      <p style="color:var(--text-2)">The full tile ladder <code>--r-1</code>…<code>--r-8</code> — <code>--r-s</code>/
+        <code>--r-m</code>/<code>--r-l</code> (used everywhere else on this page) are aliases onto steps 4, 5 and 7.
+        Pills (<code>--r-full</code>) are a separate shape language and aren't part of this ladder.</p>
+      <div class="row-wrap">
+        <div class="swatch"><i style="border-radius:var(--r-1);background:var(--surface-2)"></i><span>--r-1 · 0</span></div>
+        <div class="swatch"><i style="border-radius:var(--r-2);background:var(--surface-2)"></i><span>--r-2 · 4px</span></div>
+        <div class="swatch"><i style="border-radius:var(--r-3);background:var(--surface-2)"></i><span>--r-3 · 8px</span></div>
+        <div class="swatch"><i style="border-radius:var(--r-4);background:var(--surface-2)"></i><span>--r-4 · 14px (--r-s)</span></div>
+        <div class="swatch"><i style="border-radius:var(--r-5);background:var(--surface-2)"></i><span>--r-5 · 20px (--r-m)</span></div>
+        <div class="swatch"><i style="border-radius:var(--r-6);background:var(--surface-2)"></i><span>--r-6 · 28px</span></div>
+        <div class="swatch"><i style="border-radius:var(--r-7);background:var(--surface-2)"></i><span>--r-7 · 32px (--r-l)</span></div>
+        <div class="swatch"><i style="border-radius:var(--r-8);background:var(--surface-2)"></i><span>--r-8 · 44px</span></div>
+      </div>
+      <p style="color:var(--text-2);margin-top:var(--s4)">A project can dial every tile above sharper or rounder
+        together with one live setting — <code>html[data-radius="1".."8"]</code>, the same mechanism as Appearance.
+        Four levels of the same card, each a real, independent instance (an <code>&lt;iframe&gt;</code>, since the
+        rule is keyed to <code>&lt;html&gt;</code> itself):</p>
+      <div class="grid-demo">
+        <div><p class="env-label">1 — sharp</p><iframe class="radius-preview" data-radius="1" style="width:100%;height:9rem"></iframe></div>
+        <div><p class="env-label">4</p><iframe class="radius-preview" data-radius="4" style="width:100%;height:9rem"></iframe></div>
+        <div><p class="env-label">5 — default</p><iframe class="radius-preview" data-radius="5" style="width:100%;height:9rem"></iframe></div>
+        <div><p class="env-label">8 — round</p><iframe class="radius-preview" data-radius="8" style="width:100%;height:9rem"></iframe></div>
+      </div>
     </section>
 
     <section>
@@ -283,6 +310,13 @@
   }
   document.querySelectorAll(".dir-preview").forEach(function (f) {
     f.srcdoc = previewDoc({ dir: f.dataset.dir, lang: f.dataset.lang }, dirBody(f.dataset.lang));
+  });
+
+  var radiusBody = '<main style="padding:.75rem"><div class="card" style="padding:var(--s3)">' +
+    '<div class="row-wrap" style="gap:.5rem"><span class="chip"><i class="ph ph-star"></i></span>' +
+    '<button class="btn primary" style="pointer-events:none">Primary</button></div></main>';
+  document.querySelectorAll(".radius-preview").forEach(function (f) {
+    f.srcdoc = previewDoc({ "data-radius": f.dataset.radius }, radiusBody);
   });
 
   var dialog = document.getElementById("demo-dialog");
