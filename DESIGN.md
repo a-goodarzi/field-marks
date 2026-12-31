@@ -119,10 +119,11 @@ inconsistency the Home/Workouts/Medicine pass left behind.
 ### Accent themes
 
 Ember (hue 29) is the default brand hue — the one colour used for action, the current/record marker,
-and the FAB/hero gradient. A project can swap it for one of four alternates, live, with one attribute:
+and the FAB/hero gradient. A project can swap it for one of seven alternates, live, with one attribute:
 
 ```html
-<html data-accent="ocean">   <!-- or "forest", "violet", "rose"; no attribute = Ember -->
+<html data-accent="ocean">
+<!-- or "forest", "violet", "rose", "teal", "indigo", "slate"; no attribute = Ember -->
 ```
 
 Same mechanism as `data-theme`/`data-nav`/`data-radius` — no JavaScript beyond setting it, and nothing
@@ -135,14 +136,19 @@ and every neutral stays exactly as `:root` defines it, only `--brand`/`--brand-1
 | (default) | 29 (Ember) | warm red-orange |
 | `ocean` | ~220–235 | blue-teal, deliberately quieter (chroma 0.11–0.14, not 0.19) — designed as a medical-safety accent: blue reads as calm, and keeping it quieter than a full-strength accent means a true red danger/warning elsewhere on screen still reads as the loudest thing on the page |
 | `forest` | 150 | green |
+| `teal` | 185 | blue-green, between forest and ocean |
 | `violet` | 290 | purple |
+| `indigo` | 265 | blue-purple, between ocean and violet |
 | `rose` | 350 | pink-red |
+| `slate` | 250 | deliberately quiet (chroma 0.04–0.06, not 0.19) — not a safety constraint like `ocean`, just a project that wants "action" to read as quiet confidence rather than energy, e.g. an enterprise/productivity tool where Ember's full chroma everywhere would feel too loud |
 
-`forest`/`violet`/`rose` follow Ember's own derivation exactly — `--brand-1` is hue+11, `--brand-2` is
-hue−11, `--gradient-strong`'s stops are hue+4/hue−13, same chroma and lightness bands — so adding
-another accent later is a one-line hue choice, not a hand-tuned exception. `ocean` is the one
-deliberate departure, for the medical-safety reason above; pick a new theme's chroma mechanically
-unless it has an equally concrete reason not to.
+`forest`/`violet`/`rose`/`teal`/`indigo` follow Ember's own derivation exactly — `--brand-1` is
+hue+11, `--brand-2` is hue−11, `--gradient-strong`'s stops are hue+4/hue−13, same chroma and lightness
+bands — so adding another full-strength accent later is a one-line hue choice, not a hand-tuned
+exception. `ocean` and `slate` are the two deliberate departures, each for the stated reason above —
+pick a new theme's chroma mechanically unless it has an equally concrete reason not to. Hues are
+spaced around the wheel deliberately (29/150/185/220–235/250/265/290/350), never within ~25° of each
+other or of a signal hue, so no two themes — or a theme and a signal colour — read as the same colour.
 
 **Only the accent moves.** A theme never touches a signal colour's meaning (weight stays Azure,
 medicine stays Moss, and so on) — it would undermine "colour alone tells you what kind of thing

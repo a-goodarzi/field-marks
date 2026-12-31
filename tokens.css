@@ -144,17 +144,15 @@ html[lang="fa"] { --font: "Vazirmatn", system-ui, sans-serif; --font-display: "E
 /* ---- Accent themes: one formula, several hues ----
    The default accent is Ember (hue 29, defined in :root above). A project can switch the whole brand
    hue — the one colour used for action, the current/record marker, and the FAB/hero gradient — to one
-   of these instead, live, via html[data-accent="ocean"|"forest"|"violet"|"rose"]: the same
-   attribute-on-html mechanism as data-theme/data-nav/data-radius, so nothing but CSS custom properties
-   changes. Every signal colour (--blue, --green, --amber, --violet, --volt) and every neutral stays
-   exactly as :root defines them regardless of accent — only the one "action" hue moves.
-   forest/violet/rose follow Ember's own derivation exactly (brand-1 = hue+11, brand-2 = hue-11,
-   gradient-strong = hue+4/hue-13, chroma 0.19/0.16 light/dark, matching lightness bands) so a new
-   accent is a one-line hue change, not a hand-tuned exception. ocean is the one deliberate exception:
-   it keeps its original hand-tuned, quieter chroma (0.11–0.14, not 0.19) — it was designed as a
-   medical-safety accent (blue reads as calm, the colour of diabetes awareness) specifically so a true
-   red danger/warning elsewhere on screen still reads as the loudest thing, which a full-strength
-   accent would undercut. */
+   of these instead, live, via html[data-accent="ocean"|"forest"|"violet"|"rose"|"teal"|"indigo"|
+   "slate"]: the same attribute-on-html mechanism as data-theme/data-nav/data-radius, so nothing but
+   CSS custom properties changes. Every signal colour (--blue, --green, --amber, --violet, --volt) and
+   every neutral stays exactly as :root defines them regardless of accent — only the one "action" hue
+   moves. forest/violet/rose/teal/indigo follow Ember's own derivation exactly (brand-1 = hue+11,
+   brand-2 = hue-11, gradient-strong = hue+4/hue-13, chroma 0.19/0.16 light/dark, matching lightness
+   bands) so a new full-strength accent is a one-line hue change, not a hand-tuned exception. ocean and
+   slate are the two deliberate exceptions, each quieter than 0.19 chroma for its own stated reason (see
+   each block) — a new quiet accent needs an equally concrete reason, or it should follow the formula. */
 html[data-accent="ocean"] {
   --brand-1: oklch(64% 0.12 215);
   --brand-2: oklch(48% 0.14 255);
@@ -190,4 +188,34 @@ html[data-accent="rose"] {
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 354), oklch(44% 0.17 337));
   --shadow-brand: 0 10px 24px oklch(57% 0.19 350 / 38%);
+}
+html[data-accent="teal"] {
+  --brand-1: oklch(66% 0.19 196);
+  --brand-2: oklch(53% 0.19 174);
+  --brand: light-dark(oklch(57% 0.19 185), oklch(74% 0.16 185));
+  --brand-soft: light-dark(oklch(94% 0.04 185), oklch(28% 0.07 185));
+  --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 189), oklch(44% 0.17 172));
+  --shadow-brand: 0 10px 24px oklch(57% 0.19 185 / 38%);
+}
+html[data-accent="indigo"] {
+  --brand-1: oklch(66% 0.19 276);
+  --brand-2: oklch(53% 0.19 254);
+  --brand: light-dark(oklch(57% 0.19 265), oklch(74% 0.16 265));
+  --brand-soft: light-dark(oklch(94% 0.04 265), oklch(28% 0.07 265));
+  --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 269), oklch(44% 0.17 252));
+  --shadow-brand: 0 10px 24px oklch(57% 0.19 265 / 38%);
+}
+/* slate: a second deliberate low-chroma exception, for the opposite reason to ocean — not a safety
+   constraint, just a project that wants "action" to read as quiet confidence rather than energy (an
+   enterprise/productivity tool where Ember's full chroma everywhere would feel too loud). */
+html[data-accent="slate"] {
+  --brand-1: oklch(66% 0.05 258);
+  --brand-2: oklch(53% 0.06 242);
+  --brand: light-dark(oklch(50% 0.04 250), oklch(78% 0.04 250));
+  --brand-soft: light-dark(oklch(94% 0.015 250), oklch(27% 0.025 250));
+  --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  --gradient-strong: linear-gradient(135deg, oklch(52% 0.05 254), oklch(40% 0.05 238));
+  --shadow-brand: 0 10px 24px oklch(50% 0.04 250 / 30%);
 }
