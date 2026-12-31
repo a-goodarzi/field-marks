@@ -19,6 +19,10 @@ jobs:
       # init otherwise produces a SHA-1 local repo that can't resolve the triggering commit against
       # the SHA-256 remote on a push-triggered run (see .github/workflows/pages.yml for the same fix).
       GIT_DEFAULT_HASH: sha256
+      # The secrets context can't be used directly in a step's `if:` — GitHub's workflow validator
+      # rejects it outright (silently: the run never even starts, it just vanishes). Mirroring it into
+      # a job-level env var first, then checking that in `if:`, is the documented workaround.
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Publish to npm
-        if: ${{ secrets.NPM_TOKEN != '' }}
+        if: ${{ env.NPM_TOKEN != '' }}
         run: npm publish --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
