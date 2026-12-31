@@ -54,3 +54,9 @@ Initial release, extracted from the Body app's production design system.
   isn't specific to a fitness app. There's no separate landing page and demo page. Pages can't run a
   build step on its own, so the workflow fetches the fonts/icons and copies only the served files
   into the deployed artifact.
+- `tokens.css`: generalized the old Body-specific "diabetes mode" accent override into a general
+  `html[data-accent="ocean"|"forest"|"violet"|"rose"]` theme mechanism (`ocean` keeps the original
+  hand-tuned values and its medical-safety reasoning; `forest`/`violet`/`rose` are new, derived
+  mechanically from Ember's own formula). `DESIGN.md`'s Colour system gets an "Accent themes"
+  subsection with the hue table and a how-to-use snippet; `index.html` gets an "Accent themes" demo
+  (5 real `<iframe>` instances, one per theme).

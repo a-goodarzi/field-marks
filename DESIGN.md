@@ -116,6 +116,40 @@ direction is used to colour a number; it exists because the What-if panel alread
 change from data the person entered, and leaving a goal-aligned prediction in plain text was the one
 inconsistency the Home/Workouts/Medicine pass left behind.
 
+### Accent themes
+
+Ember (hue 29) is the default brand hue — the one colour used for action, the current/record marker,
+and the FAB/hero gradient. A project can swap it for one of four alternates, live, with one attribute:
+
+```html
+<html data-accent="ocean">   <!-- or "forest", "violet", "rose"; no attribute = Ember -->
+```
+
+Same mechanism as `data-theme`/`data-nav`/`data-radius` — no JavaScript beyond setting it, and nothing
+else in the palette moves: every signal colour (`--blue`, `--green`, `--amber`, `--violet`, `--volt`)
+and every neutral stays exactly as `:root` defines it, only `--brand`/`--brand-1`/`--brand-2`/
+`--brand-soft`/`--gradient`/`--gradient-strong`/`--shadow-brand` change.
+
+| Theme | Hue | Note |
+|---|---|---|
+| (default) | 29 (Ember) | warm red-orange |
+| `ocean` | ~220–235 | blue-teal, deliberately quieter (chroma 0.11–0.14, not 0.19) — designed as a medical-safety accent: blue reads as calm, and keeping it quieter than a full-strength accent means a true red danger/warning elsewhere on screen still reads as the loudest thing on the page |
+| `forest` | 150 | green |
+| `violet` | 290 | purple |
+| `rose` | 350 | pink-red |
+
+`forest`/`violet`/`rose` follow Ember's own derivation exactly — `--brand-1` is hue+11, `--brand-2` is
+hue−11, `--gradient-strong`'s stops are hue+4/hue−13, same chroma and lightness bands — so adding
+another accent later is a one-line hue choice, not a hand-tuned exception. `ocean` is the one
+deliberate departure, for the medical-safety reason above; pick a new theme's chroma mechanically
+unless it has an equally concrete reason not to.
+
+**Only the accent moves.** A theme never touches a signal colour's meaning (weight stays Azure,
+medicine stays Moss, and so on) — it would undermine "colour alone tells you what kind of thing
+you're looking at" if the one hue meaning "action" could land on the same hue already meaning
+something else for a given project's palette. Picking a new accent is a brand choice, not a
+re-reading of what every colour on screen means.
+
 ### Documented exceptions (the only colours not drawn from a token)
 
 - Pure white (`#fff`) as text/icon/stroke colour sitting on a gradient or a saturated signal fill
