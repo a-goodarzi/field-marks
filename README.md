@@ -6,8 +6,9 @@ type scale, pills for anything tappable, rounded tiles for anything read as a su
 
 `DESIGN.md` is the full write-up (identity, colour/type/spacing derivation, every component, rules);
 `tokens.css` and `style.css` are the real, working source — not a rewrite — so anything built from
-the doc alone will already match pixel-for-pixel. See `demo/index.html` for a living reference of
-every component.
+the doc alone will already match pixel-for-pixel. **This site itself (`index.html`) is the living
+reference** — every component on it is real `style.css`/`tokens.css`, nothing reproduced or
+approximated, including a working light/dark/system toggle.
 
 **If you're an agent:** read `AGENTS.md` before doing any UI work in a project that depends on this
 package — it covers checking for and pulling updates first, and what to do if you find a gap in the
@@ -36,9 +37,10 @@ siblings, and link them the same way.
 
 The actual font and icon files aren't committed to git — `npm install` pulls them in as regular npm
 packages (Fontsource, Phosphor — see Licenses below), and `npm run build` (also runs automatically
-before `npm pack`/`npm publish` via `prepack`) copies the specific files/weights this system uses into
-`vendor/` and generates `vendor/fonts.generated.css`, which `tokens.css` imports. Run `npm install &&
-npm run build` once before opening `demo/index.html` or `index.html` locally.
+before `npm pack`/`npm publish` via `prepack`) copies the specific font weights this system uses, and
+the complete Phosphor icon set, into `vendor/`, generating `vendor/fonts.generated.css` (which
+`tokens.css` imports) and `vendor/icons.css`. Run `npm install && npm run build` once before opening
+`index.html` locally.
 
 ## Setup
 

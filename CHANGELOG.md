@@ -15,18 +15,20 @@ Initial release, extracted from the Body app's production design system.
 - `style.css`: every component in `DESIGN.md`'s inventory (buttons, icon buttons, chips, tags, cards,
   the hero, stat tiles, inputs, the segmented control, dialogs/sheets, the toast, the tab bar, the
   FAB, the meter, the BMI-style scale), each built only from the tokens above.
-- `vendor/`: self-hosted Figtree, Bricolage Grotesque, Vazirmatn, Estedad (OFL) and Phosphor 2.1.2
-  icons (MIT) — no CDN, no runtime font loading from a third party. The actual files aren't kept in
-  this repo's git history; `scripts/build-fonts.mjs` pulls them from their own npm packages
-  (Fontsource, Phosphor) at build time, so there's one canonical upstream source per font instead of
-  a copy of the binary and its license text living here too. A published release already has them
-  baked in — installing this package needs no build step of its own.
+- `vendor/`: self-hosted Figtree, Bricolage Grotesque, Vazirmatn, Estedad (OFL) and the full Phosphor
+  icon set, both weights (MIT) — no CDN, no runtime font loading from a third party. The actual files
+  aren't kept in this repo's git history; `scripts/build-fonts.mjs` pulls them from their own npm
+  packages (Fontsource, Phosphor) at build time, so there's one canonical upstream source per font
+  instead of a copy of the binary and its license text living here too. `vendor/icons.css` is
+  generated from Phosphor's complete set rather than a hand-picked subset, so any icon it ships is
+  available, not just the ones an earlier app happened to use. A published release already has
+  everything baked in — installing this package needs no build step or network access of its own.
 - `DESIGN.md`: the full write-up — identity, every scale's derivation, the component inventory, the
   "read at a glance" content rules, and the Farsi/RTL conventions.
 - `AGENTS.md`: instructions for an agent working in a project that depends on this package — check
   for and pull updates before starting UI work, fix issues here first rather than patching around
   them locally.
-- `demo/index.html` + a GitHub Pages deploy workflow (`.github/workflows/pages.yml`): a built,
-  deployed live reference of every component, plus a landing page (`index.html`) — Pages can't run a
-  build step on its own, so the workflow fetches the fonts and copies only the served files into the
-  deployed artifact.
+- `index.html` + a GitHub Pages deploy workflow (`.github/workflows/pages.yml`): the site itself is
+  the living component reference, with a working light/dark/system toggle — there's no separate
+  landing page and demo page. Pages can't run a build step on its own, so the workflow fetches the
+  fonts/icons and copies only the served files into the deployed artifact.
