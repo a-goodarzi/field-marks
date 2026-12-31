@@ -19,6 +19,10 @@
      this page doesn't have; cleared back out just below. */
   @media (min-width: 60rem) { body { padding-inline-start: 0; } }
   pre { margin: 0; padding: var(--s4); border-radius: var(--r-s); background: var(--surface-2); overflow-x: auto; font-size: var(--fs-s); }
+  /* a long inline attribute-value list like html[data-accent="ocean"|"forest"|...] has no space to
+     break at; without this it forces the whole page wider than the viewport on a narrow screen
+     instead of wrapping — the actual cause of a page-wide horizontal scroll on mobile. */
+  code { overflow-wrap: break-word; word-break: break-word; }
   .links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s4) 0; }
   section { margin-top: var(--s6); }
   section > h2 { margin-bottom: var(--s3); }
@@ -28,12 +32,18 @@
   .swatch span { font-size: var(--fs-s); color: var(--text-2); }
   .type-row { display: flex; align-items: baseline; gap: var(--s3); }
   .type-row span.tok { width: 7rem; color: var(--text-2); font-size: var(--fs-s); }
-  .grid-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--s3); }
-  .envs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
-  .envs > div { border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); }
+  /* grid/flex items default to min-width: auto, which lets a wide child (an <iframe> especially —
+     browsers give it an intrinsic 300px box regardless of its own CSS width) refuse to shrink below
+     its content size and overflow the row — the page-wide horizontal scroll this caused on narrow
+     screens. min-width: 0 on every grid cell (and the preview elements themselves) lets them actually
+     shrink to the track width instead. */
+  .grid-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--s3); min-width: 0; }
+  .grid-demo > * { min-width: 0; }
+  .envs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); min-width: 0; }
+  .envs > div { border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); min-width: 0; }
   .envs .env-label { padding: var(--s2) var(--s4); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); background: var(--surface-2); }
   @media (max-width: 40rem) { .envs { grid-template-columns: 1fr; } }
-  .nav-preview, .dir-preview, .radius-preview, .accent-preview { display: block; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
+  .nav-preview, .dir-preview, .radius-preview, .accent-preview { display: block; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
 </style>
 </head>
 <body>
@@ -115,18 +125,18 @@
         themes); nothing else in the palette moves. Each preview is a real, independent instance (an
         <code>&lt;iframe&gt;</code>, since the rule is keyed to <code>&lt;html&gt;</code> itself).</p>
       <div class="grid-demo">
-        <div><p class="env-label">Ember (default)</p><iframe class="accent-preview" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Ocean</p><iframe class="accent-preview" data-accent="ocean" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Forest</p><iframe class="accent-preview" data-accent="forest" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Violet</p><iframe class="accent-preview" data-accent="violet" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Rose</p><iframe class="accent-preview" data-accent="rose" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Teal</p><iframe class="accent-preview" data-accent="teal" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Indigo</p><iframe class="accent-preview" data-accent="indigo" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Slate (quiet)</p><iframe class="accent-preview" data-accent="slate" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Navy (enterprise)</p><iframe class="accent-preview" data-accent="navy" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Plum</p><iframe class="accent-preview" data-accent="plum" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Gold</p><iframe class="accent-preview" data-accent="gold" style="width:100%;height:9.5rem"></iframe></div>
-        <div><p class="env-label">Crimson</p><iframe class="accent-preview" data-accent="crimson" style="width:100%;height:9.5rem"></iframe></div>
+        <div><p class="env-label">Ember (default)</p><iframe class="accent-preview" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Ocean</p><iframe class="accent-preview" data-accent="ocean" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Forest</p><iframe class="accent-preview" data-accent="forest" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Violet</p><iframe class="accent-preview" data-accent="violet" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Rose</p><iframe class="accent-preview" data-accent="rose" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Teal</p><iframe class="accent-preview" data-accent="teal" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Indigo</p><iframe class="accent-preview" data-accent="indigo" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Slate (quiet)</p><iframe class="accent-preview" data-accent="slate" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Navy (enterprise)</p><iframe class="accent-preview" data-accent="navy" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Plum</p><iframe class="accent-preview" data-accent="plum" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Gold</p><iframe class="accent-preview" data-accent="gold" style="width:100%;height:12rem"></iframe></div>
+        <div><p class="env-label">Crimson</p><iframe class="accent-preview" data-accent="crimson" style="width:100%;height:12rem"></iframe></div>
       </div>
     </section>
 
@@ -255,7 +265,7 @@
         element.</p>
       <div class="grid-demo">
         <div><p class="env-label">Default (under 60rem)</p><iframe class="nav-preview" style="width:100%;height:14rem"></iframe></div>
-        <div><p class="env-label">Top</p><iframe class="nav-preview" data-nav="top" style="width:100%;height:9rem"></iframe></div>
+        <div><p class="env-label">Top</p><iframe class="nav-preview" data-nav="top" style="width:100%;height:14rem"></iframe></div>
         <div><p class="env-label">Left</p><iframe class="nav-preview" data-nav="left" style="width:100%;height:14rem"></iframe></div>
         <div><p class="env-label">Right</p><iframe class="nav-preview" data-nav="right" style="width:100%;height:14rem"></iframe></div>
         <div><p class="env-label">Floating</p><iframe class="nav-preview" data-float style="width:100%;height:14rem"></iframe></div>
