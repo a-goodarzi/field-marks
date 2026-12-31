@@ -62,3 +62,11 @@ Initial release, extracted from the Body app's production design system.
   every signal colour and each other). `DESIGN.md`'s Colour system gets an "Accent themes" subsection
   with the hue table and a how-to-use snippet; `index.html` gets an "Accent themes" demo (8 real
   `<iframe>` instances, one per theme including the default).
+
+## Unreleased
+
+- `tokens.css`: 4 more accent themes — `navy` (a third deliberately-tuned exception, the conventional
+  darker/richer "enterprise" read, distinct from `slate`'s pale quiet and `indigo`'s vivid blue-purple
+  despite a similar hue), `plum`, `gold`, `crimson` (mechanical, filling the remaining open gaps on the
+  hue wheel). 12 themes total (11 named + the Ember default). DESIGN.md and the site demo updated to
+  match.
