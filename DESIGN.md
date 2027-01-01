@@ -318,6 +318,30 @@ passive transitions — overshoot everywhere would read as bouncy rather than co
 `prefers-reduced-motion: reduce` disables every animation/transition app-wide (existing global rule,
 unchanged).
 
+### Animation classes
+
+Add one class to an element. No JavaScript is needed to play it on load.
+
+| Class | Motion | Use it for |
+|---|---|---|
+| `.anim-fade` | fades in | content that has just loaded |
+| `.anim-rise` | comes up 0.5rem | cards and list items |
+| `.anim-drop` | comes down 1rem | banners and notices at the top |
+| `.anim-slide` | comes in from the start edge, mirrored in RTL | side content, next step |
+| `.anim-pop` | grows with a small overshoot | something the person just added |
+| `.anim-shake` | shakes once | a rejected value or action |
+| `.anim-pulse` | grows and shrinks, repeating | something waiting for attention |
+| `.anim-bounce` | hops, repeating | a hint to press or scroll |
+| `.anim-spin` | turns, repeating | a loading icon |
+| `.anim-shimmer` | a light sweeps across, repeating | a placeholder while loading |
+
+```html
+<div class="card anim-rise">Saved</div>
+```
+
+To play one again, remove the class, read `element.offsetWidth`, then add it back.
+`prefers-reduced-motion: reduce` switches all of them off, so never let motion be the only signal.
+
 ## Iconography
 
 Phosphor, outline `<i class="ph ph-name">` / filled `<i class="phf ph-name">` (active tab, icon
