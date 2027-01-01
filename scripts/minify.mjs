@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes a .min.css beside each stylesheet the package ships. Run after build-fonts.mjs, which
+// Writes a minified copy beside each stylesheet and script the package ships. Run after build-fonts.mjs, which
 // generates the two vendor files.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -16,4 +16,7 @@ for (const file of ["tokens.css", "style.css", "vendor/icons.css", "vendor/fonts
   writeFileSync(join(root, file.replace(/\.css$/, ".min.css")), code);
 }
 
-console.log("Built the .min.css files.");
+const script = transformSync(readFileSync(join(root, "field-marks.js"), "utf8"), { loader: "js", minify: true, legalComments: "none" });
+writeFileSync(join(root, "field-marks.min.js"), script.code);
+
+console.log("Built the minified files.");
