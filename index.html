@@ -58,12 +58,14 @@
 <body>
 
   <header class="appbar">
-    <div><h1>Field Marks</h1><p style="margin:0;color:var(--text-2)">A design system built so any agent or developer can build matching UI without guessing values.</p></div>
+    <div><h1>Field Marks <span class="tag" id="fm-version" style="--tone:var(--text-2);vertical-align:middle" hidden></span></h1><p style="margin:0;color:var(--text-2)">A design system built so any agent or developer can build matching UI without guessing values.</p></div>
     <span class="avatar" aria-hidden="true"></span>
   </header>
 
   <main>
-    <pre>npm install field-marks</pre>
+    <pre>npm install field-marks
+# or
+yarn add field-marks</pre>
     <div class="links">
       <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
       <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
@@ -79,17 +81,22 @@
       <h2>Global configuration</h2>
       <p style="color:var(--text-2)">These three controls set real attributes on this page's own <code>&lt;html&gt;</code>
         — the exact mechanisms DESIGN.md documents for a consuming app to offer its own users, not a simulation.
-        Everything below reacts live, the pill buttons throughout included.</p>
+        Everything below reacts live, the pill buttons throughout included. Each snippet updates to match
+        whatever you pick — it's the exact line that just ran, not a fixed example.</p>
 
       <p class="section-label" style="margin:var(--s4) 0 var(--s2)">Global theme</p>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">"System" clears the attribute and follows the OS;
+        "Light"/"Dark" force it.</p>
       <div class="segmented" id="fm-theme-tabs" style="max-width:20rem">
         <button type="button" data-theme="system" aria-pressed="true">System</button>
         <button type="button" data-theme="light" aria-pressed="false">Light</button>
         <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
       </div>
-      <pre style="margin-top:var(--s2)">document.documentElement.dataset.theme = "dark"; // "light", or clear it for "system"</pre>
+      <pre style="margin-top:var(--s2)" id="fm-theme-code">document.documentElement.removeAttribute("data-theme"); // System</pre>
 
       <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Global accent</p>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">Ember is the default; picking it again clears the
+        attribute rather than setting it to "ember" (there's no such value — DESIGN.md → Accent themes).</p>
       <div class="row-wrap" id="fm-accent-tabs">
         <button type="button" class="icon-btn" data-accent="" aria-pressed="true" aria-label="Ember (default)" style="background:var(--brand)"></button>
         <button type="button" class="icon-btn" data-accent="ocean" aria-pressed="false" aria-label="Ocean" style="background:oklch(52% 0.13 235)"></button>
@@ -104,16 +111,18 @@
         <button type="button" class="icon-btn" data-accent="gold" aria-pressed="false" aria-label="Gold" style="background:oklch(57% 0.19 50)"></button>
         <button type="button" class="icon-btn" data-accent="crimson" aria-pressed="false" aria-label="Crimson" style="background:oklch(57% 0.19 10)"></button>
       </div>
-      <pre style="margin-top:var(--s2)">document.documentElement.dataset.accent = "indigo"; // or remove the attribute for Ember</pre>
+      <pre style="margin-top:var(--s2)" id="fm-accent-code">document.documentElement.removeAttribute("data-accent"); // Ember</pre>
 
       <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Global radius</p>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">Any of "1" through "8" — see the Radius ladder
+        section below for what each level actually looks like.</p>
       <div class="segmented" id="fm-radius-tabs" style="max-width:28rem">
         <button type="button" data-radius="1">1</button><button type="button" data-radius="2">2</button>
         <button type="button" data-radius="3">3</button><button type="button" data-radius="4">4</button>
         <button type="button" data-radius="5" aria-pressed="true">5</button><button type="button" data-radius="6">6</button>
         <button type="button" data-radius="7">7</button><button type="button" data-radius="8">8</button>
       </div>
-      <pre style="margin-top:var(--s2)">document.documentElement.dataset.radius = "7"; // "1".."8"; remove it for the default (= "5")</pre>
+      <pre style="margin-top:var(--s2)" id="fm-radius-code">document.documentElement.dataset.radius = "5"; // the default</pre>
     </section>
 
     <section>
@@ -167,8 +176,10 @@
         <div class="swatch"><i style="background:var(--amber)"></i><span>--amber (Gold)</span></div>
         <div class="swatch"><i style="background:var(--violet)"></i><span>--violet (Iris)</span></div>
       </div>
-      <pre style="margin-top:var(--s3)">&lt;span class="chip blue"&gt;&lt;i class="ph ph-scales"&gt;&lt;/i&gt;&lt;/span&gt;
-&lt;!-- .blue/.green/.amber/.violet/.volt set --tone; .chip reads color/background from it --&gt;</pre>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">The colour modifier classes (<code>.blue</code>,
+        <code>.green</code>, <code>.amber</code>, <code>.violet</code>, <code>.volt</code>) set <code>--tone</code>;
+        <code>.chip</code> and <code>.tag</code> both read their colour and background from it.</p>
+      <pre style="margin-top:var(--s3)">&lt;span class="chip blue"&gt;&lt;i class="ph ph-scales"&gt;&lt;/i&gt;&lt;/span&gt;</pre>
     </section>
 
     <section>
@@ -176,8 +187,9 @@
       <p style="color:var(--text-2)">The one hue meaning "action" — <code>--brand</code> and the hero/FAB gradient —
         can be swapped live with <code>html[data-accent="ocean"|"forest"|"teal"|"violet"|"indigo"|"rose"|"slate"|"navy"|"plum"|"gold"|"crimson"]</code> (DESIGN.md → Accent
         themes); nothing else in the palette moves. Each preview is a real, independent instance (an
-        <code>&lt;iframe&gt;</code>, since the rule is keyed to <code>&lt;html&gt;</code> itself).</p>
-      <pre style="margin-bottom:var(--s3)">&lt;html data-accent="indigo"&gt; &lt;!-- or omit the attribute for Ember --&gt;</pre>
+        <code>&lt;iframe&gt;</code>, since the rule is keyed to <code>&lt;html&gt;</code> itself). Omitting the
+        attribute (rather than setting any value) is how a project gets Ember back.</p>
+      <pre style="margin-bottom:var(--s3)">&lt;html data-accent="indigo"&gt;</pre>
       <div class="grid-demo">
         <div><p class="env-label">Ember (default)</p><iframe class="accent-preview" style="width:100%;height:12rem"></iframe></div>
         <div><p class="env-label">Ocean</p><iframe class="accent-preview" data-accent="ocean" style="width:100%;height:12rem"></iframe></div>
@@ -204,8 +216,9 @@
       <div class="type-row"><span class="tok">--fs-m</span><p style="margin:0">Body text, the default voice for every sentence.</p></div>
       <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s);color:var(--text-2)">Muted meta text</span></div>
       <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs);color:var(--text-2)">Fine print</span></div>
-      <pre style="margin-top:var(--s3)">&lt;strong style="font: 800 var(--fs-xxl) var(--font-display)"&gt;2,500 pts&lt;/strong&gt;
-&lt;!-- --font-display (numbers/titles) vs --font (everything else) — see DESIGN.md → Type system --&gt;</pre>
+      <p style="color:var(--text-2);font-size:var(--fs-s)"><code>--font-display</code> is for numbers and titles
+        only; <code>--font</code> is every sentence (DESIGN.md → Type system).</p>
+      <pre style="margin-top:var(--s3)">&lt;strong style="font: 800 var(--fs-xxl) var(--font-display)"&gt;2,500 pts&lt;/strong&gt;</pre>
     </section>
 
     <section>
@@ -331,12 +344,15 @@
         </div>
         <label>Note<textarea placeholder="Optional"></textarea></label>
       </form>
+      <p style="color:var(--text-2);font-size:var(--fs-s)"><code>.pair</code> is a 2-up row — only for fields
+        that belong side by side, like Name and Amount. Note sits outside it, as a normal full-width row;
+        nesting it inside <code>.pair</code> instead would strand it in one column with an empty gap beside it.</p>
       <pre style="margin-top:var(--s3);max-width:24rem">&lt;form&gt;
-  &lt;div class="pair"&gt;&lt;!-- .pair is a 2-up row: only for fields that belong side by side --&gt;
+  &lt;div class="pair"&gt;
     &lt;label&gt;Name&lt;input&gt;&lt;/label&gt;
     &lt;label&gt;Amount&lt;input class="big"&gt;&lt;/label&gt;
   &lt;/div&gt;
-  &lt;label&gt;Note&lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;!-- full width, outside .pair --&gt;
+  &lt;label&gt;Note&lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;
 &lt;/form&gt;</pre>
     </section>
 
@@ -359,7 +375,7 @@
         show the bottom-bar form; the same markup becomes a left sidebar once the viewport (or, as
         here, the frame) reaches 60rem wide — this page itself doesn't keep a persistent nav, since it
         has nowhere for one to lead.</p>
-      <pre>&lt;html data-nav="left"&gt; &lt;!-- or "top"/"right", or data-float for the capsule look --&gt;</pre>
+      <pre>&lt;html data-nav="left"&gt;</pre>
     </section>
 
     <section>
@@ -372,21 +388,22 @@
         <div><p class="env-label">LTR</p><iframe class="dir-preview" data-dir="ltr" data-lang="en" style="width:100%;height:7rem"></iframe></div>
         <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa" style="width:100%;height:7rem"></iframe></div>
       </div>
-      <pre style="margin-top:var(--s3)">&lt;html dir="rtl" lang="fa"&gt; &lt;!-- style.css's logical properties and the mirrored chevron follow --&gt;</pre>
+      <pre style="margin-top:var(--s3)">&lt;html dir="rtl" lang="fa"&gt;</pre>
     </section>
 
     <section>
       <h2>FAB, dialog &amp; toast</h2>
       <p style="color:var(--text-2)">Also real, triggered here rather than kept fixed open/floating over the page, so
         the entrance animation and backdrop are the genuine ones — a one-page site has nowhere for a persistent
-        floating "add" button to lead, the way it would in an app.</p>
+        floating "add" button to lead, the way it would in an app. The dialog opens via <code>.showModal()</code>,
+        not the <code>open</code> attribute, for that same real entrance animation and backdrop.</p>
       <div class="row-wrap">
         <button type="button" class="fab" style="position:static" id="open-dialog-fab"><i class="ph ph-plus"></i></button>
         <button class="btn primary" id="open-dialog">Open a dialog</button>
         <button class="btn" id="show-toast">Show a toast</button>
       </div>
       <pre style="margin-top:var(--s3)">&lt;button class="fab"&gt;&lt;i class="ph ph-plus"&gt;&lt;/i&gt;&lt;/button&gt;
-&lt;dialog&gt;...&lt;/dialog&gt; &lt;!-- dialog.showModal() --&gt;
+&lt;dialog&gt;...&lt;/dialog&gt;
 &lt;div class="toast" role="status"&gt;Saved&lt;/div&gt;</pre>
     </section>
   </main>
@@ -483,7 +500,17 @@
 
   // "Global configuration": these set attributes on the real <html>, not an iframe — the rest of the
   // page (every button, chip, card below) reacts live, the same as a consuming app's own users would
-  // see, and every preview iframe above re-renders to pick up the new global state too.
+  // see, and every preview iframe above re-renders to pick up the new global state too. Each control's
+  // <pre> is kept in sync with the exact line that just ran, via updateCode below, rather than showing
+  // one fixed example regardless of what's actually selected.
+  function updateCode(datasetKey, value, label) {
+    var pre = document.getElementById("fm-" + datasetKey + "-code");
+    if (!pre) return;
+    var line = value
+      ? 'document.documentElement.dataset.' + datasetKey + ' = "' + value + '";'
+      : 'document.documentElement.removeAttribute("data-' + datasetKey + '");';
+    pre.textContent = label ? line + " // " + label : line;
+  }
   function wireLive(containerId, datasetKey, storageKey) {
     var container = document.getElementById(containerId);
     container.querySelectorAll("button").forEach(function (b) {
@@ -493,6 +520,7 @@
         if (value) { document.documentElement.dataset[datasetKey] = value; } else { delete document.documentElement.dataset[datasetKey]; }
         try { value ? localStorage.setItem(storageKey, value) : localStorage.removeItem(storageKey); } catch (e) {}
         container.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+        updateCode(datasetKey, value, datasetKey === "radius" ? "" : b.getAttribute("aria-label") || b.textContent.trim());
         renderAllPreviews();
       };
     });
@@ -520,6 +548,15 @@
     document.querySelectorAll('#fm-accent-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.accent === accent); });
     document.querySelectorAll('#fm-radius-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.radius === radius); });
   })();
+
+  // The version badge reads package.json itself rather than a hand-typed number, so it can't go
+  // stale — release-please bumps that file's "version" field on every release, and the Pages
+  // workflow deploys it alongside index.html for exactly this.
+  fetch("package.json").then(function (r) { return r.json(); }).then(function (pkg) {
+    var v = document.getElementById("fm-version");
+    v.textContent = "v" + pkg.version;
+    v.hidden = false;
+  }).catch(function () {});
 
   var dialog = document.getElementById("demo-dialog");
   document.getElementById("open-dialog").onclick = function () { dialog.showModal(); };
