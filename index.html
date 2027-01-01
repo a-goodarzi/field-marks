@@ -8,9 +8,10 @@
 <!-- applied before first paint, so a forced choice never flashes the OS one, the exact mechanism
      DESIGN.md's "Appearance" section documents for a consuming app; this page uses its own docs. -->
 <script>try {
-  var t = localStorage.getItem("fm-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-  var a = localStorage.getItem("fm-accent"); if (a) document.documentElement.dataset.accent = a;
-  var r = localStorage.getItem("fm-radius"); if (r) document.documentElement.dataset.radius = r;
+  ["theme", "accent", "radius"].forEach(function (name) {
+    var saved = localStorage.getItem("fm-" + name);
+    if (saved) document.documentElement.dataset[name] = saved;
+  });
 } catch (e) {}</script>
 <link rel="stylesheet" href="vendor/icons.css">
 <link rel="stylesheet" href="tokens.css">
@@ -57,7 +58,7 @@
   .ladder .swatch i { width: 100%; height: auto; aspect-ratio: 1; background: var(--surface-2); }
   .swatch span { font-size: var(--fs-s); color: var(--text-2); }
   .type-row { display: flex; align-items: baseline; gap: var(--s3); }
-  .type-row span.tok { width: 7rem; color: var(--text-2); font-size: var(--fs-s); }
+  .type-row .tok { width: 7rem; font-size: var(--fs-s); }
   /* grid/flex items default to min-width: auto, which lets a wide child (an <iframe> especially,
      browsers give it an intrinsic 300px box regardless of its own CSS width) refuse to shrink below
      its content size and overflow the row, the page-wide horizontal scroll this caused on narrow
@@ -70,103 +71,103 @@
   .envs .env-label { padding: var(--s2) var(--s4); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); background: var(--surface-2); }
   @media (max-width: 40rem) { .envs { grid-template-columns: 1fr; } }
   .nav-preview, .dir-preview, .accent-preview { display: block; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
-  #fm-accent-tabs .icon-btn { border-radius: 50%; } /* colour dots stay circles */
-  /* the Ember swatch keeps its own colour whichever accent is selected */
-  #fm-accent-tabs .icon-btn[data-accent=""] { background: light-dark(oklch(51% 0.19 29), oklch(74% 0.16 32)) !important; }
-  #fm-accent-tabs .icon-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+  .accent-preview { height: 12rem; }
+  .nav-preview { height: 14rem; }
+  .dir-preview { height: 7rem; }
+  .env-body { padding: var(--s4); background: var(--bg); }
+  .code { margin-top: var(--s3); }
+  .section-label + .code { margin-top: 0; }
+  main > .code + .muted { margin-top: var(--s2); }
+  .lead { color: var(--text-2); }
+  .type-row > span { color: var(--text-2); }
+  main .section-label:not(:first-child) { margin: var(--s5) 0 var(--s2); }
+  main .section-label { margin: 0 0 var(--s2); }
+  [data-setting="theme"] { max-width: 20rem; }
+  [data-setting="radius"] { max-width: 28rem; }
+  #version { --tone: var(--text-2); vertical-align: middle; }
+  /* colour dots stay circles, and keep their own colour whichever accent is selected */
+  [data-setting="accent"] .icon-btn { border-radius: 50%; background: var(--dot); }
+  [data-setting="accent"] .icon-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
 </style>
 </head>
 <body>
 
   <header class="appbar">
-    <div><h1>Field Marks <span class="tag" id="fm-version" style="--tone:var(--text-2);vertical-align:middle" hidden></span></h1><p style="margin:0;color:var(--text-2)">A design system built so any agent or developer can build matching UI without guessing values.</p></div>
+    <div><h1>Field Marks <span class="tag" id="version" hidden></span></h1><p>A design system built so any agent or developer can build matching UI without guessing values.</p></div>
   </header>
 
   <main>
-    <p class="section-label" style="margin:0 0 var(--s2)">CDN, no install</p>
+    <p class="section-label">CDN, no install</p>
     <pre>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/vendor/icons.min.css"&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/tokens.min.css"&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css"&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/field-marks@2/field-marks.min.js" defer&gt;&lt;/script&gt;</pre>
-    <p class="section-label" style="margin:var(--s4) 0 var(--s2)">Or install</p>
+    <p class="section-label">Or install</p>
     <pre>npm install field-marks</pre>
-    <pre style="margin-top:var(--s2)">yarn add field-marks</pre>
-    <pre style="margin-top:var(--s2)">&lt;link rel="stylesheet" href="node_modules/field-marks/vendor/icons.css"&gt;
+    <pre>yarn add field-marks</pre>
+    <pre>&lt;link rel="stylesheet" href="node_modules/field-marks/vendor/icons.css"&gt;
 &lt;link rel="stylesheet" href="node_modules/field-marks/tokens.css"&gt;
 &lt;link rel="stylesheet" href="node_modules/field-marks/style.css"&gt;
 &lt;script src="node_modules/field-marks/field-marks.js" defer&gt;&lt;/script&gt;</pre>
-    <p style="margin-top:var(--s2);color:var(--text-2);font-size:var(--fs-s)">The script is optional. It runs dialogs, toasts, toggles and segmented controls.</p>
+    <p class="muted">The script is optional. It runs dialogs, toasts, toggles and segmented controls.</p>
     <div class="links">
       <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
       <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
     </div>
-    <p style="color:var(--text-2);font-size:var(--fs-s)">MIT licensed. Fonts and icons come from their own OFL or MIT packages
+    <p class="muted">MIT licensed. Fonts and icons come from their own OFL or MIT packages
       (<a href="https://github.com/a-goodarzi/field-marks#licenses">licenses</a>).</p>
 
-    <section id="fm-global-config">
+    <section id="settings">
       <h2>Global configuration</h2>
-      <p style="color:var(--text-2)">These controls set real attributes on this page's <code>&lt;html&gt;</code>.
+      <p class="lead">These controls set real attributes on this page's <code>&lt;html&gt;</code>.
         The whole page reacts, and each snippet shows the line that just ran.</p>
 
-      <p class="section-label" style="margin:var(--s4) 0 var(--s2)">Global theme</p>
-      <p style="color:var(--text-2);font-size:var(--fs-s)"><code>System</code> follows your device. <code>Light</code> and <code>Dark</code> force it.</p>
-      <div class="segmented" id="fm-theme-tabs" style="max-width:20rem">
-        <button type="button" data-theme="system" aria-pressed="true">System</button>
-        <button type="button" data-theme="light" aria-pressed="false">Light</button>
-        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+      <p class="section-label">Global theme</p>
+      <p class="muted"><code>System</code> follows your device. <code>Light</code> and <code>Dark</code> force it.</p>
+      <div class="segmented" data-setting="theme">
+        <button type="button" value="" aria-pressed="true">System</button>
+        <button type="button" value="light" aria-pressed="false">Light</button>
+        <button type="button" value="dark" aria-pressed="false">Dark</button>
       </div>
-      <pre style="margin-top:var(--s2)" id="fm-theme-code">document.documentElement.removeAttribute("data-theme");</pre>
+      <pre data-code="theme">document.documentElement.removeAttribute("data-theme");</pre>
 
-      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Global accent</p>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">Ember is the default. Picking it removes the attribute.</p>
-      <div class="row-wrap" id="fm-accent-tabs">
-        <button type="button" class="icon-btn" data-accent="" aria-pressed="true" aria-label="Ember (default)" style="background:var(--brand)"></button>
-        <button type="button" class="icon-btn" data-accent="ocean" aria-pressed="false" aria-label="Ocean" style="background:oklch(48% 0.13 235)"></button>
-        <button type="button" class="icon-btn" data-accent="forest" aria-pressed="false" aria-label="Forest" style="background:oklch(46% 0.19 150)"></button>
-        <button type="button" class="icon-btn" data-accent="teal" aria-pressed="false" aria-label="Teal" style="background:oklch(44% 0.19 185)"></button>
-        <button type="button" class="icon-btn" data-accent="violet" aria-pressed="false" aria-label="Violet" style="background:oklch(51% 0.19 290)"></button>
-        <button type="button" class="icon-btn" data-accent="indigo" aria-pressed="false" aria-label="Indigo" style="background:oklch(50% 0.19 265)"></button>
-        <button type="button" class="icon-btn" data-accent="rose" aria-pressed="false" aria-label="Rose" style="background:oklch(51% 0.19 350)"></button>
-        <button type="button" class="icon-btn" data-accent="slate" aria-pressed="false" aria-label="Slate" style="background:oklch(50% 0.04 250)"></button>
-        <button type="button" class="icon-btn" data-accent="navy" aria-pressed="false" aria-label="Navy" style="background:oklch(38% 0.11 258)"></button>
-        <button type="button" class="icon-btn" data-accent="plum" aria-pressed="false" aria-label="Plum" style="background:oklch(52% 0.19 325)"></button>
-        <button type="button" class="icon-btn" data-accent="gold" aria-pressed="false" aria-label="Gold" style="background:oklch(51% 0.19 50)"></button>
-        <button type="button" class="icon-btn" data-accent="crimson" aria-pressed="false" aria-label="Crimson" style="background:oklch(51% 0.19 10)"></button>
-      </div>
-      <pre style="margin-top:var(--s2)" id="fm-accent-code">document.documentElement.removeAttribute("data-accent");</pre>
+      <p class="section-label">Global accent</p>
+      <p class="muted">Ember is the default. Picking it removes the attribute.</p>
+      <div class="chips" data-setting="accent" data-choose></div>
+      <pre data-code="accent">document.documentElement.removeAttribute("data-accent");</pre>
 
-      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Global radius</p>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">Levels <code>1</code> (square) to <code>8</code> (round).</p>
-      <div class="segmented" id="fm-radius-tabs" style="max-width:28rem">
-        <button type="button" data-radius="1">1</button><button type="button" data-radius="2">2</button>
-        <button type="button" data-radius="3">3</button><button type="button" data-radius="4">4</button>
-        <button type="button" data-radius="5" aria-pressed="true">5</button><button type="button" data-radius="6">6</button>
-        <button type="button" data-radius="7">7</button><button type="button" data-radius="8">8</button>
+      <p class="section-label">Global radius</p>
+      <p class="muted">Levels <code>1</code> (square) to <code>8</code> (round).</p>
+      <div class="segmented" data-setting="radius">
+        <button type="button" value="1">1</button><button type="button" value="2">2</button>
+        <button type="button" value="3">3</button><button type="button" value="4">4</button>
+        <button type="button" value="5" aria-pressed="true">5</button><button type="button" value="6">6</button>
+        <button type="button" value="7">7</button><button type="button" value="8">8</button>
       </div>
-      <pre style="margin-top:var(--s2)" id="fm-radius-code">document.documentElement.dataset.radius = "5";</pre>
+      <pre data-code="radius">document.documentElement.dataset.radius = "5";</pre>
     </section>
 
     <section>
       <h2>Both environments, automatically</h2>
-      <p style="color:var(--text-2)">Light and dark follow the device with no extra code, using
+      <p class="lead">Light and dark follow the device with no extra code, using
         <code>light-dark()</code> in <code>tokens.css</code>. Both are shown here side by side.</p>
       <div class="envs">
         <div style="color-scheme:light">
           <p class="env-label">Light</p>
-          <div style="padding:var(--s4);background:var(--bg)">
-            <a class="hero" style="pointer-events:none">
+          <div class="env-body">
+            <div class="hero">
               <small>Current total</small>
               <div class="value num">148</div>
-            </a>
+            </div>
           </div>
         </div>
         <div style="color-scheme:dark">
           <p class="env-label">Dark</p>
-          <div style="padding:var(--s4);background:var(--bg)">
-            <a class="hero" style="pointer-events:none">
+          <div class="env-body">
+            <div class="hero">
               <small>Current total</small>
               <div class="value num">148</div>
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -182,7 +183,7 @@
         <div class="swatch"><i style="background:var(--text-2)"></i><span>--text-2</span></div>
         <div class="swatch"><i style="background:var(--line)"></i><span>--line</span></div>
       </div>
-      <pre style="margin-top:var(--s3)">.my-surface { background: var(--surface); color: var(--text); border: 1px solid var(--line); }</pre>
+      <pre>.my-surface { background: var(--surface); color: var(--text); border: 1px solid var(--line); }</pre>
     </section>
 
     <section>
@@ -196,32 +197,19 @@
         <div class="swatch"><i style="background:var(--violet)"></i><span>--violet (Iris)</span></div>
         <div class="swatch"><i style="background:var(--danger)"></i><span>--danger</span></div>
       </div>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">These classes set the colour of a <code>.chip</code> or <code>.tag</code>:</p>
+      <p class="muted">These classes set the colour of a <code>.chip</code> or <code>.tag</code>:</p>
       <div class="codes"><code>.blue</code><code>.green</code><code>.amber</code><code>.violet</code><code>.volt</code></div>
-      <pre style="margin-top:var(--s3)">&lt;span class="chip blue"&gt;&lt;i class="ph ph-scales"&gt;&lt;/i&gt;&lt;/span&gt;</pre>
+      <pre>&lt;span class="chip blue"&gt;&lt;i class="ph ph-scales"&gt;&lt;/i&gt;&lt;/span&gt;</pre>
     </section>
 
     <section>
       <h2>Accent themes</h2>
-      <p style="color:var(--text-2)">The accent is the colour for actions: buttons, the hero and the round add button.
+      <p class="lead">The accent is the colour for actions: buttons, the hero and the round add button.
         Change it with <code>data-accent</code> on <code>&lt;html&gt;</code>:</p>
       <div class="codes"><code>ocean</code><code>forest</code><code>teal</code><code>violet</code><code>indigo</code><code>rose</code><code>slate</code><code>navy</code><code>plum</code><code>gold</code><code>crimson</code></div>
-      <p style="color:var(--text-2)">Leave the attribute off to get Ember.</p>
-      <pre style="margin-bottom:var(--s3)">&lt;html data-accent="indigo"&gt;</pre>
-      <div class="grid-demo">
-        <div><p class="env-label">Ember (default)</p><iframe class="accent-preview" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Ocean</p><iframe class="accent-preview" data-accent="ocean" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Forest</p><iframe class="accent-preview" data-accent="forest" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Violet</p><iframe class="accent-preview" data-accent="violet" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Rose</p><iframe class="accent-preview" data-accent="rose" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Teal</p><iframe class="accent-preview" data-accent="teal" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Indigo</p><iframe class="accent-preview" data-accent="indigo" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Slate (quiet)</p><iframe class="accent-preview" data-accent="slate" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Navy (enterprise)</p><iframe class="accent-preview" data-accent="navy" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Plum</p><iframe class="accent-preview" data-accent="plum" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Gold</p><iframe class="accent-preview" data-accent="gold" style="width:100%;height:12rem"></iframe></div>
-        <div><p class="env-label">Crimson</p><iframe class="accent-preview" data-accent="crimson" style="width:100%;height:12rem"></iframe></div>
-      </div>
+      <p class="lead">Leave the attribute off to get Ember.</p>
+      <pre>&lt;html data-accent="indigo"&gt;</pre>
+      <div class="grid-demo" id="accent-previews"></div>
     </section>
 
     <section>
@@ -229,25 +217,25 @@
       <div class="type-row"><span class="tok">--fs-hero</span><strong style="font:800 var(--fs-hero)/1.05 var(--font-display)">148</strong></div>
       <div class="type-row"><span class="tok">--fs-display</span><strong style="font:800 var(--fs-display)/1.1 var(--font-display)">23.4</strong></div>
       <div class="type-row"><span class="tok">--fs-xxl</span><strong style="font:800 var(--fs-xxl)/1.1 var(--font-display)">2,500 pts</strong></div>
-      <div class="type-row"><span class="tok">--fs-xl</span><h1 style="margin:0">Page title</h1></div>
-      <div class="type-row"><span class="tok">--fs-l</span><h2 style="margin:0;font-size:var(--fs-l)">Card heading</h2></div>
-      <div class="type-row"><span class="tok">--fs-m</span><p style="margin:0">Body text, the default voice for every sentence.</p></div>
-      <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s);color:var(--text-2)">Muted meta text</span></div>
-      <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs);color:var(--text-2)">Fine print</span></div>
-      <p style="color:var(--text-2);font-size:var(--fs-s)"><code>--font-display</code> is for numbers and titles. <code>--font</code> is for sentences.</p>
-      <pre style="margin-top:var(--s3)">&lt;strong style="font: 800 var(--fs-xxl) var(--font-display)"&gt;2,500 pts&lt;/strong&gt;</pre>
+      <div class="type-row"><span class="tok">--fs-xl</span><h1>Page title</h1></div>
+      <div class="type-row"><span class="tok">--fs-l</span><h2 style="font-size:var(--fs-l)">Card heading</h2></div>
+      <div class="type-row"><span class="tok">--fs-m</span><p>Body text, the default voice for every sentence.</p></div>
+      <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s)">Muted meta text</span></div>
+      <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs)">Fine print</span></div>
+      <p class="muted"><code>--font-display</code> is for numbers and titles. <code>--font</code> is for sentences.</p>
+      <pre>&lt;strong style="font: 800 var(--fs-xxl) var(--font-display)"&gt;2,500 pts&lt;/strong&gt;</pre>
     </section>
 
     <section>
       <h2>Radius</h2>
-      <p style="color:var(--text-2)">Change <a href="#fm-global-config">Global radius</a> and the four shapes below update.</p>
+      <p class="lead">Change <a href="#settings">Global radius</a> and the four shapes below update.</p>
       <div class="shapes">
         <div class="swatch" data-radius-of><input type="text" placeholder="Input" aria-label="Input example" style="border-radius:var(--r-s)"><span>--r-s</span></div>
         <div class="swatch" data-radius-of><div class="card">Card and hero</div><span>--r-m</span></div>
         <div class="swatch" data-radius-of><div class="card" style="border-radius:var(--r-l)">Dialog</div><span>--r-l</span></div>
         <div class="swatch" data-radius-of><button type="button" class="btn primary" style="border-radius:var(--r-full)">Button</button><span>--r-full</span></div>
       </div>
-      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">All eight steps, at level 5</p>
+      <p class="section-label">All eight steps, at level 5</p>
       <div class="ladder">
         <div class="swatch"><i style="border-radius:0"></i><span>--r-1 · 0px</span></div>
         <div class="swatch"><i style="border-radius:4px"></i><span>--r-2 · 4px</span></div>
@@ -258,7 +246,7 @@
         <div class="swatch"><i style="border-radius:32px"></i><span>--r-7 · 32px</span></div>
         <div class="swatch"><i style="border-radius:50%"></i><span>--r-8 · round</span></div>
       </div>
-      <pre style="margin-top:var(--s3)">.my-card { border-radius: var(--r-m); }
+      <pre>.my-card { border-radius: var(--r-m); }
 &lt;html data-radius="7"&gt;</pre>
     </section>
 
@@ -309,7 +297,7 @@
 
     <section>
       <h2>Segmented control</h2>
-      <p style="color:var(--text-2)">One button stays pressed. Listen for <code>change</code> to react.</p>
+      <p class="lead">One button stays pressed. Listen for <code>change</code> to react.</p>
 <script type="text/html" data-example="segmented">
 <div class="segmented">
   <button type="button" aria-pressed="true">Today</button>
@@ -374,47 +362,27 @@
   </div>
 </form>
 </script>
-      <p style="color:var(--text-2);font-size:var(--fs-s)"><code>.pair</code> puts two related fields side by side. Keep full-width fields outside it.</p>
+      <p class="muted"><code>.pair</code> puts two related fields side by side. Keep full-width fields outside it.</p>
     </section>
 
     <section>
       <h2>Animation</h2>
-      <p style="color:var(--text-2)">Add one class. Press a name to play it again and see its code. The timing buttons change all of them.</p>
-      <div class="stack" style="margin-bottom:var(--s4)">
+      <p class="lead">Add one class. Press a name to play it again and see its code. The timing buttons change all of them.</p>
+      <div class="stack">
         <div><p class="env-label">Speed</p><div class="chips" data-timing="speed" data-choose><button type="button" class="btn toggle" data-value="anim-fast" aria-pressed="false">fast</button><button type="button" class="btn toggle" data-value="" aria-pressed="true">normal</button><button type="button" class="btn toggle" data-value="anim-slow" aria-pressed="false">slow</button></div></div>
         <div><p class="env-label">Delay</p><div class="chips" data-timing="delay" data-choose><button type="button" class="btn toggle" data-value="" aria-pressed="true">none</button><button type="button" class="btn toggle" data-value="anim-delay-1" aria-pressed="false">150ms</button><button type="button" class="btn toggle" data-value="anim-delay-2" aria-pressed="false">300ms</button><button type="button" class="btn toggle" data-value="anim-delay-3" aria-pressed="false">600ms</button></div></div>
         <div><p class="env-label">Repeat</p><div class="chips" data-timing="repeat" data-choose><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-once" aria-pressed="false">once</button><button type="button" class="btn toggle" data-value="anim-loop" aria-pressed="false">loop</button></div></div>
         <div><p class="env-label">Easing</p><div class="chips" data-timing="ease" data-choose><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-snap" aria-pressed="false">snap</button><button type="button" class="btn toggle" data-value="anim-smooth" aria-pressed="false">smooth</button><button type="button" class="btn toggle" data-value="anim-linear" aria-pressed="false">linear</button></div></div>
       </div>
-      <div class="anim-grid">
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-fade">Fade</div></div><button type="button" class="btn" data-anim="fade" aria-pressed="true">fade</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-rise">Rise</div></div><button type="button" class="btn" data-anim="rise" aria-pressed="false">rise</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-drop">Drop</div></div><button type="button" class="btn" data-anim="drop" aria-pressed="false">drop</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-slide">Slide</div></div><button type="button" class="btn" data-anim="slide" aria-pressed="false">slide</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-pop">Pop</div></div><button type="button" class="btn" data-anim="pop" aria-pressed="false">pop</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-shake">Shake</div></div><button type="button" class="btn" data-anim="shake" aria-pressed="false">shake</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-slide-end">Slide end</div></div><button type="button" class="btn" data-anim="slide-end" aria-pressed="false">slide-end</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-zoom">Zoom</div></div><button type="button" class="btn" data-anim="zoom" aria-pressed="false">zoom</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-flip">Flip</div></div><button type="button" class="btn" data-anim="flip" aria-pressed="false">flip</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-blur">Blur</div></div><button type="button" class="btn" data-anim="blur" aria-pressed="false">blur</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-swing">Swing</div></div><button type="button" class="btn" data-anim="swing" aria-pressed="false">swing</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="card anim-wiggle">Wiggle</div></div><button type="button" class="btn" data-anim="wiggle" aria-pressed="false">wiggle</button></div>
-        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-pulse"><i class="ph ph-bell"></i></span></div><button type="button" class="btn" data-anim="pulse" aria-pressed="false">pulse</button></div>
-        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-bounce"><i class="ph ph-arrow-down"></i></span></div><button type="button" class="btn" data-anim="bounce" aria-pressed="false">bounce</button></div>
-        <div class="anim-tile"><div class="anim-stage"><span class="chip"><i class="ph ph-circle-notch anim-spin"></i></span></div><button type="button" class="btn" data-anim="spin" aria-pressed="false">spin</button></div>
-        <div class="anim-tile"><div class="anim-stage"><div class="anim-shimmer" style="width: 100%; height: 3rem"></div></div><button type="button" class="btn" data-anim="shimmer" aria-pressed="false">shimmer</button></div>
-        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-float"><i class="ph ph-cloud"></i></span></div><button type="button" class="btn" data-anim="float" aria-pressed="false">float</button></div>
-        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-beat"><i class="ph ph-heart"></i></span></div><button type="button" class="btn" data-anim="beat" aria-pressed="false">beat</button></div>
-        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-blink"><i class="ph ph-circle"></i></span></div><button type="button" class="btn" data-anim="blink" aria-pressed="false">blink</button></div>
-      </div>
-      <pre style="margin-top:var(--s3)" id="fm-anim-code">&lt;div class="card anim-fade"&gt;Fade&lt;/div&gt;</pre>
+      <div class="anim-grid" id="animations"></div>
+      <pre id="animation-code"></pre>
       <h3>Exact timing</h3>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">Set any value with a variable.</p>
+      <p class="muted">Set any value with a variable.</p>
 <script type="text/html" data-example="anim-vars">
 <div class="card anim-rise" style="--anim-duration: 900ms; --anim-delay: 200ms; --anim-ease: ease-in-out">Saved</div>
 </script>
       <h3>Stagger</h3>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">Items arrive one after another. Change the gap with <code>--anim-step</code>.</p>
+      <p class="muted">Items arrive one after another. Change the gap with <code>--anim-step</code>.</p>
 <script type="text/html" data-example="anim-stagger">
 <div class="stack anim-stagger" style="--anim-step: 120ms">
   <div class="card anim-rise">First</div>
@@ -422,12 +390,12 @@
   <div class="card anim-rise">Third</div>
 </div>
 </script>
-      <button type="button" class="btn" id="fm-anim-replay">Play again</button>
+      <button type="button" class="btn" id="replay">Play again</button>
     </section>
 
     <section>
       <h2>Menu placement</h2>
-      <p style="color:var(--text-2)">The menu is a bottom bar on narrow screens and a sidebar from <code>60rem</code>.
+      <p class="lead">The menu is a bottom bar on narrow screens and a sidebar from <code>60rem</code>.
         To force a placement, add one of these to <code>&lt;html&gt;</code>:</p>
       <div class="codes"><code>data-nav="top"</code><code>data-nav="left"</code><code>data-nav="right"</code><code>data-float</code></div>
 <script type="text/html" data-example="nav" data-code-only>
@@ -439,25 +407,25 @@
 </nav>
 </script>
       <div class="grid-demo">
-        <div><p class="env-label">Default (under 60rem)</p><iframe class="nav-preview" style="width:100%;height:14rem"></iframe></div>
-        <div><p class="env-label">Top</p><iframe class="nav-preview" data-nav="top" style="width:100%;height:14rem"></iframe></div>
-        <div><p class="env-label">Left</p><iframe class="nav-preview" data-nav="left" style="width:100%;height:14rem"></iframe></div>
-        <div><p class="env-label">Right</p><iframe class="nav-preview" data-nav="right" style="width:100%;height:14rem"></iframe></div>
-        <div><p class="env-label">Floating</p><iframe class="nav-preview" data-float style="width:100%;height:14rem"></iframe></div>
+        <div><p class="env-label">Default (under 60rem)</p><iframe class="nav-preview"></iframe></div>
+        <div><p class="env-label">Top</p><iframe class="nav-preview" data-nav="top"></iframe></div>
+        <div><p class="env-label">Left</p><iframe class="nav-preview" data-nav="left"></iframe></div>
+        <div><p class="env-label">Right</p><iframe class="nav-preview" data-nav="right"></iframe></div>
+        <div><p class="env-label">Floating</p><iframe class="nav-preview" data-float></iframe></div>
       </div>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">The previews are narrow, so the default shows the bottom bar.</p>
+      <p class="muted">The previews are narrow, so the default shows the bottom bar.</p>
       <pre>&lt;html data-nav="left"&gt;</pre>
     </section>
 
     <section>
       <h2>Right to left</h2>
-      <p style="color:var(--text-2)">Set <code>dir="rtl"</code> and <code>lang</code> on <code>&lt;html&gt;</code>.
+      <p class="lead">Set <code>dir="rtl"</code> and <code>lang</code> on <code>&lt;html&gt;</code>.
         The layout and arrows mirror automatically.</p>
       <div class="envs">
-        <div><p class="env-label">LTR</p><iframe class="dir-preview" data-dir="ltr" data-lang="en" style="width:100%;height:7rem"></iframe></div>
-        <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa" style="width:100%;height:7rem"></iframe></div>
+        <div><p class="env-label">LTR</p><iframe class="dir-preview" data-dir="ltr" data-lang="en"></iframe></div>
+        <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa"></iframe></div>
       </div>
-      <pre style="margin-top:var(--s3)">&lt;html dir="rtl" lang="fa"&gt;</pre>
+      <pre>&lt;html dir="rtl" lang="fa"&gt;</pre>
       <h3>List row</h3>
 <script type="text/html" data-example="row" data-code-only>
 <a class="row" href="#">
@@ -470,14 +438,14 @@
 
     <section>
       <h2>FAB, dialog &amp; toast</h2>
-      <p style="color:var(--text-2)"><code>data-open</code> opens the element with that id. <code>data-close</code> closes the one around it.</p>
+      <p class="lead"><code>data-open</code> opens the element with that id. <code>data-close</code> closes the one around it.</p>
       <h3>FAB</h3>
 <script type="text/html" data-example="fab" data-frame>
 <button type="button" class="fab" aria-label="Add"><i class="ph ph-plus"></i></button>
 </script>
       <h3>Dialog</h3>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">Pick how it opens, then press the button.</p>
-      <div class="chips" id="fm-dialog-anim" data-choose><button type="button" class="btn toggle" aria-pressed="true">default</button><button type="button" class="btn toggle" aria-pressed="false">fade</button><button type="button" class="btn toggle" aria-pressed="false">rise</button><button type="button" class="btn toggle" aria-pressed="false">drop</button><button type="button" class="btn toggle" aria-pressed="false">slide</button><button type="button" class="btn toggle" aria-pressed="false">pop</button><button type="button" class="btn toggle" aria-pressed="false">shake</button><button type="button" class="btn toggle" aria-pressed="false">slide-end</button><button type="button" class="btn toggle" aria-pressed="false">zoom</button><button type="button" class="btn toggle" aria-pressed="false">flip</button><button type="button" class="btn toggle" aria-pressed="false">blur</button><button type="button" class="btn toggle" aria-pressed="false">swing</button><button type="button" class="btn toggle" aria-pressed="false">wiggle</button><button type="button" class="btn toggle" aria-pressed="false">shimmer</button></div>
+      <p class="muted">Pick how it opens, then press the button.</p>
+      <div class="chips" id="dialog-animations" data-choose></div>
 <script type="text/html" data-example="dialog">
 <button type="button" class="btn primary" data-open="entry">Open a dialog</button>
 <dialog id="entry" aria-label="Add an entry">
@@ -495,7 +463,7 @@
 </dialog>
 </script>
       <h3>Toast</h3>
-      <p style="color:var(--text-2);font-size:var(--fs-s)">It hides after 2 seconds. Set <code>data-duration</code> in milliseconds to change that.</p>
+      <p class="muted">It hides after 2 seconds. Set <code>data-duration</code> in milliseconds to change that.</p>
 <script type="text/html" data-example="toast">
 <button type="button" class="btn" data-open="saved">Show a toast</button>
 <div class="toast" id="saved" role="status" hidden>Saved</div>
@@ -504,9 +472,52 @@
   </main>
 
 <script>
+  // The repeated parts of the page come from these lists: add a line here to add an accent or an animation.
+  var accents = [ // name, label, dot colour
+    ["", "Ember (default)", "light-dark(oklch(51% 0.19 29), oklch(74% 0.16 32))"],
+    ["ocean", "Ocean", "oklch(48% 0.13 235)"],
+    ["forest", "Forest", "oklch(46% 0.19 150)"],
+    ["teal", "Teal", "oklch(44% 0.19 185)"],
+    ["violet", "Violet", "oklch(51% 0.19 290)"],
+    ["indigo", "Indigo", "oklch(50% 0.19 265)"],
+    ["rose", "Rose", "oklch(51% 0.19 350)"],
+    ["slate", "Slate (quiet)", "oklch(50% 0.04 250)"],
+    ["navy", "Navy (enterprise)", "oklch(38% 0.11 258)"],
+    ["plum", "Plum", "oklch(52% 0.19 325)"],
+    ["gold", "Gold", "oklch(51% 0.19 50)"],
+    ["crimson", "Crimson", "oklch(51% 0.19 10)"]
+  ];
+  var entrances = ["fade", "rise", "drop", "slide", "slide-end", "pop", "zoom", "flip", "blur", "shake", "swing", "wiggle"];
+  var repeating = [ // name, demo
+    ["pulse", '<span class="chip anim-pulse"><i class="ph ph-bell"></i></span>'],
+    ["bounce", '<span class="chip anim-bounce"><i class="ph ph-arrow-down"></i></span>'],
+    ["float", '<span class="chip anim-float"><i class="ph ph-cloud"></i></span>'],
+    ["beat", '<span class="chip anim-beat"><i class="ph ph-heart"></i></span>'],
+    ["blink", '<span class="chip anim-blink"><i class="ph ph-circle"></i></span>'],
+    ["spin", '<span class="chip"><i class="ph ph-circle-notch anim-spin"></i></span>'],
+    ["shimmer", '<div class="anim-shimmer" style="width: 100%; height: 3rem"></div>']
+  ];
+  function fill(selector, items, html) { document.querySelector(selector).innerHTML = items.map(html).join(""); }
+
+  fill('[data-setting="accent"]', accents, function (a) {
+    return '<button type="button" class="icon-btn" value="' + a[0] + '" aria-label="' + a[1] + '" style="--dot: ' + a[2] + '"></button>';
+  });
+  fill("#accent-previews", accents, function (a) {
+    return '<div><p class="env-label">' + a[1] + '</p><iframe class="accent-preview" data-accent="' + a[0] + '"></iframe></div>';
+  });
+  var animations = entrances.map(function (name) {
+    return [name, '<div class="card anim-' + name + '">' + name[0].toUpperCase() + name.slice(1).replace("-", " ") + "</div>"];
+  }).concat(repeating);
+  fill("#animations", animations, function (a) {
+    return '<div class="anim-tile"><div class="anim-stage">' + a[1] + '</div><button type="button" class="btn" data-anim="' + a[0] + '">' + a[0] + "</button></div>";
+  });
+  fill("#dialog-animations", ["default"].concat(entrances, "shimmer"), function (name) {
+    return '<button type="button" class="btn toggle" aria-pressed="' + (name === "default") + '">' + name + "</button>";
+  });
+
   // Each element is written once, in a <script data-example>. The preview is built from it and the code
   // block shows the same text, so the two cannot drift apart.
-  function exampleSource(name) {
+  function exampleSource(name) { // also used by the previews below
     var source = document.querySelector('[data-example="' + name + '"]');
     return source.textContent.trim();
   }
@@ -514,14 +525,13 @@
     var code = exampleSource(source.dataset.example);
     var pre = document.createElement("pre");
     pre.textContent = code;
-    pre.style.marginTop = "var(--s3)";
     if (!("codeOnly" in source.dataset)) {
       var demo = document.createElement("div");
       demo.className = "frame" in source.dataset ? "demo framed" : "demo";
       demo.innerHTML = code;
       source.before(demo);
     }
-    pre.id = "fm-" + source.dataset.example + "-example";
+    pre.id = source.dataset.example + "-example";
     source.after(pre);
   });
 
@@ -578,7 +588,7 @@
     '<button class="btn primary" style="margin-top:.5rem;pointer-events:none">Primary</button></main>';
   function renderAccentPreviews() {
     document.querySelectorAll(".accent-preview").forEach(function (f) {
-      f.srcdoc = previewDoc({ "data-accent": f.dataset.accent || "" }, accentBody);
+      f.srcdoc = previewDoc({ "data-accent": f.dataset.accent }, accentBody);
     });
   }
 
@@ -617,53 +627,35 @@
     pre.replaceChildren.apply(pre, parts);
   }
 
-  function updateCode(datasetKey, value) {
-    var pre = document.getElementById("fm-" + datasetKey + "-code");
-    if (!pre) return;
-    var line = value
-      ? 'document.documentElement.dataset.' + datasetKey + ' = "' + value + '";'
-      : 'document.documentElement.removeAttribute("data-' + datasetKey + '");';
-    pre.textContent = line;
-    highlight(pre);
-  }
-  function wireLive(containerId, datasetKey, storageKey) {
-    var container = document.getElementById(containerId);
-    container.querySelectorAll("button").forEach(function (b) {
-      b.onclick = function () {
-        var raw = b.dataset[datasetKey];
-        var value = raw === "system" ? "" : raw; // "system" (theme only) means "no attribute", not the literal string
-        if (value) { document.documentElement.dataset[datasetKey] = value; } else { delete document.documentElement.dataset[datasetKey]; }
-        try { value ? localStorage.setItem(storageKey, value) : localStorage.removeItem(storageKey); } catch (e) {}
-        container.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
-        updateCode(datasetKey, value);
-        renderAllPreviews();
-        updateRadiusLabels();
-      };
-    });
-  }
-
-  wireLive("fm-theme-tabs", "theme", "fm-theme");
-  wireLive("fm-accent-tabs", "accent", "fm-accent");
-  wireLive("fm-radius-tabs", "radius", "fm-radius");
-  // reflect whatever the early inline <script> in <head> already restored from localStorage
-  (function () {
-    var theme = document.documentElement.dataset.theme || "system";
-    var accent = document.documentElement.dataset.accent || "";
-    var radius = document.documentElement.dataset.radius || "5";
-    document.querySelectorAll('#fm-theme-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.theme === theme); });
-    document.querySelectorAll('#fm-accent-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.accent === accent); });
-    document.querySelectorAll('#fm-radius-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.radius === radius); });
-    ["theme", "accent", "radius"].forEach(function (key) {
-      var saved = document.documentElement.dataset[key];
-      if (saved) updateCode(key, saved);
-    });
-  })();
+  // Theme, accent and radius work the same way: a group with data-setting="name" whose buttons carry the
+  // value, and a <pre data-code="name"> that shows the line that just ran. An empty value removes the attribute.
+  document.querySelectorAll("[data-setting]").forEach(function (group) {
+    var name = group.dataset.setting, root = document.documentElement;
+    var pre = document.querySelector('[data-code="' + name + '"]');
+    function showCode(value) {
+      pre.textContent = value
+        ? "document.documentElement.dataset." + name + ' = "' + value + '";'
+        : 'document.documentElement.removeAttribute("data-' + name + '");';
+      highlight(pre);
+    }
+    group.onchange = function (event) {
+      var value = event.target.value;
+      if (value) root.dataset[name] = value; else delete root.dataset[name];
+      try { value ? localStorage.setItem("fm-" + name, value) : localStorage.removeItem("fm-" + name); } catch (e) {}
+      showCode(value);
+      renderAllPreviews();
+      updateRadiusLabels();
+    };
+    var current = root.dataset[name] || (name === "radius" ? "5" : ""); // no attribute is level 5
+    group.querySelectorAll("button").forEach(function (button) { button.setAttribute("aria-pressed", button.value === current); });
+    showCode(current);
+  });
 
   // The version badge reads package.json itself rather than a hand-typed number, so it can't go
   // stale, release-please bumps that file's "version" field on every release, and the Pages
   // workflow deploys it alongside index.html for exactly this.
   fetch("package.json").then(function (r) { return r.json(); }).then(function (pkg) {
-    var v = document.getElementById("fm-version");
+    var v = document.getElementById("version");
     v.textContent = "v" + pkg.version;
     v.hidden = false;
   }).catch(function () {});
@@ -681,7 +673,7 @@
       if (choice.dataset.value) target.classList.add(choice.dataset.value);
     });
     if (tile !== shown) return;
-    var pre = document.getElementById("fm-anim-code");
+    var pre = document.getElementById("animation-code");
     pre.textContent = tile.stage.innerHTML;
     highlight(pre);
   }
@@ -695,7 +687,8 @@
   document.querySelectorAll("[data-timing]").forEach(function (group) {
     group.onchange = function () { tiles.forEach(play); };
   });
-  document.getElementById("fm-anim-replay").onclick = function () {
+  tiles[0].button.click(); // start with the first one selected and its code shown
+  document.getElementById("replay").onclick = function () {
     var items = document.querySelectorAll(".anim-stagger, [style*='--anim-duration']");
     items.forEach(function (item) {
       item.parentNode.replaceChild(item.cloneNode(true), item);
@@ -703,10 +696,10 @@
   };
 
   // the chosen animation goes on the demo dialog and into its code block
-  document.getElementById("fm-dialog-anim").onchange = function (event) {
+  document.getElementById("dialog-animations").onchange = function (event) {
     var name = event.target.textContent;
     var attr = name === "default" ? "" : ' class="anim-' + name + '"';
-    var pre = document.getElementById("fm-dialog-example");
+    var pre = document.getElementById("dialog-example");
     document.getElementById("entry").className = name === "default" ? "" : "anim-" + name;
     pre.textContent = exampleSource("dialog").replace('<dialog id="entry"', '<dialog id="entry"' + attr);
     highlight(pre);
@@ -717,8 +710,6 @@
     var box = document.createElement("div");
     var button = document.createElement("button");
     box.className = "code";
-    box.style.cssText = pre.style.cssText;
-    pre.removeAttribute("style");
     pre.replaceWith(box);
     button.type = "button";
     button.className = "icon-btn";
