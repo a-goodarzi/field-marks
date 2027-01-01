@@ -7,6 +7,13 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.4.0](https://github.com/a-goodarzi/field-marks/compare/v2.3.1...v2.4.0) (2027-01-01)
+
+
+### Features
+
+* add a plain button and a text spacing rule ([#47](https://github.com/a-goodarzi/field-marks/issues/47)) ([e53eaad](https://github.com/a-goodarzi/field-marks/commit/e53eaad2573c4e771a39a3b7e5f596ba4b30736d43aa20e34946e39bd2d804f7))
+
 ## [2.3.1](https://github.com/a-goodarzi/field-marks/compare/v2.3.0...v2.3.1) (2027-01-01)
 
 
