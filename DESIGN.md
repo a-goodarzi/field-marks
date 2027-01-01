@@ -332,10 +332,19 @@ Add one class to an element. No JavaScript is needed to play it on load.
 | `.anim-rise` | comes up 0.5rem | cards and list items |
 | `.anim-drop` | comes down 1rem | banners and notices at the top |
 | `.anim-slide` | comes in from the start edge, mirrored in RTL | side content, next step |
+| `.anim-slide-end` | comes in from the end edge, mirrored in RTL | previous step, end-side panel |
+| `.anim-zoom` | settles from a larger size | a photo or a big number |
+| `.anim-flip` | tips into place | a revealed answer |
+| `.anim-blur` | comes into focus | images and headlines |
 | `.anim-pop` | grows with a small overshoot | something the person just added |
 | `.anim-shake` | shakes once | a rejected value or action |
+| `.anim-swing` | swings once from the top | a notification bell |
+| `.anim-wiggle` | tilts side to side once | "look here" on a small icon |
 | `.anim-pulse` | grows and shrinks, repeating | something waiting for attention |
 | `.anim-bounce` | hops, repeating | a hint to press or scroll |
+| `.anim-float` | drifts up and down, repeating | an illustration on an empty screen |
+| `.anim-beat` | beats twice, repeating | favorites and health |
+| `.anim-blink` | fades in and out, repeating | recording or live state |
 | `.anim-spin` | turns, repeating | a loading icon |
 | `.anim-shimmer` | a light sweeps across, repeating | a placeholder while loading |
 
@@ -349,6 +358,32 @@ A `dialog` slides up on its own. Give it one of these classes to open it differe
 ```html
 <dialog class="anim-pop">...</dialog>
 ```
+
+#### Timing
+
+| Control | Classes | Variable |
+|---|---|---|
+| speed | `.anim-fast` (half), `.anim-slow` (double) | `--anim-duration` |
+| delay | `.anim-delay-1` 150ms, `-2` 300ms, `-3` 600ms | `--anim-delay` |
+| repeat | `.anim-once`, `.anim-loop` | `--anim-repeat` |
+| easing | `.anim-snap`, `.anim-smooth`, `.anim-linear` | `--anim-ease` |
+
+```html
+<div class="card anim-rise anim-slow anim-delay-2">Saved</div>
+<div class="card anim-rise" style="--anim-duration: 900ms">Saved</div>
+```
+
+Put `.anim-stagger` on a list to start its animated children one after another, `--anim-step` apart
+(80ms by default, the delay stops growing at the eighth item):
+
+```html
+<div class="stack anim-stagger">
+  <div class="card anim-rise">First</div>
+  <div class="card anim-rise">Second</div>
+</div>
+```
+
+The variables are inherited, so a value set on a container also times the animations inside it.
 
 To play one again, remove the class, read `element.offsetWidth`, then add it back.
 `prefers-reduced-motion: reduce` switches all of them off, so never let motion be the only signal.
