@@ -246,7 +246,7 @@ component needs a size the three names don't cover.
 | `--r-5` | 20px | `--r-m` | cards, the hero, the FAB |
 | `--r-6` | 28px | | between a card and the hero |
 | `--r-7` | 32px | `--r-l` (capped at 36px) | dialogs and bottom sheets |
-| `--r-8` | 44px | | a larger hero/decorative variant |
+| `--r-8` | fully round | | a circle on a square, a capsule on a rectangle |
 | `--r-full` | 1.5rem (24px) base → a full capsule at any normal pill height | | buttons, tags, the tab bar, the segmented control, meter tracks, the toast |
 
 Avatars are always circles (`50%`), whatever the radius setting. A pill taller than 48px (the floating

@@ -79,7 +79,7 @@
      Anything you tap that behaves like a single control (buttons, tags, the segmented control, the
      tab bar, meters) is a pill, the "press here" shape. Anything you read as a surface (cards, chips,
      dialogs) is a rounded tile, the "look here" shape. One --radius-scale dials both: they differ in
-     their base amount (tiles step from 0 to 44px, pills start at a full capsule), not in whether the
+     their base amount (tiles step from 0 to fully round, pills start at a full capsule), not in whether the
      setting reaches them.
 
      --r-1…--r-8 is the full tile ladder, scaled together by --radius-scale (below) so a project can
@@ -100,7 +100,7 @@
   --r-5: calc(1.25rem * var(--radius-scale));   /* 20px · = --r-m: cards */
   --r-6: calc(1.75rem * var(--radius-scale));   /* 28px · between m and l */
   --r-7: calc(2rem   * var(--radius-scale));    /* 32px · = --r-l: dialogs/sheets */
-  --r-8: calc(2.75rem * var(--radius-scale));   /* 44px · a bigger hero/decorative variant */
+  --r-8: calc(999rem * var(--radius-scale));    /* fully round: a circle on a square, a capsule otherwise */
   --r-s: var(--r-4);
   --r-m: var(--r-5);
   --r-l: min(var(--r-7), 2.25rem);         /* capped so large surfaces never turn into capsules */

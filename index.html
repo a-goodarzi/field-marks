@@ -63,7 +63,7 @@
   .envs .env-label { padding: var(--s2) var(--s4); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); background: var(--surface-2); }
   @media (max-width: 40rem) { .envs { grid-template-columns: 1fr; } }
   .nav-preview, .dir-preview, .accent-preview { display: block; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
-  #fm-accent-tabs .icon-btn { border: 1px solid var(--line); border-radius: 50%; } /* colour dots stay circles */
+  #fm-accent-tabs .icon-btn { border-radius: 50%; } /* colour dots stay circles */
   /* the Ember swatch keeps its own colour whichever accent is selected */
   #fm-accent-tabs .icon-btn[data-accent=""] { background: light-dark(oklch(51% 0.19 29), oklch(74% 0.16 32)) !important; }
   #fm-accent-tabs .icon-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
@@ -246,7 +246,7 @@
         <div class="swatch"><i style="border-radius:20px"></i><span>--r-5 · 20px</span></div>
         <div class="swatch"><i style="border-radius:28px"></i><span>--r-6 · 28px</span></div>
         <div class="swatch"><i style="border-radius:32px"></i><span>--r-7 · 32px</span></div>
-        <div class="swatch"><i style="border-radius:44px"></i><span>--r-8 · 44px</span></div>
+        <div class="swatch"><i style="border-radius:50%"></i><span>--r-8 · round</span></div>
       </div>
       <pre style="margin-top:var(--s3)">.my-card { border-radius: var(--r-m); }
 &lt;html data-radius="7"&gt;</pre>
