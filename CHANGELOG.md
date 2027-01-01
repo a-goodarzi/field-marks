@@ -7,6 +7,21 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.1.0](https://github.com/a-goodarzi/field-marks/compare/v2.0.0...v2.1.0) (2027-01-01)
+
+
+### Features
+
+* **site:** a complete, copyable block for every element ([#32](https://github.com/a-goodarzi/field-marks/issues/32)) ([1158ba2](https://github.com/a-goodarzi/field-marks/commit/1158ba26f0fb79fbb4d767049906926b356a17684641e1d70a101695b23c78b2))
+* **site:** copy buttons and syntax highlighting for code ([#30](https://github.com/a-goodarzi/field-marks/issues/30)) ([36812fd](https://github.com/a-goodarzi/field-marks/commit/36812fd47cad94c9664ab04d3e6ea0464e5d92d1fa8a7abcf2045ee9ccea54c4))
+
+
+### Bug Fixes
+
+* live radius section and matching hero corners ([#29](https://github.com/a-goodarzi/field-marks/issues/29)) ([985617b](https://github.com/a-goodarzi/field-marks/commit/985617b26c2b78e1a3424f5d55362f39db5a1a61e355316318b78aa16d054d24))
+* show the CDN links first and update their version ([#33](https://github.com/a-goodarzi/field-marks/issues/33)) ([d64696c](https://github.com/a-goodarzi/field-marks/commit/d64696c4b6db2b437066acebe3447d2a28a1ff486b7a41b2ad5cbc65c6b9ccd3))
+* **site:** keep the radius steps square at every level ([#34](https://github.com/a-goodarzi/field-marks/issues/34)) ([9a319b1](https://github.com/a-goodarzi/field-marks/commit/9a319b1d04a51eb741ed3cf8a27cabf88eaa44e454faf70a82898331c63d233f))
+
 ## [2.0.0](https://github.com/a-goodarzi/field-marks/compare/v1.1.2...v2.0.0) (2027-01-01)
 
 
