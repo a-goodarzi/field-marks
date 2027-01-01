@@ -7,6 +7,14 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [1.1.1](https://github.com/a-goodarzi/field-marks/compare/v1.1.0...v1.1.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* document the icon stylesheet in the install steps ([#18](https://github.com/a-goodarzi/field-marks/issues/18)) ([403813d](https://github.com/a-goodarzi/field-marks/commit/403813d4cb61b97c49e8841bf91f00a7e445088ecd1ef89e8355f361b88dd570))
+* separate danger from the accent and meet contrast ([#19](https://github.com/a-goodarzi/field-marks/issues/19)) ([6cc3176](https://github.com/a-goodarzi/field-marks/commit/6cc317677a13a13cdf9d053c193024893d43ab3fce7339b54ac6b11b17454956))
+
 ## [1.1.0](https://github.com/a-goodarzi/field-marks/compare/v1.0.0...v1.1.0) (2027-01-01)
 
 
