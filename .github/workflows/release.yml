@@ -52,3 +52,13 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npm publish --access public
+
+  # the site goes live only once the release it describes is on npm
+  site:
+    needs: [release-please, publish]
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

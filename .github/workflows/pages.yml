@@ -4,9 +4,10 @@ name: Deploy Pages
 # repo (scripts/build-fonts.mjs pulls them from npm at build time — see README.md). So the site has
 # to be built here and the result uploaded as a Pages artifact, rather than deployed straight from
 # a branch.
+# It runs after a release is published (called by release.yml), not on every push, so the site never
+# shows features that npm and the CDN don't have yet. workflow_dispatch redeploys main by hand.
 on:
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
