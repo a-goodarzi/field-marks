@@ -243,9 +243,9 @@ component needs a size the three names don't cover.
 | `--r-2` | 4px | | barely rounded |
 | `--r-3` | 8px | | subtle |
 | `--r-4` | 14px | `--r-s` | icon chips/tiles, inputs/textareas, thumbnails, the advice banner |
-| `--r-5` | 20px | `--r-m` | cards, the FAB |
+| `--r-5` | 20px | `--r-m` | cards, the hero, the FAB |
 | `--r-6` | 28px | | between a card and the hero |
-| `--r-7` | 32px | `--r-l` (capped at 36px) | the hero, dialogs/bottom sheets, the empty state |
+| `--r-7` | 32px | `--r-l` (capped at 36px) | dialogs and bottom sheets |
 | `--r-8` | 44px | | a larger hero/decorative variant |
 | `--r-full` | 1.5rem (24px) base → a full capsule at any normal pill height | | buttons, tags, the tab bar, the segmented control, meter tracks, the toast |
 
@@ -260,7 +260,7 @@ override it live with `html[data-radius="1".."8"]`, the same mechanism `data-the
 use: no JavaScript beyond setting the attribute, and every shape in the system — tiles and pills both
 — gets sharper or rounder together, instantly. `"5"` is the normal amount (one step past dead centre);
 `"1"` flattens every tile to a square and every pill to a plain rectangle; `"6"` to `"8"` are gentle
-steps (1.1, 1.2, 1.3), so rectangles stay rectangles, and `--r-l` is capped at 36px so the hero and
+steps (1.1, 1.2, 1.3), so rectangles stay rectangles, and `--r-l` is capped at 36px so
 dialogs never become capsules (pills are already a full capsule by `"5"`, so they don't visibly change
 further — border-radius clamps to 50% of a box's own size no matter how large the value requests).
 This is a tool for a project to pick a house style (or offer as a person's own preference, the same
@@ -359,7 +359,7 @@ colour. Active: `scale(0.88)`. Disabled: `opacity: .3`, default cursor (existing
 
 **`.tag`** — pill, same `--tone` mechanism as `.chip`, for single-word status badges.
 
-**`.card`** — `--surface`, `--r-m`, `--shadow`. **`.hero`** — `--r-l`, `--gradient-strong`,
+**`.card`** — `--surface`, `--r-m`, `--shadow`. **`.hero`** — `--r-m`, `--gradient-strong`,
 `--shadow-brand`, white text; its `.value` sets the hero number in `--font-display` at `--fs-hero`.
 
 **`.stat`** — tile inside a card; `strong` uses `--font-display` at `--fs-l`.
