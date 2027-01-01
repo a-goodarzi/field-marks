@@ -75,15 +75,21 @@
      tab bar, meters) is a full pill — the "press here" shape, and stays one regardless of the
      roundness level below: it's a distinct shape language, not a point on a roundness dial. Anything
      you read as a surface (cards, chips, dialogs) is a squared, tile that gets rounder or sharper
-     together as one dial — the "look here" shape. Two shapes, used consistently, instead of rounding
-     everything the same amount.
+     together as one dial — the "look here" shape. Both shapes share the one dial below, so a single
+     setting still dials the *whole* system together, not just half of it — the distinction is in
+     each shape's own base amount (tiles step from 0 to 44px, pills from 0 to a full capsule), not in
+     whether the dial reaches it.
 
      --r-1…--r-8 is the full tile ladder, scaled together by --radius-scale (below) so a project can
      dial the whole system sharper or rounder with one live setting (html[data-radius], same mechanism
      as html[data-theme]) instead of hand-picking eight new values. --r-s/--r-m/--r-l are the existing
      semantic names every component already uses — kept as aliases onto specific steps, so nothing
      elsewhere needs to change; a new component can reach for a raw --r-N step directly instead for
-     finer control than the three semantic names offer. */
+     finer control than the three semantic names offer. --r-full follows the same --radius-scale: its
+     base (1.5rem) is chosen to exceed half the height of every pill-shaped component at the default
+     scale (so today's look — a full capsule — is unchanged at --radius-scale: 1), while still reading
+     as a visibly partial round at lower scales and staying a full capsule at higher ones, since
+     border-radius clamps to 50% of a box's own size regardless of how large the value requests. */
   --radius-scale: 1;
   --r-1: 0;                                    /* square: an exceptional, deliberate choice */
   --r-2: calc(0.25rem * var(--radius-scale));   /* 4px  · barely rounded */
@@ -96,7 +102,7 @@
   --r-s: var(--r-4);
   --r-m: var(--r-5);
   --r-l: var(--r-7);
-  --r-full: 999px;  /* pills: buttons, tags, tab bar, segmented, meters — never scaled, see above */
+  --r-full: calc(1.5rem * var(--radius-scale));  /* pills: buttons, tags, tab bar, segmented, meters */
 
   /* ---- Elevation: warm ink shadows, never pure black ----
      Shadow colour is drawn from the same warm ink hue as --text, not neutral black, so elevation

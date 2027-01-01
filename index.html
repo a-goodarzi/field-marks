@@ -75,13 +75,13 @@
       — see "Menu placement" and "FAB, dialog &amp; toast" below for those, live.
     </p>
 
-    <section id="fm-customize">
-      <h2>Customize this page</h2>
+    <section id="fm-global-config">
+      <h2>Global configuration</h2>
       <p style="color:var(--text-2)">These three controls set real attributes on this page's own <code>&lt;html&gt;</code>
         — the exact mechanisms DESIGN.md documents for a consuming app to offer its own users, not a simulation.
         Everything below reacts live, the pill buttons throughout included.</p>
 
-      <p class="section-label" style="margin:var(--s4) 0 var(--s2)">Theme</p>
+      <p class="section-label" style="margin:var(--s4) 0 var(--s2)">Global theme</p>
       <div class="segmented" id="fm-theme-tabs" style="max-width:20rem">
         <button type="button" data-theme="system" aria-pressed="true">System</button>
         <button type="button" data-theme="light" aria-pressed="false">Light</button>
@@ -89,7 +89,7 @@
       </div>
       <pre style="margin-top:var(--s2)">document.documentElement.dataset.theme = "dark"; // "light", or clear it for "system"</pre>
 
-      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Accent</p>
+      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Global accent</p>
       <div class="row-wrap" id="fm-accent-tabs">
         <button type="button" class="icon-btn" data-accent="" aria-pressed="true" aria-label="Ember (default)" style="background:var(--brand)"></button>
         <button type="button" class="icon-btn" data-accent="ocean" aria-pressed="false" aria-label="Ocean" style="background:oklch(52% 0.13 235)"></button>
@@ -106,7 +106,7 @@
       </div>
       <pre style="margin-top:var(--s2)">document.documentElement.dataset.accent = "indigo"; // or remove the attribute for Ember</pre>
 
-      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Radius</p>
+      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Global radius</p>
       <div class="segmented" id="fm-radius-tabs" style="max-width:28rem">
         <button type="button" data-radius="1">1</button><button type="button" data-radius="2">2</button>
         <button type="button" data-radius="3">3</button><button type="button" data-radius="4">4</button>
@@ -154,6 +154,7 @@
         <div class="swatch"><i style="background:var(--text-2)"></i><span>--text-2</span></div>
         <div class="swatch"><i style="background:var(--line)"></i><span>--line</span></div>
       </div>
+      <pre style="margin-top:var(--s3)">.my-surface { background: var(--surface); color: var(--text); border: 1px solid var(--line); }</pre>
     </section>
 
     <section>
@@ -166,6 +167,8 @@
         <div class="swatch"><i style="background:var(--amber)"></i><span>--amber (Gold)</span></div>
         <div class="swatch"><i style="background:var(--violet)"></i><span>--violet (Iris)</span></div>
       </div>
+      <pre style="margin-top:var(--s3)">&lt;span class="chip blue"&gt;&lt;i class="ph ph-scales"&gt;&lt;/i&gt;&lt;/span&gt;
+&lt;!-- .blue/.green/.amber/.violet/.volt set --tone; .chip reads color/background from it --&gt;</pre>
     </section>
 
     <section>
@@ -174,6 +177,7 @@
         can be swapped live with <code>html[data-accent="ocean"|"forest"|"teal"|"violet"|"indigo"|"rose"|"slate"|"navy"|"plum"|"gold"|"crimson"]</code> (DESIGN.md → Accent
         themes); nothing else in the palette moves. Each preview is a real, independent instance (an
         <code>&lt;iframe&gt;</code>, since the rule is keyed to <code>&lt;html&gt;</code> itself).</p>
+      <pre style="margin-bottom:var(--s3)">&lt;html data-accent="indigo"&gt; &lt;!-- or omit the attribute for Ember --&gt;</pre>
       <div class="grid-demo">
         <div><p class="env-label">Ember (default)</p><iframe class="accent-preview" style="width:100%;height:12rem"></iframe></div>
         <div><p class="env-label">Ocean</p><iframe class="accent-preview" data-accent="ocean" style="width:100%;height:12rem"></iframe></div>
@@ -200,13 +204,16 @@
       <div class="type-row"><span class="tok">--fs-m</span><p style="margin:0">Body text, the default voice for every sentence.</p></div>
       <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s);color:var(--text-2)">Muted meta text</span></div>
       <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs);color:var(--text-2)">Fine print</span></div>
+      <pre style="margin-top:var(--s3)">&lt;strong style="font: 800 var(--fs-xxl) var(--font-display)"&gt;2,500 pts&lt;/strong&gt;
+&lt;!-- --font-display (numbers/titles) vs --font (everything else) — see DESIGN.md → Type system --&gt;</pre>
     </section>
 
     <section>
-      <h2>Radius</h2>
+      <h2>Radius ladder</h2>
       <p style="color:var(--text-2)">The full tile ladder <code>--r-1</code>…<code>--r-8</code> — <code>--r-s</code>/
         <code>--r-m</code>/<code>--r-l</code> (used everywhere else on this page) are aliases onto steps 4, 5 and 7.
-        Pills (<code>--r-full</code>) are a separate shape language and aren't part of this ladder.</p>
+        Pills (<code>--r-full</code>) are a separate shape — a different base amount, always a full capsule at
+        the default setting — but the same live dial below reaches them too; see "Global radius" further down.</p>
       <div class="row-wrap">
         <div class="swatch"><i style="border-radius:var(--r-1);background:var(--surface-2)"></i><span>--r-1 · 0</span></div>
         <div class="swatch"><i style="border-radius:var(--r-2);background:var(--surface-2)"></i><span>--r-2 · 4px</span></div>
@@ -217,12 +224,13 @@
         <div class="swatch"><i style="border-radius:var(--r-7);background:var(--surface-2)"></i><span>--r-7 · 32px (--r-l)</span></div>
         <div class="swatch"><i style="border-radius:var(--r-8);background:var(--surface-2)"></i><span>--r-8 · 44px</span></div>
       </div>
-      <p style="color:var(--text-2);margin-top:var(--s4)">A project can dial every tile above sharper or rounder
-        together with one live setting — <code>html[data-radius="1".."8"]</code>, the same mechanism as Appearance.
-        Four levels of the same card, each a real, independent instance (an <code>&lt;iframe&gt;</code>, since the
-        rule is keyed to <code>&lt;html&gt;</code> itself). Watch the chip's corners change and the
-        <strong>Primary button stay exactly the same pill at every level</strong> — that's deliberate, not a bug: a
-        pill isn't part of this scale (see above).</p>
+      <p style="color:var(--text-2);margin-top:var(--s4)">A project can dial every tile <em>and</em> every pill
+        sharper or rounder together with one live setting — <code>html[data-radius="1".."8"]</code>, the same
+        mechanism as Appearance. Four levels of the same card, each a real, independent instance (an
+        <code>&lt;iframe&gt;</code>, since the rule is keyed to <code>&lt;html&gt;</code> itself): watch the
+        card, the chip <em>and</em> the Primary button all change together — at "1" the button is a plain
+        rectangle, by "5" it's already a full pill (pills reach their capsule shape sooner than tiles finish
+        rounding, since a pill only needs to clear half its own height).</p>
       <div class="grid-demo">
         <div><p class="env-label">1 — sharp</p><iframe class="radius-preview" data-radius="1" style="width:100%;height:9rem"></iframe></div>
         <div><p class="env-label">4</p><iframe class="radius-preview" data-radius="4" style="width:100%;height:9rem"></iframe></div>
@@ -241,6 +249,9 @@
         <button class="icon-btn"><i class="ph ph-trash"></i></button>
         <button class="icon-btn ticked"><i class="ph ph-check"></i></button>
       </div>
+      <pre style="margin-top:var(--s3)">&lt;button class="btn primary"&gt;Primary &lt;i class="ph ph-plus"&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button class="btn toggle" aria-pressed="true"&gt;Toggled on&lt;/button&gt;
+&lt;button class="icon-btn"&gt;&lt;i class="ph ph-trash"&gt;&lt;/i&gt;&lt;/button&gt;</pre>
     </section>
 
     <section>
@@ -259,14 +270,25 @@
         <span class="tag" style="--tone:var(--brand)">Current</span>
         <span class="tag done">Done</span>
       </div>
+      <pre style="margin-top:var(--s3)">&lt;span class="chip blue"&gt;&lt;i class="ph ph-gauge"&gt;&lt;/i&gt;&lt;/span&gt;
+&lt;span class="tag" style="--tone: var(--amber)"&gt;Needs attention&lt;/span&gt;
+&lt;span class="tag done"&gt;Done&lt;/span&gt;</pre>
     </section>
 
     <section>
       <h2>Segmented control</h2>
-      <div class="segmented" style="max-width:24rem">
-        <button aria-pressed="true">Today</button>
-        <button aria-pressed="false">Trends</button>
+      <div class="segmented" id="fm-demo-segmented" style="max-width:24rem">
+        <button type="button" aria-pressed="true">Today</button>
+        <button type="button" aria-pressed="false">Trends</button>
       </div>
+      <pre style="margin-top:var(--s3);max-width:24rem">&lt;div class="segmented"&gt;
+  &lt;button type="button" aria-pressed="true"&gt;Today&lt;/button&gt;
+  &lt;button type="button" aria-pressed="false"&gt;Trends&lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  // clicking a button sets it aria-pressed and clears its siblings — style.css
+  // transitions background/colour/shadow over --dur-1 on that attribute alone
+&lt;/script&gt;</pre>
     </section>
 
     <section>
@@ -284,6 +306,8 @@
           <div class="stat"><small>Metric C</small><strong>250</strong></div>
         </div>
       </div>
+      <pre style="margin-top:var(--s3)">&lt;a class="hero"&gt;&lt;small&gt;Current total&lt;/small&gt;&lt;div class="value num"&gt;148&lt;/div&gt;&lt;/a&gt;
+&lt;div class="card"&gt;&lt;div class="stat"&gt;&lt;small&gt;Remaining&lt;/small&gt;&lt;strong&gt;2,500&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;</pre>
     </section>
 
     <section>
@@ -294,15 +318,26 @@
         <span style="--tone:var(--amber)"></span><span></span>
         <b style="left:45%"></b>
       </div>
+      <pre style="margin-top:var(--s3)">&lt;div class="meter"&gt;&lt;span style="width: 60%"&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class="scale"&gt;&lt;span style="--tone: var(--blue)"&gt;&lt;/span&gt;...&lt;b style="left: 45%"&gt;&lt;/b&gt;&lt;/div&gt;</pre>
     </section>
 
     <section>
       <h2>Inputs</h2>
-      <form class="pair" style="max-width:24rem;display:grid;gap:var(--s3)">
-        <label>Name<input type="text" placeholder="e.g. Morning routine"></label>
-        <label>Amount<input class="big" type="number" placeholder="148"></label>
+      <form style="max-width:24rem">
+        <div class="pair">
+          <label>Name<input type="text" placeholder="e.g. Morning routine"></label>
+          <label>Amount<input class="big" type="number" placeholder="148"></label>
+        </div>
         <label>Note<textarea placeholder="Optional"></textarea></label>
       </form>
+      <pre style="margin-top:var(--s3);max-width:24rem">&lt;form&gt;
+  &lt;div class="pair"&gt;&lt;!-- .pair is a 2-up row: only for fields that belong side by side --&gt;
+    &lt;label&gt;Name&lt;input&gt;&lt;/label&gt;
+    &lt;label&gt;Amount&lt;input class="big"&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;label&gt;Note&lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;!-- full width, outside .pair --&gt;
+&lt;/form&gt;</pre>
     </section>
 
     <section>
@@ -324,6 +359,7 @@
         show the bottom-bar form; the same markup becomes a left sidebar once the viewport (or, as
         here, the frame) reaches 60rem wide — this page itself doesn't keep a persistent nav, since it
         has nowhere for one to lead.</p>
+      <pre>&lt;html data-nav="left"&gt; &lt;!-- or "top"/"right", or data-float for the capsule look --&gt;</pre>
     </section>
 
     <section>
@@ -336,6 +372,7 @@
         <div><p class="env-label">LTR</p><iframe class="dir-preview" data-dir="ltr" data-lang="en" style="width:100%;height:7rem"></iframe></div>
         <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa" style="width:100%;height:7rem"></iframe></div>
       </div>
+      <pre style="margin-top:var(--s3)">&lt;html dir="rtl" lang="fa"&gt; &lt;!-- style.css's logical properties and the mirrored chevron follow --&gt;</pre>
     </section>
 
     <section>
@@ -348,6 +385,9 @@
         <button class="btn primary" id="open-dialog">Open a dialog</button>
         <button class="btn" id="show-toast">Show a toast</button>
       </div>
+      <pre style="margin-top:var(--s3)">&lt;button class="fab"&gt;&lt;i class="ph ph-plus"&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;dialog&gt;...&lt;/dialog&gt; &lt;!-- dialog.showModal() --&gt;
+&lt;div class="toast" role="status"&gt;Saved&lt;/div&gt;</pre>
     </section>
   </main>
 
@@ -366,10 +406,25 @@
 
 <script>
   // Each preview is a full, independent document — the rules it demonstrates (data-nav, data-float,
-  // dir) are keyed to <html> itself, so a scoped wrapper div can't trigger them; an iframe can.
+  // dir, data-accent, data-radius) are keyed to <html> itself, so a scoped wrapper div can't trigger
+  // them; an iframe can. Every preview also inherits the page's *current* Theme/Accent/Global radius
+  // choice (from the Global configuration panel above) for whichever axis it isn't itself demonstrating, so
+  // changing Global radius, say, reshapes every other preview's tiles too, not just its own section —
+  // they're independent documents, not styled copies of one shared page, so this has to be done by
+  // re-rendering each one's srcdoc, not by inheritance.
+  function currentGlobal() {
+    return {
+      theme: document.documentElement.dataset.theme || "",
+      accent: document.documentElement.dataset.accent || "",
+      radius: document.documentElement.dataset.radius || "",
+    };
+  }
   function previewDoc(htmlAttrs, bodyHtml) {
-    var attrs = Object.keys(htmlAttrs).map(function (k) {
-      return htmlAttrs[k] === true ? k : k + '="' + htmlAttrs[k] + '"';
+    var g = currentGlobal();
+    var merged = { "data-theme": g.theme, "data-accent": g.accent, "data-radius": g.radius };
+    Object.keys(htmlAttrs).forEach(function (k) { merged[k] = htmlAttrs[k]; }); // this preview's own axis wins
+    var attrs = Object.keys(merged).filter(function (k) { return merged[k]; }).map(function (k) {
+      return merged[k] === true ? k : k + '="' + merged[k] + '"';
     }).join(" ");
     return "<!doctype html><html " + attrs + "><head><meta charset=utf-8>" +
       '<link rel=stylesheet href="vendor/icons.css"><link rel=stylesheet href="tokens.css">' +
@@ -381,10 +436,12 @@
     '<a href="#" aria-current="true"><i class="ph ph-house"></i>Home</a>' +
     '<a href="#"><i class="ph ph-star"></i>Saved</a>' +
     '<a href="#"><i class="ph ph-chart-line-up"></i>Progress</a></nav>';
-  document.querySelectorAll(".nav-preview").forEach(function (f) {
-    var attrs = "float" in f.dataset ? { "data-float": true } : f.dataset.nav ? { "data-nav": f.dataset.nav } : {};
-    f.srcdoc = previewDoc(attrs, navBody);
-  });
+  function renderNavPreviews() {
+    document.querySelectorAll(".nav-preview").forEach(function (f) {
+      var own = "float" in f.dataset ? { "data-float": true } : f.dataset.nav ? { "data-nav": f.dataset.nav } : {};
+      f.srcdoc = previewDoc(own, navBody);
+    });
+  }
 
   function dirBody(lang) {
     var en = lang === "en";
@@ -394,9 +451,11 @@
       '<span class="muted">' + (en ? "12 total" : "۱۲ مورد") + "</span></span>" +
       '<i class="ph ph-caret-right"></i></a></main>';
   }
-  document.querySelectorAll(".dir-preview").forEach(function (f) {
-    f.srcdoc = previewDoc({ dir: f.dataset.dir, lang: f.dataset.lang }, dirBody(f.dataset.lang));
-  });
+  function renderDirPreviews() {
+    document.querySelectorAll(".dir-preview").forEach(function (f) {
+      f.srcdoc = previewDoc({ dir: f.dataset.dir, lang: f.dataset.lang }, dirBody(f.dataset.lang));
+    });
+  }
 
   // centered with flex, not just padded, or the content sits at the top with a large empty gap
   // below it inside the fixed-height iframe — looked broken, not just imbalanced.
@@ -404,20 +463,28 @@
   var radiusBody = '<main ' + mainCentered + '><div class="card" style="padding:var(--s3)">' +
     '<div class="row-wrap" style="gap:.5rem"><span class="chip"><i class="ph ph-star"></i></span>' +
     '<button class="btn primary" style="pointer-events:none">Primary</button></div></main>';
-  document.querySelectorAll(".radius-preview").forEach(function (f) {
-    f.srcdoc = previewDoc({ "data-radius": f.dataset.radius }, radiusBody);
-  });
+  function renderRadiusPreviews() {
+    document.querySelectorAll(".radius-preview").forEach(function (f) {
+      f.srcdoc = previewDoc({ "data-radius": f.dataset.radius }, radiusBody);
+    });
+  }
 
   var accentBody = '<main ' + mainCentered + '><a class="hero" style="padding:var(--s3);pointer-events:none">' +
     '<small>Current total</small><div class="value num">148</div></a>' +
     '<button class="btn primary" style="margin-top:.5rem;pointer-events:none">Primary</button></main>';
-  document.querySelectorAll(".accent-preview").forEach(function (f) {
-    f.srcdoc = previewDoc(f.dataset.accent ? { "data-accent": f.dataset.accent } : {}, accentBody);
-  });
+  function renderAccentPreviews() {
+    document.querySelectorAll(".accent-preview").forEach(function (f) {
+      f.srcdoc = previewDoc({ "data-accent": f.dataset.accent || "" }, accentBody);
+    });
+  }
 
-  // "Customize this page": these set attributes on the real <html>, not an iframe — the rest of the
-  // page (every button, chip, card below) reacts live, the same as a consuming app's own users would see.
-  function wireLive(containerId, datasetKey, storageKey, onSet) {
+  function renderAllPreviews() { renderNavPreviews(); renderDirPreviews(); renderRadiusPreviews(); renderAccentPreviews(); }
+  renderAllPreviews();
+
+  // "Global configuration": these set attributes on the real <html>, not an iframe — the rest of the
+  // page (every button, chip, card below) reacts live, the same as a consuming app's own users would
+  // see, and every preview iframe above re-renders to pick up the new global state too.
+  function wireLive(containerId, datasetKey, storageKey) {
     var container = document.getElementById(containerId);
     container.querySelectorAll("button").forEach(function (b) {
       b.onclick = function () {
@@ -426,10 +493,21 @@
         if (value) { document.documentElement.dataset[datasetKey] = value; } else { delete document.documentElement.dataset[datasetKey]; }
         try { value ? localStorage.setItem(storageKey, value) : localStorage.removeItem(storageKey); } catch (e) {}
         container.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
-        if (onSet) onSet(value);
+        renderAllPreviews();
       };
     });
   }
+
+  // Any other plain .segmented demo on the page (not one of the three Global configuration controls above):
+  // toggle aria-pressed among its own siblings on click, so it's a real (if purely cosmetic) control.
+  document.querySelectorAll(".segmented").forEach(function (group) {
+    if (["fm-theme-tabs", "fm-accent-tabs", "fm-radius-tabs"].indexOf(group.id) !== -1) return;
+    group.querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () {
+        group.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+      };
+    });
+  });
   wireLive("fm-theme-tabs", "theme", "fm-theme");
   wireLive("fm-accent-tabs", "accent", "fm-accent");
   wireLive("fm-radius-tabs", "radius", "fm-radius");
