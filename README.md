@@ -24,13 +24,15 @@ yarn add field-marks
 ```
 
 ```html
+<link rel="stylesheet" href="node_modules/field-marks/vendor/icons.css">
 <link rel="stylesheet" href="node_modules/field-marks/tokens.css">
 <link rel="stylesheet" href="node_modules/field-marks/style.css">
 ```
 
-(Point your bundler/static-copy step at `node_modules/field-marks/vendor/` too — both CSS files
-`url()`-reference it as a relative sibling path, so keep it alongside them however your build serves
-these three. The published npm package already has real font/icon files in `vendor/` — the fetch step
+(Point your bundler/static-copy step at `node_modules/field-marks/vendor/` too — the CSS files
+reference it by relative path, so keep it alongside them however your build serves them. The icon
+stylesheet, `vendor/icons.css`, is not imported by the other two, so link it yourself. The published
+npm package already has real font/icon files in `vendor/` — the fetch step
 below is only needed when working in *this* repo, not when installing it as a dependency.)
 
 Without npm, copy `tokens.css`, `style.css` and `vendor/` directly into the project, keeping them
@@ -42,14 +44,16 @@ Since the package is published to npm, [jsDelivr](https://www.jsdelivr.com/) and
 [unpkg](https://unpkg.com/) mirror it automatically — link it straight from a plain HTML page:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.0.0/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.0.0/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.1.0/vendor/icons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.1.0/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.1.0/style.css">
 ```
 
-Pin the exact version in the URL (`@1.0.0`) the same way you would in `package.json` — dropping it
+Pin the exact version in the URL (`@1.1.0`) the same way you would in `package.json` — dropping it
 (`field-marks@latest`) tracks whatever's newest instead, which can change under you without warning.
-`vendor/` resolves the same way automatically (both files `url()`-reference it as a relative sibling
-path, and jsDelivr/unpkg preserve the package's folder structure), so there's nothing else to link.
+`vendor/` resolves the same way automatically (the files `url()`-reference it as a relative sibling
+path, and jsDelivr/unpkg preserve the package's folder structure), so the three links above are all
+you need.
 
 ## Working in this repo
 
@@ -111,12 +115,12 @@ next`) without ever touching what plain `npm install field-marks` resolves to.
 
 To pin an exact version instead of tracking `latest` (or `main`):
 
-- **npm, once published to the registry:** `npm install field-marks@1.0.0`, or pin a range in
-  `package.json` (`"field-marks": "1.0.0"` for an exact version, `"^1.0.0"` to also accept non-breaking
+- **npm, once published to the registry:** `npm install field-marks@1.1.0`, or pin a range in
+  `package.json` (`"field-marks": "1.1.0"` for an exact version, `"^1.1.0"` to also accept non-breaking
   updates).
 - **npm, straight from GitHub (works today, no registry publish needed):**
-  `npm install github:a-goodarzi/field-marks#v1.0.0`
-- **Plain git:** `git clone --branch v1.0.0 --depth 1 https://github.com/a-goodarzi/field-marks.git`,
+  `npm install github:a-goodarzi/field-marks#v1.1.0`
+- **Plain git:** `git clone --branch v1.1.0 --depth 1 https://github.com/a-goodarzi/field-marks.git`,
   or add it as a submodule pinned to that tag.
 - **No pin at all** (not recommended for anything but trying the system out) tracks `main`, which can
   change under you at any time — see `AGENTS.md` for why a real project should always pin and update
