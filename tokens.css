@@ -99,7 +99,7 @@
   --r-4: calc(0.875rem * var(--radius-scale));  /* 14px · = --r-s: chips, inputs, thumbnails */
   --r-5: calc(1.25rem * var(--radius-scale));   /* 20px · = --r-m: cards */
   --r-6: calc(1.75rem * var(--radius-scale));   /* 28px · between m and l */
-  --r-7: calc(2rem   * var(--radius-scale));    /* 32px · = --r-l: hero, dialogs/sheets, empty state */
+  --r-7: calc(2rem   * var(--radius-scale));    /* 32px · = --r-l: dialogs/sheets */
   --r-8: calc(2.75rem * var(--radius-scale));   /* 44px · a bigger hero/decorative variant */
   --r-s: var(--r-4);
   --r-m: var(--r-5);
