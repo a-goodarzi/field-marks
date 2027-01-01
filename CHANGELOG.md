@@ -7,6 +7,23 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.0.0](https://github.com/a-goodarzi/field-marks/compare/v1.1.2...v2.0.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* selectors tied to one app are gone from style.css, and .kcal is renamed to .tally.
+
+### Features
+
+* remove app-specific styles ([#23](https://github.com/a-goodarzi/field-marks/issues/23)) ([e5134c9](https://github.com/a-goodarzi/field-marks/commit/e5134c915e5238a6e850c7971865c5a6412abafedd4ed5d124cce63b521546c3))
+
+
+### Bug Fixes
+
+* keep rectangles from turning into capsules at high radius ([#27](https://github.com/a-goodarzi/field-marks/issues/27)) ([e875a1c](https://github.com/a-goodarzi/field-marks/commit/e875a1ce114e823bc4cd9644b58cd04917d8c8364eb6647131d534cbc6e6d137))
+* **site:** shorten the text and drop long dashes ([#28](https://github.com/a-goodarzi/field-marks/issues/28)) ([7b84b30](https://github.com/a-goodarzi/field-marks/commit/7b84b302939d5f8d5e091cf4bb877c65dade89cadb7f5c8db201f9e70f01f306))
+
 ## [1.1.2](https://github.com/a-goodarzi/field-marks/compare/v1.1.1...v1.1.2) (2027-01-01)
 
 
