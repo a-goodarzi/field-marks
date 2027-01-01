@@ -32,6 +32,9 @@
   .hl-str { color: color-mix(in oklab, var(--green) 80%, var(--text)); }
   .hl-key { color: color-mix(in oklab, var(--blue) 80%, var(--text)); }
   .hl-num { color: color-mix(in oklab, var(--amber) 80%, var(--text)); }
+  .demo { margin-top: var(--s3); }
+  .demo form, .demo .segmented { max-width: 24rem; }
+  .demo.framed { position: relative; height: 10rem; transform: translateZ(0); } /* keeps a fixed element inside */
   .links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s4) 0; }
   section { margin-top: var(--s6); }
   section > h2 { margin-bottom: var(--s3); }
@@ -246,51 +249,63 @@
 
     <section>
       <h2>Buttons</h2>
-      <div class="row-wrap">
-        <button class="btn">Secondary</button>
-        <button class="btn primary">Primary <i class="ph ph-plus"></i></button>
-        <button class="btn toggle" aria-pressed="true">Toggled on</button>
-        <button class="btn" disabled>Disabled</button>
-        <button class="icon-btn"><i class="ph ph-trash"></i></button>
-        <button class="icon-btn ticked"><i class="ph ph-check"></i></button>
-      </div>
-      <pre style="margin-top:var(--s3)">&lt;button class="btn primary"&gt;Primary &lt;i class="ph ph-plus"&gt;&lt;/i&gt;&lt;/button&gt;
-&lt;button class="btn toggle" aria-pressed="true"&gt;Toggled on&lt;/button&gt;
-&lt;button class="icon-btn"&gt;&lt;i class="ph ph-trash"&gt;&lt;/i&gt;&lt;/button&gt;</pre>
+      <h3>Text buttons</h3>
+<script type="text/html" data-example="buttons">
+<div class="chips">
+  <button type="button" class="btn">Secondary</button>
+  <button type="button" class="btn primary">Primary <i class="ph ph-plus"></i></button>
+  <button type="button" class="btn toggle" aria-pressed="true">Toggled on</button>
+  <button type="button" class="btn" disabled>Disabled</button>
+</div>
+<script>
+  document.querySelectorAll(".btn.toggle").forEach(function (button) {
+    button.onclick = function () {
+      button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
+    };
+  });
+<\/script>
+</script>
+      <h3>Icon buttons</h3>
+<script type="text/html" data-example="icon-buttons">
+<div class="chips">
+  <button type="button" class="icon-btn" aria-label="Delete"><i class="ph ph-trash"></i></button>
+  <button type="button" class="icon-btn ticked" aria-label="Done"><i class="ph ph-check"></i></button>
+</div>
+</script>
     </section>
 
     <section>
       <h2>Chips &amp; tags</h2>
-      <div class="row-wrap">
-        <span class="chip"><i class="ph ph-star"></i></span>
-        <span class="chip blue"><i class="ph ph-gauge"></i></span>
-        <span class="chip green"><i class="ph ph-check-circle"></i></span>
-        <span class="chip amber"><i class="ph ph-lightning"></i></span>
-        <span class="chip violet"><i class="ph ph-bookmark"></i></span>
-        <span class="chip volt"><i class="ph ph-trend-up"></i></span>
-      </div>
-      <div class="row-wrap" style="margin-top:var(--s2)">
-        <span class="tag" style="--tone:var(--green)">On track</span>
-        <span class="tag" style="--tone:var(--amber)">Needs attention</span>
-        <span class="tag" style="--tone:var(--brand)">Current</span>
-        <span class="tag done">Done</span>
-      </div>
-      <pre style="margin-top:var(--s3)">&lt;span class="chip blue"&gt;&lt;i class="ph ph-gauge"&gt;&lt;/i&gt;&lt;/span&gt;
-&lt;span class="tag" style="--tone: var(--amber)"&gt;Needs attention&lt;/span&gt;
-&lt;span class="tag done"&gt;Done&lt;/span&gt;</pre>
+      <h3>Chips</h3>
+<script type="text/html" data-example="chips">
+<div class="chips">
+  <span class="chip"><i class="ph ph-star"></i></span>
+  <span class="chip blue"><i class="ph ph-gauge"></i></span>
+  <span class="chip green"><i class="ph ph-check-circle"></i></span>
+  <span class="chip amber"><i class="ph ph-lightning"></i></span>
+  <span class="chip violet"><i class="ph ph-bookmark"></i></span>
+  <span class="chip volt"><i class="ph ph-trend-up"></i></span>
+</div>
+</script>
+      <h3>Tags</h3>
+<script type="text/html" data-example="tags">
+<div class="chips">
+  <span class="tag" style="--tone: var(--green)">On track</span>
+  <span class="tag" style="--tone: var(--amber)">Needs attention</span>
+  <span class="tag" style="--tone: var(--brand)">Current</span>
+  <span class="tag done">Done</span>
+</div>
+</script>
     </section>
 
     <section>
       <h2>Segmented control</h2>
-      <div class="segmented" id="fm-demo-segmented" style="max-width:24rem">
-        <button type="button" aria-pressed="true">Today</button>
-        <button type="button" aria-pressed="false">Trends</button>
-      </div>
-      <pre style="margin-top:var(--s3)">&lt;div class="segmented"&gt;
-  &lt;button type="button" aria-pressed="true"&gt;Today&lt;/button&gt;
-  &lt;button type="button" aria-pressed="false"&gt;Trends&lt;/button&gt;
-&lt;/div&gt;
-&lt;script&gt;
+<script type="text/html" data-example="segmented">
+<div class="segmented">
+  <button type="button" aria-pressed="true">Today</button>
+  <button type="button" aria-pressed="false">Trends</button>
+</div>
+<script>
   document.querySelectorAll(".segmented").forEach(function (group) {
     var buttons = group.querySelectorAll("button");
     buttons.forEach(function (button) {
@@ -299,63 +314,67 @@
       };
     });
   });
-&lt;/script&gt;</pre>
+<\/script>
+</script>
     </section>
 
     <section>
       <h2>Cards, hero &amp; stats</h2>
-      <a class="hero" style="pointer-events:none">
-        <small>Current total</small>
-        <div class="value num">148</div>
-      </a>
-      <div class="card" style="margin-top:var(--s4)">
-        <div class="card-head"><h2>This week</h2><i class="ph ph-caret-right"></i></div>
-        <div class="tally"><span class="chip"><i class="ph ph-gauge"></i></span><strong class="num">42</strong></div>
-        <div class="grid-demo" style="margin-top:var(--s3)">
-          <div class="stat"><small>Remaining</small><strong>2,500</strong></div>
-          <div class="stat"><small>Metric B</small><strong>180</strong></div>
-          <div class="stat"><small>Metric C</small><strong>250</strong></div>
-        </div>
-      </div>
-      <pre style="margin-top:var(--s3)">&lt;a class="hero"&gt;&lt;small&gt;Current total&lt;/small&gt;&lt;div class="value num"&gt;148&lt;/div&gt;&lt;/a&gt;
-&lt;div class="card"&gt;&lt;div class="stat"&gt;&lt;small&gt;Remaining&lt;/small&gt;&lt;strong&gt;2,500&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;</pre>
+      <h3>Hero</h3>
+<script type="text/html" data-example="hero">
+<div class="hero">
+  <small>Current total</small>
+  <div class="value num">148</div>
+</div>
+</script>
+      <h3>Card with stats</h3>
+<script type="text/html" data-example="card">
+<div class="card">
+  <div class="card-head"><h2>This week</h2><i class="ph ph-caret-right"></i></div>
+  <div class="tally"><span class="chip"><i class="ph ph-gauge"></i></span><strong class="num">42</strong></div>
+  <div class="grid-3" style="margin-top: var(--s3)">
+    <div class="stat"><small>Remaining</small><strong>2,500</strong></div>
+    <div class="stat"><small>Metric B</small><strong>180</strong></div>
+    <div class="stat"><small>Metric C</small><strong>250</strong></div>
+  </div>
+</div>
+</script>
     </section>
 
     <section>
       <h2>Meter &amp; scale</h2>
-      <div class="meter"><span style="width:60%"></span></div>
-      <div class="scale">
-        <span style="--tone:var(--blue)"></span><span style="--tone:var(--green)"></span>
-        <span style="--tone:var(--amber)"></span><span></span>
-        <b style="left:45%"></b>
-      </div>
-      <pre style="margin-top:var(--s3)">&lt;div class="meter"&gt;&lt;span style="width: 60%"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;div class="scale"&gt;&lt;span style="--tone: var(--blue)"&gt;&lt;/span&gt;...&lt;b style="left: 45%"&gt;&lt;/b&gt;&lt;/div&gt;</pre>
+      <h3>Meter</h3>
+<script type="text/html" data-example="meter">
+<div class="meter"><span style="width: 60%"></span></div>
+</script>
+      <h3>Scale</h3>
+<script type="text/html" data-example="scale">
+<div class="scale">
+  <span style="--tone: var(--blue)"></span>
+  <span style="--tone: var(--green)"></span>
+  <span style="--tone: var(--amber)"></span>
+  <span></span>
+  <b style="left: 45%"></b>
+</div>
+</script>
     </section>
 
     <section>
       <h2>Inputs</h2>
-      <form style="max-width:24rem">
-        <div class="pair">
-          <label>Name<input type="text" placeholder="e.g. Morning routine"></label>
-          <label>Amount<input class="big" type="number" placeholder="148"></label>
-        </div>
-        <label>Note<textarea placeholder="Optional"></textarea></label>
-        <div>
-          <label>Invalid field<input type="number" value="-1" aria-invalid="true"></label>
-          <p class="error">Enter a number above zero. Errors use --danger in every accent.</p>
-        </div>
-      </form>
+<script type="text/html" data-example="inputs">
+<form>
+  <div class="pair">
+    <label>Name<input type="text" placeholder="Morning walk"></label>
+    <label>Amount<input class="big" type="number" placeholder="148"></label>
+  </div>
+  <label>Note<textarea placeholder="Optional"></textarea></label>
+  <div>
+    <label>Invalid field<input type="number" value="-1" aria-invalid="true"></label>
+    <p class="error">Enter a number above zero.</p>
+  </div>
+</form>
+</script>
       <p style="color:var(--text-2);font-size:var(--fs-s)"><code>.pair</code> puts two related fields side by side. Keep full-width fields outside it.</p>
-      <pre style="margin-top:var(--s3);max-width:24rem">&lt;form&gt;
-  &lt;div class="pair"&gt;
-    &lt;label&gt;Name&lt;input&gt;&lt;/label&gt;
-    &lt;label&gt;Amount&lt;input class="big"&gt;&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;label&gt;Note&lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;
-  &lt;label&gt;Invalid field&lt;input aria-invalid="true"&gt;&lt;/label&gt;
-  &lt;p class="error"&gt;Enter a number above zero.&lt;/p&gt;
-&lt;/form&gt;</pre>
     </section>
 
     <section>
@@ -363,6 +382,14 @@
       <p style="color:var(--text-2)">The menu is a bottom bar on narrow screens and a sidebar from <code>60rem</code>.
         To force a placement, add one of these to <code>&lt;html&gt;</code>:</p>
       <div class="codes"><code>data-nav="top"</code><code>data-nav="left"</code><code>data-nav="right"</code><code>data-float</code></div>
+<script type="text/html" data-example="nav" data-code-only>
+<nav class="tabs">
+  <div class="logo">FM</div>
+  <a href="#" aria-current="true"><i class="ph ph-house"></i>Home</a>
+  <a href="#"><i class="ph ph-star"></i>Saved</a>
+  <a href="#"><i class="ph ph-chart-line-up"></i>Progress</a>
+</nav>
+</script>
       <div class="grid-demo">
         <div><p class="env-label">Default (under 60rem)</p><iframe class="nav-preview" style="width:100%;height:14rem"></iframe></div>
         <div><p class="env-label">Top</p><iframe class="nav-preview" data-nav="top" style="width:100%;height:14rem"></iframe></div>
@@ -383,36 +410,89 @@
         <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa" style="width:100%;height:7rem"></iframe></div>
       </div>
       <pre style="margin-top:var(--s3)">&lt;html dir="rtl" lang="fa"&gt;</pre>
+      <h3>List row</h3>
+<script type="text/html" data-example="row" data-code-only>
+<a class="row" href="#">
+  <span class="chip"><i class="ph ph-star"></i></span>
+  <span class="grow"><strong>Saved items</strong><span class="muted">12 total</span></span>
+  <i class="ph ph-caret-right"></i>
+</a>
+</script>
     </section>
 
     <section>
       <h2>FAB, dialog &amp; toast</h2>
       <p style="color:var(--text-2)">Press a button to see each one open.</p>
-      <div class="row-wrap">
-        <button type="button" class="fab" style="position:static" id="open-dialog-fab"><i class="ph ph-plus"></i></button>
-        <button class="btn primary" id="open-dialog">Open a dialog</button>
-        <button class="btn" id="show-toast">Show a toast</button>
-      </div>
-      <pre style="margin-top:var(--s3)">&lt;button class="fab"&gt;&lt;i class="ph ph-plus"&gt;&lt;/i&gt;&lt;/button&gt;
-&lt;dialog&gt;...&lt;/dialog&gt;
-&lt;div class="toast" role="status"&gt;Saved&lt;/div&gt;</pre>
+      <h3>FAB</h3>
+<script type="text/html" data-example="fab" data-frame>
+<button type="button" class="fab" aria-label="Add"><i class="ph ph-plus"></i></button>
+</script>
+      <h3>Dialog</h3>
+<script type="text/html" data-example="dialog">
+<button type="button" class="btn primary" id="open-entry">Open a dialog</button>
+<dialog id="entry" aria-labelledby="entry-title">
+  <div class="sheet-head">
+    <h2 id="entry-title">Add an entry</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <form method="dialog">
+    <label>Amount<input class="big" type="number" placeholder="148"></label>
+    <div class="chips">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  var entry = document.getElementById("entry");
+  document.getElementById("open-entry").onclick = function () { entry.showModal(); };
+  entry.querySelectorAll("[data-close]").forEach(function (button) {
+    button.onclick = function () { entry.close(); };
+  });
+<\/script>
+</script>
+      <h3>Toast</h3>
+<script type="text/html" data-example="toast">
+<button type="button" class="btn" id="show-saved">Show a toast</button>
+<div class="toast" id="saved" role="status" hidden>Saved</div>
+<script>
+  var saved = document.getElementById("saved");
+  document.getElementById("show-saved").onclick = function () {
+    saved.hidden = false;
+    clearTimeout(saved.timer);
+    saved.timer = setTimeout(function () { saved.hidden = true; }, 2000);
+  };
+<\/script>
+</script>
     </section>
   </main>
 
-  <dialog id="demo-dialog" aria-labelledby="demo-title">
-    <div class="sheet-head"><h2 id="demo-title">Add an entry</h2><button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div>
-    <form class="pair" style="margin-top:var(--s4)">
-      <label>Amount <input class="big" type="number" placeholder="148"></label>
-    </form>
-    <div class="row-wrap" style="margin-top:var(--s4)">
-      <button type="button" class="btn" data-close>Cancel</button>
-      <button type="button" class="btn primary" data-close>Save</button>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" hidden>Saved</div>
-
 <script>
+  // Each element is written once, in a <script data-example>. The preview is built from it and the code
+  // block shows the same text, so the two cannot drift apart.
+  function exampleSource(name) {
+    var source = document.querySelector('[data-example="' + name + '"]');
+    return source.textContent.trim().replace(/<\\\/script>/g, "<\/script>");
+  }
+  document.querySelectorAll("[data-example]").forEach(function (source) {
+    var code = exampleSource(source.dataset.example);
+    var pre = document.createElement("pre");
+    pre.textContent = code;
+    pre.style.marginTop = "var(--s3)";
+    if (!("codeOnly" in source.dataset)) {
+      var demo = document.createElement("div");
+      demo.className = "frame" in source.dataset ? "demo framed" : "demo";
+      demo.innerHTML = code;
+      source.before(demo);
+      demo.querySelectorAll("script").forEach(function (inert) { // innerHTML does not run scripts
+        var live = document.createElement("script");
+        live.textContent = inert.textContent;
+        inert.replaceWith(live);
+      });
+    }
+    source.after(pre);
+  });
+
   // Each preview is a full, independent document, the rules it demonstrates (data-nav, data-float,
   // dir, data-accent, data-radius) are keyed to <html> itself, so a scoped wrapper div can't trigger
   // them; an iframe can. Every preview also inherits the page's *current* Theme/Accent/Global radius
@@ -439,11 +519,7 @@
       '<link rel=stylesheet href="style.css"></head><body style="margin:0">' + bodyHtml + "</body></html>";
   }
 
-  var navBody = '<main style="padding:1rem 1rem 6rem"><p style="color:var(--text-2);font-size:.85rem;margin:0">Page content</p></main>' +
-    '<nav class="tabs"><div class="logo">FM</div>' +
-    '<a href="#" aria-current="true"><i class="ph ph-house"></i>Home</a>' +
-    '<a href="#"><i class="ph ph-star"></i>Saved</a>' +
-    '<a href="#"><i class="ph ph-chart-line-up"></i>Progress</a></nav>';
+  var navBody = '<main style="padding:1rem 1rem 6rem"><p style="color:var(--text-2);font-size:.85rem;margin:0">Page content</p></main>' + exampleSource("nav");
   function renderNavPreviews() {
     document.querySelectorAll(".nav-preview").forEach(function (f) {
       var own = "float" in f.dataset ? { "data-float": true } : f.dataset.nav ? { "data-nav": f.dataset.nav } : {};
@@ -452,12 +528,9 @@
   }
 
   function dirBody(lang) {
-    var en = lang === "en";
-    return '<main style="padding:1.25rem"><a class="row" href="#" style="pointer-events:none">' +
-      '<span class="chip"><i class="ph ph-star"></i></span>' +
-      '<span class="grow"><strong>' + (en ? "Saved items" : "موارد ذخیره‌شده") + "</strong>" +
-      '<span class="muted">' + (en ? "12 total" : "۱۲ مورد") + "</span></span>" +
-      '<i class="ph ph-caret-right"></i></a></main>';
+    var row = exampleSource("row").replace('href="#"', 'href="#" style="pointer-events:none"');
+    if (lang === "fa") row = row.replace("Saved items", "موارد ذخیره‌شده").replace("12 total", "۱۲ مورد");
+    return '<main style="padding:1.25rem">' + row + "</main>";
   }
   function renderDirPreviews() {
     document.querySelectorAll(".dir-preview").forEach(function (f) {
@@ -497,7 +570,7 @@
   // <pre> is kept in sync with the exact line that just ran, via updateCode below, rather than showing
   // one fixed example regardless of what's actually selected.
   // a few patterns cover every snippet on this page (shell, HTML, CSS, JS); textContent stays unchanged
-  var syntax = /(?<str>"[^"\n]*"|'[^'\n]*')|(?<tag><\/?[a-z][\w-]*|\/?>)|(?<attr>\b[a-z][\w-]*(?==")|(?<= )data-float)|(?<num>--[\w-]+|(?<=: ?)\d[\d.]*(?:px|rem|%)?)|(?<key>\b(?:var|function|document|npm|yarn)\b|(?<=[{;] ?)[a-z-]+(?=:))/g;
+  var syntax = /(?<str>"[^"\n]*"|'[^'\n]*')|(?<tag><\/?[a-z][\w-]*|\/?>)|(?<attr>\b[a-z][\w-]*(?==")|(?<= )data-float)|(?<num>--[\w-]+|(?<=: ?)\d[\d.]*(?:px|rem|%)?)|(?<key>\b(?:var|function|document|if|return|npm|yarn)\b|(?<=[{;] ?)[a-z-]+(?=:))/g;
   function highlight(pre) {
     var text = pre.textContent, last = 0, parts = [];
     text.replace(syntax, function (match) {
@@ -537,16 +610,6 @@
     });
   }
 
-  // Any other plain .segmented demo on the page (not one of the three Global configuration controls above):
-  // toggle aria-pressed among its own siblings on click, so it's a real (if purely cosmetic) control.
-  document.querySelectorAll(".segmented").forEach(function (group) {
-    if (["fm-theme-tabs", "fm-accent-tabs", "fm-radius-tabs"].indexOf(group.id) !== -1) return;
-    group.querySelectorAll("button").forEach(function (b) {
-      b.onclick = function () {
-        group.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
-      };
-    });
-  });
   wireLive("fm-theme-tabs", "theme", "fm-theme");
   wireLive("fm-accent-tabs", "accent", "fm-accent");
   wireLive("fm-radius-tabs", "radius", "fm-radius");
@@ -573,11 +636,6 @@
     v.hidden = false;
   }).catch(function () {});
 
-  var dialog = document.getElementById("demo-dialog");
-  document.getElementById("open-dialog").onclick = function () { dialog.showModal(); };
-  document.getElementById("open-dialog-fab").onclick = function () { dialog.showModal(); };
-  dialog.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { dialog.close(); }; });
-
   // every snippet gets a copy button; it reads the <pre> at click time, so live snippets copy what they show
   document.querySelectorAll("pre").forEach(function (pre) {
     var box = document.createElement("div");
@@ -600,13 +658,6 @@
     box.append(pre, button);
     highlight(pre);
   });
-
-  var toast = document.getElementById("toast");
-  document.getElementById("show-toast").onclick = function () {
-    toast.hidden = false;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toast.hidden = true; }, 2000);
-  };
 </script>
 </body>
 </html>
