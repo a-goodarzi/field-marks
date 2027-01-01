@@ -203,7 +203,8 @@ input:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--brand); }
 input.big { min-height: 4.5rem; text-align: center; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 800; }
 form { display: grid; gap: var(--s4); }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: end; }
+.pair:has(input.big) input { min-height: 4.5rem; }
 /* outside a form (which already spaces its own children), a .pair needs its own top margin */
 dialog > .pair { margin-top: var(--s4); }
 
@@ -230,8 +231,8 @@ span.flatpickr-weekday { color: var(--text-2); }
 .flatpickr-day.today { border-color: var(--brand); }
 .flatpickr-day.selected, .flatpickr-day.selected:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
 
-.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s1); padding: var(--s1); border-radius: var(--r-full); background: var(--surface-2); }
-.segmented button { min-height: 2.25rem; border: 0; border-radius: var(--r-full); background: none; color: var(--text-2); font: 800 var(--fs-s) var(--font); cursor: pointer; transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s1); padding: var(--s1); border-radius: calc(var(--r-full) * 2); background: var(--surface-2); }
+.segmented button { min-height: var(--tap); border: 0; border-radius: var(--r-full); background: none; color: var(--text-2); font: 800 var(--fs-s) var(--font); cursor: pointer; transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
 .segmented button[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); box-shadow: var(--shadow); }
 
 /* bottom sheet, dialog on wide screens */
