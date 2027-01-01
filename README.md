@@ -72,12 +72,21 @@ gap locally. If you hit a real gap, fix it here (branch + PR), release it, then 
 
 ## Versioning
 
-Releases are tagged on GitHub (`vX.Y.Z`, [semver](https://semver.org)) and published as
-[GitHub Releases](https://github.com/a-goodarzi/field-marks/releases) — pushing a `v*.*.*` tag runs
-`.github/workflows/release.yml`, which builds the package, attaches it to an auto-created release
-whose notes are pulled straight from the matching `CHANGELOG.md` entry, and (when an `NPM_TOKEN`
-repo secret is set — an npm "Automation" token from your npmjs.com account settings) publishes the
-same build to the npm registry in the same run.
+Releases are managed by [release-please](https://github.com/googleapis/release-please) — nobody
+hand-writes a version number or a tag. It watches [Conventional Commits](https://www.conventionalcommits.org)
+on `main` (`fix:` → patch, `feat:` → minor, `feat!:`/a `BREAKING CHANGE:` footer → major) and keeps
+one open "release PR" up to date with the version bump and `CHANGELOG.md` entries those commits
+imply. **Merging that PR is the release**: release-please tags it (`vX.Y.Z`), bumps `package.json`,
+and creates the GitHub Release itself. `.github/workflows/release.yml` only adds what release-please
+doesn't do on its own — publishing the resulting build to npm right after, via npm's
+[Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC from this exact workflow file,
+configured once on the package's npmjs.com settings page). No token or secret is stored in this repo
+for it. Trusted Publishing can only be configured for a package that already exists on the registry,
+so the very first version has to be published manually, once, from a maintainer's own machine:
+`npm login`, then `npm install && npm run build && npm publish --access public` from the repo root.
+After that, add the GitHub Actions publisher on the package's npmjs.com page (Settings → Trusted
+Publisher): organization/user `a-goodarzi`, repository `field-marks`, workflow file `release.yml` —
+every release after that publishes itself.
 
 Bare `npm install field-marks` (or `yarn add field-marks`) always installs whichever version
 currently carries the registry's `latest` dist-tag — in effect, whatever version the most recent

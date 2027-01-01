@@ -1,52 +1,54 @@
-name: Release
+name: release-please
 
-# Pushing a tag like v1.0.0 builds the package, pulls that version's notes straight out of
-# CHANGELOG.md (so there's one place to write them, not two), publishes a GitHub Release with a
-# ready-to-install tarball attached, and (if an NPM_TOKEN secret is set) publishes to npm too.
+# release-please reads Conventional Commits on every push to main and keeps one open "release PR"
+# up to date with the version bump and CHANGELOG entries those commits imply. Merging that PR is the
+# actual release: release-please tags it, bumps package.json, and creates the GitHub Release itself
+# — nothing here does that by hand. This workflow only adds what release-please doesn't do on its
+# own: publishing the package to npm right after a release lands, via npm's OIDC Trusted Publishing
+# (configured once on the package's npmjs.com settings page — no token/secret stored here at all).
+# The package has to already exist on the registry for that to be configurable, so the very first
+# version is published manually, once, from a maintainer's own machine (see README.md § Versioning).
 on:
   push:
-    tags:
-      - "v*.*.*"
+    branches: [main]
 
 permissions:
   contents: write
+  pull-requests: write
+  id-token: write
 
 jobs:
-  release:
+  release-please:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
     env:
       # This repo uses GitHub's experimental SHA-256 object format; actions/checkout's default git
       # init otherwise produces a SHA-1 local repo that can't resolve the triggering commit against
       # the SHA-256 remote on a push-triggered run (see .github/workflows/pages.yml for the same fix).
       GIT_DEFAULT_HASH: sha256
     steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          release-type: node
+
+  publish:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # required for npm OIDC Trusted Publishing — no NPM_TOKEN secret needed
+    env:
+      GIT_DEFAULT_HASH: sha256
+    steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           registry-url: https://registry.npmjs.org
+      # Trusted Publishing needs npm 11.5.1+; the npm bundled with setup-node can lag behind.
+      - run: npm install -g npm@latest
       - run: npm install
       - run: npm run build
-
-      - name: Extract this version's CHANGELOG section
-        run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v ver="## $version" '
-            $0 ~ "^## " { if (found) exit; if (index($0, ver) == 1) { found=1; next } }
-            found { print }
-          ' CHANGELOG.md > release-notes.md
-          if [ ! -s release-notes.md ]; then
-            echo "No CHANGELOG.md section found starting with \"## $version\" — add one before tagging." >&2
-            exit 1
-          fi
-
-      - run: npm pack
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md ./*.tgz
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      - name: Publish to npm
-        if: ${{ secrets.NPM_TOKEN != '' }}
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
