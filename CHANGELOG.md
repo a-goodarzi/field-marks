@@ -7,6 +7,14 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [1.1.2](https://github.com/a-goodarzi/field-marks/compare/v1.1.1...v1.1.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* keep large avatars round and the floating menu a capsule ([#20](https://github.com/a-goodarzi/field-marks/issues/20)) ([d5f2005](https://github.com/a-goodarzi/field-marks/commit/d5f200539784b462c1a40fba5d646b684ed595cb6d9820c4cfbc82af377df5e6))
+* **site:** restore snippets, spacing and alignment ([#21](https://github.com/a-goodarzi/field-marks/issues/21)) ([058e3b7](https://github.com/a-goodarzi/field-marks/commit/058e3b7d9e40e65c3620dc8492264d6750a5fcc7ffc61cda71f25052f1fe6ca0))
+
 ## [1.1.1](https://github.com/a-goodarzi/field-marks/compare/v1.1.0...v1.1.1) (2027-01-01)
 
 
