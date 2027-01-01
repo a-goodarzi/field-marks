@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="vendor/icons.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
+<script src="field-marks.js" defer></script>
 <style>
   /* site-page-only scaffolding, never part of the shipped design system. style.css reserves room for a
      sidebar nav from 60rem up; this page has none, so that is cleared just below. */
@@ -85,13 +86,16 @@
     <p class="section-label" style="margin:0 0 var(--s2)">CDN, no install</p>
     <pre>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/vendor/icons.min.css"&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/tokens.min.css"&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css"&gt;</pre>
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/field-marks@2/field-marks.min.js" defer&gt;&lt;/script&gt;</pre>
     <p class="section-label" style="margin:var(--s4) 0 var(--s2)">Or install</p>
     <pre>npm install field-marks</pre>
     <pre style="margin-top:var(--s2)">yarn add field-marks</pre>
     <pre style="margin-top:var(--s2)">&lt;link rel="stylesheet" href="node_modules/field-marks/vendor/icons.css"&gt;
 &lt;link rel="stylesheet" href="node_modules/field-marks/tokens.css"&gt;
-&lt;link rel="stylesheet" href="node_modules/field-marks/style.css"&gt;</pre>
+&lt;link rel="stylesheet" href="node_modules/field-marks/style.css"&gt;
+&lt;script src="node_modules/field-marks/field-marks.js" defer&gt;&lt;/script&gt;</pre>
+    <p style="margin-top:var(--s2);color:var(--text-2);font-size:var(--fs-s)">The script is optional. It runs dialogs, toasts, toggles and segmented controls.</p>
     <div class="links">
       <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
       <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
@@ -269,13 +273,6 @@
   <button type="button" class="btn" disabled>Disabled</button>
   <button type="button" class="btn plain">Plain</button>
 </div>
-<script>
-  document.querySelectorAll(".btn.toggle").forEach(function (button) {
-    button.onclick = function () {
-      button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
-    };
-  });
-<\/script>
 </script>
       <h3>Icon buttons</h3>
 <script type="text/html" data-example="icon-buttons">
@@ -312,21 +309,12 @@
 
     <section>
       <h2>Segmented control</h2>
+      <p style="color:var(--text-2)">One button stays pressed. Listen for <code>change</code> to react.</p>
 <script type="text/html" data-example="segmented">
 <div class="segmented">
   <button type="button" aria-pressed="true">Today</button>
   <button type="button" aria-pressed="false">Trends</button>
 </div>
-<script>
-  document.querySelectorAll(".segmented").forEach(function (group) {
-    var buttons = group.querySelectorAll("button");
-    buttons.forEach(function (button) {
-      button.onclick = function () {
-        buttons.forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
-      };
-    });
-  });
-<\/script>
 </script>
     </section>
 
@@ -393,10 +381,10 @@
       <h2>Animation</h2>
       <p style="color:var(--text-2)">Add one class. Press a name to play it again and see its code. The timing buttons change all of them.</p>
       <div class="stack" style="margin-bottom:var(--s4)">
-        <div><p class="env-label">Speed</p><div class="chips" data-timing="speed"><button type="button" class="btn toggle" data-value="anim-fast" aria-pressed="false">fast</button><button type="button" class="btn toggle" data-value="" aria-pressed="true">normal</button><button type="button" class="btn toggle" data-value="anim-slow" aria-pressed="false">slow</button></div></div>
-        <div><p class="env-label">Delay</p><div class="chips" data-timing="delay"><button type="button" class="btn toggle" data-value="" aria-pressed="true">none</button><button type="button" class="btn toggle" data-value="anim-delay-1" aria-pressed="false">150ms</button><button type="button" class="btn toggle" data-value="anim-delay-2" aria-pressed="false">300ms</button><button type="button" class="btn toggle" data-value="anim-delay-3" aria-pressed="false">600ms</button></div></div>
-        <div><p class="env-label">Repeat</p><div class="chips" data-timing="repeat"><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-once" aria-pressed="false">once</button><button type="button" class="btn toggle" data-value="anim-loop" aria-pressed="false">loop</button></div></div>
-        <div><p class="env-label">Easing</p><div class="chips" data-timing="ease"><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-snap" aria-pressed="false">snap</button><button type="button" class="btn toggle" data-value="anim-smooth" aria-pressed="false">smooth</button><button type="button" class="btn toggle" data-value="anim-linear" aria-pressed="false">linear</button></div></div>
+        <div><p class="env-label">Speed</p><div class="chips" data-timing="speed" data-choose><button type="button" class="btn toggle" data-value="anim-fast" aria-pressed="false">fast</button><button type="button" class="btn toggle" data-value="" aria-pressed="true">normal</button><button type="button" class="btn toggle" data-value="anim-slow" aria-pressed="false">slow</button></div></div>
+        <div><p class="env-label">Delay</p><div class="chips" data-timing="delay" data-choose><button type="button" class="btn toggle" data-value="" aria-pressed="true">none</button><button type="button" class="btn toggle" data-value="anim-delay-1" aria-pressed="false">150ms</button><button type="button" class="btn toggle" data-value="anim-delay-2" aria-pressed="false">300ms</button><button type="button" class="btn toggle" data-value="anim-delay-3" aria-pressed="false">600ms</button></div></div>
+        <div><p class="env-label">Repeat</p><div class="chips" data-timing="repeat" data-choose><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-once" aria-pressed="false">once</button><button type="button" class="btn toggle" data-value="anim-loop" aria-pressed="false">loop</button></div></div>
+        <div><p class="env-label">Easing</p><div class="chips" data-timing="ease" data-choose><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-snap" aria-pressed="false">snap</button><button type="button" class="btn toggle" data-value="anim-smooth" aria-pressed="false">smooth</button><button type="button" class="btn toggle" data-value="anim-linear" aria-pressed="false">linear</button></div></div>
       </div>
       <div class="anim-grid">
         <div class="anim-tile"><div class="anim-stage"><div class="card anim-fade">Fade</div></div><button type="button" class="btn" data-anim="fade" aria-pressed="true">fade</button></div>
@@ -482,19 +470,19 @@
 
     <section>
       <h2>FAB, dialog &amp; toast</h2>
-      <p style="color:var(--text-2)">Press a button to see each one open.</p>
+      <p style="color:var(--text-2)"><code>data-open</code> opens the element with that id. <code>data-close</code> closes the one around it.</p>
       <h3>FAB</h3>
 <script type="text/html" data-example="fab" data-frame>
 <button type="button" class="fab" aria-label="Add"><i class="ph ph-plus"></i></button>
 </script>
       <h3>Dialog</h3>
       <p style="color:var(--text-2);font-size:var(--fs-s)">Pick how it opens, then press the button.</p>
-      <div class="chips" id="fm-dialog-anim"><button type="button" class="btn toggle" aria-pressed="true">default</button><button type="button" class="btn toggle" aria-pressed="false">fade</button><button type="button" class="btn toggle" aria-pressed="false">rise</button><button type="button" class="btn toggle" aria-pressed="false">drop</button><button type="button" class="btn toggle" aria-pressed="false">slide</button><button type="button" class="btn toggle" aria-pressed="false">pop</button><button type="button" class="btn toggle" aria-pressed="false">shake</button><button type="button" class="btn toggle" aria-pressed="false">slide-end</button><button type="button" class="btn toggle" aria-pressed="false">zoom</button><button type="button" class="btn toggle" aria-pressed="false">flip</button><button type="button" class="btn toggle" aria-pressed="false">blur</button><button type="button" class="btn toggle" aria-pressed="false">swing</button><button type="button" class="btn toggle" aria-pressed="false">wiggle</button><button type="button" class="btn toggle" aria-pressed="false">shimmer</button></div>
+      <div class="chips" id="fm-dialog-anim" data-choose><button type="button" class="btn toggle" aria-pressed="true">default</button><button type="button" class="btn toggle" aria-pressed="false">fade</button><button type="button" class="btn toggle" aria-pressed="false">rise</button><button type="button" class="btn toggle" aria-pressed="false">drop</button><button type="button" class="btn toggle" aria-pressed="false">slide</button><button type="button" class="btn toggle" aria-pressed="false">pop</button><button type="button" class="btn toggle" aria-pressed="false">shake</button><button type="button" class="btn toggle" aria-pressed="false">slide-end</button><button type="button" class="btn toggle" aria-pressed="false">zoom</button><button type="button" class="btn toggle" aria-pressed="false">flip</button><button type="button" class="btn toggle" aria-pressed="false">blur</button><button type="button" class="btn toggle" aria-pressed="false">swing</button><button type="button" class="btn toggle" aria-pressed="false">wiggle</button><button type="button" class="btn toggle" aria-pressed="false">shimmer</button></div>
 <script type="text/html" data-example="dialog">
-<button type="button" class="btn primary" id="open-entry">Open a dialog</button>
-<dialog id="entry" aria-labelledby="entry-title">
+<button type="button" class="btn primary" data-open="entry">Open a dialog</button>
+<dialog id="entry" aria-label="Add an entry">
   <div class="sheet-head">
-    <h2 id="entry-title">Add an entry</h2>
+    <h2>Add an entry</h2>
     <button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button>
   </div>
   <form method="dialog">
@@ -505,26 +493,12 @@
     </div>
   </form>
 </dialog>
-<script>
-  var entry = document.getElementById("entry");
-  document.getElementById("open-entry").onclick = function () { entry.showModal(); };
-  entry.querySelectorAll("[data-close]").forEach(function (button) {
-    button.onclick = function () { entry.close(); };
-  });
-<\/script>
 </script>
       <h3>Toast</h3>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">It hides after 2 seconds. Set <code>data-duration</code> in milliseconds to change that.</p>
 <script type="text/html" data-example="toast">
-<button type="button" class="btn" id="show-saved">Show a toast</button>
+<button type="button" class="btn" data-open="saved">Show a toast</button>
 <div class="toast" id="saved" role="status" hidden>Saved</div>
-<script>
-  var saved = document.getElementById("saved");
-  document.getElementById("show-saved").onclick = function () {
-    saved.hidden = false;
-    clearTimeout(saved.timer);
-    saved.timer = setTimeout(function () { saved.hidden = true; }, 2000);
-  };
-<\/script>
 </script>
     </section>
   </main>
@@ -534,7 +508,7 @@
   // block shows the same text, so the two cannot drift apart.
   function exampleSource(name) {
     var source = document.querySelector('[data-example="' + name + '"]');
-    return source.textContent.trim().replace(/<\\\/script>/g, "<\/script>");
+    return source.textContent.trim();
   }
   document.querySelectorAll("[data-example]").forEach(function (source) {
     var code = exampleSource(source.dataset.example);
@@ -546,11 +520,6 @@
       demo.className = "frame" in source.dataset ? "demo framed" : "demo";
       demo.innerHTML = code;
       source.before(demo);
-      demo.querySelectorAll("script").forEach(function (inert) { // innerHTML does not run scripts
-        var live = document.createElement("script");
-        live.textContent = inert.textContent;
-        inert.replaceWith(live);
-      });
     }
     pre.id = "fm-" + source.dataset.example + "-example";
     source.after(pre);
@@ -723,11 +692,8 @@
       tiles.forEach(function (other) { other.button.setAttribute("aria-pressed", other === tile); });
     };
   });
-  document.querySelectorAll("[data-timing] button").forEach(function (button) {
-    button.onclick = function () {
-      button.parentNode.querySelectorAll("button").forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
-      tiles.forEach(play);
-    };
+  document.querySelectorAll("[data-timing]").forEach(function (group) {
+    group.onchange = function () { tiles.forEach(play); };
   });
   document.getElementById("fm-anim-replay").onclick = function () {
     var items = document.querySelectorAll(".anim-stagger, [style*='--anim-duration']");
@@ -737,17 +703,14 @@
   };
 
   // the chosen animation goes on the demo dialog and into its code block
-  document.querySelectorAll("#fm-dialog-anim button").forEach(function (button) {
-    button.onclick = function () {
-      var name = button.textContent;
-      var attr = name === "default" ? "" : ' class="anim-' + name + '"';
-      var pre = document.getElementById("fm-dialog-example");
-      document.getElementById("entry").className = name === "default" ? "" : "anim-" + name;
-      pre.textContent = exampleSource("dialog").replace('<dialog id="entry"', '<dialog id="entry"' + attr);
-      highlight(pre);
-      document.querySelectorAll("#fm-dialog-anim button").forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
-    };
-  });
+  document.getElementById("fm-dialog-anim").onchange = function (event) {
+    var name = event.target.textContent;
+    var attr = name === "default" ? "" : ' class="anim-' + name + '"';
+    var pre = document.getElementById("fm-dialog-example");
+    document.getElementById("entry").className = name === "default" ? "" : "anim-" + name;
+    pre.textContent = exampleSource("dialog").replace('<dialog id="entry"', '<dialog id="entry"' + attr);
+    highlight(pre);
+  };
 
   // every snippet gets a copy button; it reads the <pre> at click time, so live snippets copy what they show
   document.querySelectorAll("pre").forEach(function (pre) {

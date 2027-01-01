@@ -37,6 +37,8 @@ rounding every corner the same amount.
   Light and dark follow the device automatically via `color-scheme: light dark` and CSS `light-dark()`
   — no JavaScript needed. `html[data-theme="light"|"dark"]` forces one of them.
 - `style.css` — every reusable component, built only from the tokens above.
+- `field-marks.js` — optional. Opens dialogs and toasts and handles toggles and segmented controls, so
+  plain HTML is enough. See Behaviour.
 - `vendor/` — fonts and icons, self-hosted in the shipped package, no CDN, no internet needed at
   runtime: Figtree, Bricolage Grotesque, Vazirmatn and Estedad (all OFL), Phosphor icons (MIT). The
   files themselves aren't kept in this repo's git history — `scripts/build-fonts.mjs` pulls them from
@@ -506,6 +508,41 @@ and `.brand` (`--brand`, for step progress).
 the choices in a sheet.
 
 **`.md`** — spacing and type for running prose, such as rendered Markdown.
+
+## Behaviour
+
+`field-marks.js` is optional. Load it once:
+
+```html
+<script src="node_modules/field-marks/field-marks.js" defer></script>
+```
+
+| HTML | What it does |
+|---|---|
+| `data-open="id"` on a button | opens the `dialog` with that id, or shows the `.toast` with that id |
+| `data-close` on a button | closes the dialog or toast around it |
+| `data-duration="4000"` on a `.toast` | how long it stays, 2000 ms by default |
+| `.btn.toggle` | flips `aria-pressed` |
+| `.segmented`, or `data-choose` on any group | keeps one button pressed |
+
+```html
+<button type="button" class="btn primary" data-open="entry">Add</button>
+<dialog id="entry" aria-label="Add an entry">
+  <button type="button" class="btn" data-close>Cancel</button>
+</dialog>
+```
+
+From your own code, `fieldMarks.open("saved")` and `fieldMarks.close("saved")` do the same. Toggles and
+groups fire `change` after the press:
+
+```js
+document.querySelector(".segmented").addEventListener("change", function (event) {
+  console.log(event.target.textContent);
+});
+```
+
+If a framework such as React owns the pressed state, call `event.preventDefault()` in that button's
+click handler and the script leaves it alone.
 
 ## Rules
 

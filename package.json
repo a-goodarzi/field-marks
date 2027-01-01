@@ -8,6 +8,8 @@
     "tokens.min.css",
     "style.css",
     "style.min.css",
+    "field-marks.js",
+    "field-marks.min.js",
     "vendor/",
     "DESIGN.md",
     "AGENTS.md",
@@ -33,6 +35,8 @@
     "./tokens.min.css": "./tokens.min.css",
     "./style.css": "./style.css",
     "./style.min.css": "./style.min.css",
+    "./field-marks.js": "./field-marks.js",
+    "./field-marks.min.js": "./field-marks.min.js",
     "./vendor/*": "./vendor/*",
     "./package.json": "./package.json"
   },

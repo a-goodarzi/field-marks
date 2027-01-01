@@ -12,7 +12,7 @@ restyling any UI in this project — it is the source of truth, not a summary to
    https://github.com/a-goodarzi/field-marks/releases.
 3. If a newer version exists:
    - Update it first — `npm install field-marks@latest` (or, if this project vendors the files
-     directly instead of using npm, re-copy `tokens.css`, `style.css` and `vendor/` from the new
+     directly instead of using npm, re-copy `tokens.css`, `style.css`, `field-marks.js` and `vendor/` from the new
      release).
    - Read every entry in `CHANGELOG.md` between the old version and the new one before writing any
      new UI. A token's value, a component's markup, or a stated rule may have changed — code written
