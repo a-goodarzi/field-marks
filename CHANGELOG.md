@@ -7,6 +7,13 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.3.1](https://github.com/a-goodarzi/field-marks/compare/v2.3.0...v2.3.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* match the segmented track's corners to its buttons ([#45](https://github.com/a-goodarzi/field-marks/issues/45)) ([02435cf](https://github.com/a-goodarzi/field-marks/commit/02435cf10b8cac8e7bb6444dd9e8ec82f30293b635c16e40ea3d14680bcc00e6))
+
 ## [2.3.0](https://github.com/a-goodarzi/field-marks/compare/v2.2.0...v2.3.0) (2027-01-01)
 
 
