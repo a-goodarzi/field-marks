@@ -32,18 +32,23 @@
      tells you what kind of thing you're looking at before you read a word. */
   --brand-1: oklch(66% 0.19 40);   /* ember, warm stop of the brand gradient */
   --brand-2: oklch(53% 0.19 18);   /* ember, deep stop of the brand gradient */
-  --brand: light-dark(oklch(57% 0.19 29), oklch(74% 0.16 32));             /* action, current/record marker */
+  --brand: light-dark(oklch(51% 0.19 29), oklch(74% 0.16 32));             /* action, current/record marker */
   --brand-soft: light-dark(oklch(94% 0.04 29), oklch(28% 0.07 32));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 33), oklch(44% 0.17 16)); /* behind white text */
 
-  --volt: light-dark(oklch(62% 0.19 122), oklch(84% 0.18 122));            /* celebration: streaks, PRs, gains */
+  /* Errors and limits. Deliberately not part of any accent theme: an error must stay red when the
+     accent is green. --on-danger is the text colour that sits on a solid --danger fill. */
+  --danger: light-dark(#b8252a, #ff6b70);
+  --on-danger: light-dark(#fff, #15110d);
+
+  --volt: light-dark(oklch(48% 0.19 122), oklch(84% 0.18 122));            /* celebration: streaks, PRs, gains */
   --volt-soft: light-dark(oklch(93% 0.08 122), oklch(30% 0.09 122));
 
-  --blue: light-dark(oklch(52% 0.14 240), oklch(76% 0.12 240));   /* azure — weight, body data */
+  --blue: light-dark(oklch(48% 0.14 240), oklch(76% 0.12 240));   /* azure — weight, body data */
   --green: light-dark(oklch(46% 0.12 155), oklch(72% 0.13 155));  /* moss — medicine, done/success */
-  --amber: light-dark(oklch(54% 0.15 75), oklch(78% 0.13 75));    /* gold — food, calories, caution */
-  --violet: light-dark(oklch(52% 0.13 300), oklch(76% 0.12 300)); /* iris — age, history, admin */
+  --amber: light-dark(oklch(50% 0.15 75), oklch(78% 0.13 75));    /* gold — food, calories, caution */
+  --violet: light-dark(oklch(51% 0.13 300), oklch(76% 0.12 300)); /* iris — age, history, admin */
 
   /* ---- Type: two voices on one 1.25 (major third) scale ----
      --font speaks every sentence. --font-display only ever sets large, short numbers and titles —
@@ -109,7 +114,7 @@
      reads as "lifted off the paper" rather than a generic grey drop-shadow. */
   --shadow: 0 1px 2px oklch(20% 0.02 45 / 8%), 0 8px 24px oklch(20% 0.02 45 / 8%);
   --shadow-raised: 0 4px 10px oklch(20% 0.02 45 / 12%), 0 20px 44px oklch(20% 0.02 45 / 16%);
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 29 / 38%);
+  --shadow-brand: 0 10px 24px oklch(51% 0.19 29 / 38%);
 
   /* ---- Motion: snap, settle, flow ----
      --ease-snap overshoots slightly (a confident "catch"), reserved for things the user just
@@ -163,56 +168,56 @@ html[lang="fa"] { --font: "Vazirmatn", system-ui, sans-serif; --font-display: "E
 html[data-accent="ocean"] {
   --brand-1: oklch(64% 0.12 215);
   --brand-2: oklch(48% 0.14 255);
-  --brand: light-dark(oklch(52% 0.13 235), oklch(76% 0.12 225));
+  --brand: light-dark(oklch(48% 0.13 235), oklch(76% 0.12 225));
   --brand-soft: light-dark(oklch(94% 0.03 230), oklch(29% 0.06 235));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(53% 0.11 220), oklch(40% 0.13 258));
-  --shadow-brand: 0 10px 24px oklch(52% 0.13 235 / 38%);
+  --shadow-brand: 0 10px 24px oklch(48% 0.13 235 / 38%);
 }
 html[data-accent="forest"] {
-  --brand-1: oklch(66% 0.19 161);
+  --brand-1: oklch(63% 0.19 161);
   --brand-2: oklch(53% 0.19 139);
-  --brand: light-dark(oklch(57% 0.19 150), oklch(74% 0.16 150));
+  --brand: light-dark(oklch(46% 0.19 150), oklch(74% 0.16 150));
   --brand-soft: light-dark(oklch(94% 0.04 150), oklch(28% 0.07 150));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 154), oklch(44% 0.17 137));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 150 / 38%);
+  --gradient-strong: linear-gradient(135deg, oklch(53% 0.19 154), oklch(44% 0.17 137));
+  --shadow-brand: 0 10px 24px oklch(46% 0.19 150 / 38%);
 }
 html[data-accent="violet"] {
   --brand-1: oklch(66% 0.19 301);
   --brand-2: oklch(53% 0.19 279);
-  --brand: light-dark(oklch(57% 0.19 290), oklch(74% 0.16 290));
+  --brand: light-dark(oklch(51% 0.19 290), oklch(74% 0.16 290));
   --brand-soft: light-dark(oklch(94% 0.04 290), oklch(28% 0.07 290));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 294), oklch(44% 0.17 277));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 290 / 38%);
+  --shadow-brand: 0 10px 24px oklch(51% 0.19 290 / 38%);
 }
 html[data-accent="rose"] {
   --brand-1: oklch(66% 0.19 1);
   --brand-2: oklch(53% 0.19 339);
-  --brand: light-dark(oklch(57% 0.19 350), oklch(74% 0.16 350));
+  --brand: light-dark(oklch(51% 0.19 350), oklch(74% 0.16 350));
   --brand-soft: light-dark(oklch(94% 0.04 350), oklch(28% 0.07 350));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 354), oklch(44% 0.17 337));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 350 / 38%);
+  --shadow-brand: 0 10px 24px oklch(51% 0.19 350 / 38%);
 }
 html[data-accent="teal"] {
-  --brand-1: oklch(66% 0.19 196);
+  --brand-1: oklch(62% 0.19 196);
   --brand-2: oklch(53% 0.19 174);
-  --brand: light-dark(oklch(57% 0.19 185), oklch(74% 0.16 185));
+  --brand: light-dark(oklch(44% 0.19 185), oklch(74% 0.16 185));
   --brand-soft: light-dark(oklch(94% 0.04 185), oklch(28% 0.07 185));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 189), oklch(44% 0.17 172));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 185 / 38%);
+  --gradient-strong: linear-gradient(135deg, oklch(51% 0.19 189), oklch(44% 0.17 172));
+  --shadow-brand: 0 10px 24px oklch(44% 0.19 185 / 38%);
 }
 html[data-accent="indigo"] {
   --brand-1: oklch(66% 0.19 276);
   --brand-2: oklch(53% 0.19 254);
-  --brand: light-dark(oklch(57% 0.19 265), oklch(74% 0.16 265));
+  --brand: light-dark(oklch(50% 0.19 265), oklch(74% 0.16 265));
   --brand-soft: light-dark(oklch(94% 0.04 265), oklch(28% 0.07 265));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 269), oklch(44% 0.17 252));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 265 / 38%);
+  --gradient-strong: linear-gradient(135deg, oklch(57% 0.19 269), oklch(44% 0.17 252));
+  --shadow-brand: 0 10px 24px oklch(50% 0.19 265 / 38%);
 }
 /* slate: a second deliberate low-chroma exception, for the opposite reason to ocean — not a safety
    constraint, just a project that wants "action" to read as quiet confidence rather than energy (an
@@ -241,27 +246,27 @@ html[data-accent="navy"] {
 html[data-accent="plum"] {
   --brand-1: oklch(66% 0.19 336);
   --brand-2: oklch(53% 0.19 314);
-  --brand: light-dark(oklch(57% 0.19 325), oklch(74% 0.16 325));
+  --brand: light-dark(oklch(52% 0.19 325), oklch(74% 0.16 325));
   --brand-soft: light-dark(oklch(94% 0.04 325), oklch(28% 0.07 325));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 329), oklch(44% 0.17 312));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 325 / 38%);
+  --shadow-brand: 0 10px 24px oklch(52% 0.19 325 / 38%);
 }
 html[data-accent="gold"] {
   --brand-1: oklch(66% 0.19 61);
   --brand-2: oklch(53% 0.19 39);
-  --brand: light-dark(oklch(57% 0.19 50), oklch(74% 0.16 50));
+  --brand: light-dark(oklch(51% 0.19 50), oklch(74% 0.16 50));
   --brand-soft: light-dark(oklch(94% 0.04 50), oklch(28% 0.07 50));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 54), oklch(44% 0.17 37));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 50 / 38%);
+  --shadow-brand: 0 10px 24px oklch(51% 0.19 50 / 38%);
 }
 html[data-accent="crimson"] {
   --brand-1: oklch(66% 0.19 21);
   --brand-2: oklch(53% 0.19 359);
-  --brand: light-dark(oklch(57% 0.19 10), oklch(74% 0.16 10));
+  --brand: light-dark(oklch(51% 0.19 10), oklch(74% 0.16 10));
   --brand-soft: light-dark(oklch(94% 0.04 10), oklch(28% 0.07 10));
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   --gradient-strong: linear-gradient(135deg, oklch(58% 0.19 14), oklch(44% 0.17 357));
-  --shadow-brand: 0 10px 24px oklch(57% 0.19 10 / 38%);
+  --shadow-brand: 0 10px 24px oklch(51% 0.19 10 / 38%);
 }

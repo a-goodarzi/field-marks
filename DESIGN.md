@@ -74,12 +74,12 @@ Contrast: `--text` on `--bg`/`--surface` exceeds 15:1 in both modes; `--text-2` 
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--brand` | `oklch(57% 0.19 29)` | `oklch(74% 0.16 32)` | Ember — action, current value, the one record marker per screen |
-| `--volt` | `oklch(62% 0.19 122)` | `oklch(84% 0.18 122)` | Volt — reserved for celebration: streaks, PRs, positive deltas |
-| `--blue` | `oklch(52% 0.14 240)` | `oklch(76% 0.12 240)` | Azure — weight & body data |
+| `--brand` | `oklch(51% 0.19 29)` | `oklch(74% 0.16 32)` | Ember — action, current value, the one record marker per screen |
+| `--volt` | `oklch(48% 0.19 122)` | `oklch(84% 0.18 122)` | Volt — reserved for celebration: streaks, PRs, positive deltas |
+| `--blue` | `oklch(48% 0.14 240)` | `oklch(76% 0.12 240)` | Azure — weight & body data |
 | `--green` | `oklch(46% 0.12 155)` | `oklch(72% 0.13 155)` | Moss — medicine, done/success |
-| `--amber` | `oklch(54% 0.15 75)` | `oklch(78% 0.13 75)` | Gold — food, calories, caution |
-| `--violet` | `oklch(52% 0.13 300)` | `oklch(76% 0.12 300)` | Iris — age, history, admin |
+| `--amber` | `oklch(50% 0.15 75)` | `oklch(78% 0.13 75)` | Gold — food, calories, caution |
+| `--violet` | `oklch(51% 0.13 300)` | `oklch(76% 0.12 300)` | Iris — age, history, admin |
 
 Derivation: Ember and Volt (the two "loud" colours) sit at chroma 0.16–0.19. The four supporting
 hues sit at chroma 0.12–0.14 — quieter on purpose, so colour alone tells you what *kind* of thing
@@ -116,6 +116,28 @@ direction is used to colour a number; it exists because the What-if panel alread
 change from data the person entered, and leaving a goal-aligned prediction in plain text was the one
 inconsistency the Home/Workouts/Medicine pass left behind.
 
+### Danger
+
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--danger` | `#b8252a` | `#ff6b70` | error text, invalid fields, over-limit meters and values |
+| `--on-danger` | `#fff` | `#15110d` | text on a solid `--danger` fill |
+
+No accent theme changes these, so an error stays red when the accent is green. Never use `--brand` for
+an error.
+
+```html
+<label>Amount<input type="number" aria-invalid="true"></label>
+<p class="error">Enter a number above zero.</p>
+```
+
+### Contrast
+
+Small text is at least 4.5:1 and icons at least 3:1, in every accent, light and dark. This is why
+light-mode lightness differs a little by hue: green and teal look brighter than red at the same
+number, so they sit lower. Check a new accent against `--surface`, its own `--brand-soft`, and white
+on its gradients.
+
 ### Accent themes
 
 Ember (hue 29) is the default brand hue — the one colour used for action, the current/record marker,
@@ -150,8 +172,7 @@ and every neutral stays exactly as `:root` defines it, only `--brand`/`--brand-1
 
 `forest`/`teal`/`violet`/`indigo`/`rose`/`plum`/`gold`/`crimson` follow Ember's own derivation exactly
 — `--brand-1` is hue+11, `--brand-2` is hue−11, `--gradient-strong`'s stops are hue+4/hue−13, same
-chroma and lightness bands — so adding another full-strength accent later is a one-line hue choice,
-not a hand-tuned exception. `ocean`, `slate` and `navy` are the three deliberate departures, each for
+chroma — with lightness lowered where a hue needs it for the contrast targets above. `ocean`, `slate` and `navy` are the three deliberate departures, each for
 the stated reason above — pick a new theme's chroma mechanically unless it has an equally concrete
 reason not to. Hues are spaced around the wheel deliberately (10/29/50/150/185/220–235/250/258/265/
 290/300/325/350), never within ~15–25° of each other or of a signal hue, so no two themes — or a
@@ -293,7 +314,7 @@ elevation reads as "lifted off warm paper" rather than a generic grey drop-shado
 |---|---|---|
 | `--shadow` | `0 1px 2px oklch(20% .02 45/8%), 0 8px 24px oklch(20% .02 45/8%)` | resting cards, segmented's selected pill |
 | `--shadow-raised` | `0 4px 10px oklch(20% .02 45/12%), 0 20px 44px oklch(20% .02 45/16%)` | dialogs/sheets, the toast, the tour card |
-| `--shadow-brand` | `0 10px 24px oklch(57% .19 29/38%)` | the hero, the FAB, the avatar's implicit glow via `--gradient-strong` |
+| `--shadow-brand` | `0 10px 24px oklch(51% .19 29/38%)` | the hero, the FAB, the avatar's implicit glow via `--gradient-strong` |
 
 ## Motion
 
@@ -380,7 +401,7 @@ instead of one undifferentiated stack.
 
 **Inputs (`input`, `select`, `textarea`)** — `--surface-2` fill, `--r-s`, 1px transparent border.
 Focus: border becomes `--brand`, outline removed. Disabled: `opacity: .5`, `cursor: not-allowed`.
-Error: `[aria-invalid="true"]` sets the border to `--brand` (ready for forms to flag a field; the
+Error: `[aria-invalid="true"]` sets the border to `--danger` (ready for forms to flag a field; the
 adjacent `.error` paragraph still carries the message, unchanged). `input.big` (weight/rep entry):
 `--font-display` at `--fs-xl`.
 
@@ -468,7 +489,7 @@ itself needs to change to support them:
 - Both attributes compose with `.fab`'s position so it never overlaps a non-bottom nav.
 
 **`.meter`** — `--r-full` track (`--surface-2`), fill transitions `width` over `--dur-2` with
-`--ease-linear` (continuous, measured — not a snap). `.over`: `--brand`. Tone modifiers follow the
+`--ease-linear` (continuous, measured — not a snap). `.over`: `--danger`. Tone modifiers follow the
 same pattern as `.chip`/`.tag`: `.goal` (`--violet`, the calorie-goal ring) and `.brand` (`--brand`,
 used for the setup wizard's step progress — a passive, measured fill, not a button, so it earns
 `--ease-linear` rather than `--ease-snap`).

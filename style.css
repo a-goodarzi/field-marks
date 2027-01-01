@@ -148,7 +148,7 @@ a.card.row { color: inherit; text-decoration: none; }
 .kcal strong { font-family: var(--font-display); font-size: var(--fs-xxl); font-weight: 800; letter-spacing: -0.02em; }
 .meter { height: 0.6rem; margin: var(--s3) 0 var(--s2); overflow: hidden; border-radius: var(--r-full); background: var(--surface-2); }
 .meter span { display: block; height: 100%; border-radius: inherit; background: var(--amber); transition: width var(--dur-2) var(--ease-linear); }
-.meter span.over, .week .bar span.over { background: var(--brand); }
+.meter span.over, .week .bar span.over { background: var(--danger); }
 .daybar { display: flex; align-items: center; justify-content: space-between; }
 .icon-btn:disabled { opacity: 0.3; cursor: default; }
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s1); }
@@ -166,7 +166,7 @@ a.card.row { color: inherit; text-decoration: none; }
 .scale { position: relative; display: grid; grid-template-columns: 3.5fr 6.5fr 5fr 10fr; gap: 2px; height: 0.6rem; margin: var(--s4) 0 var(--s2); }
 .scale span { background: var(--tone); }
 .scale span:first-child { border-radius: var(--r-full) 0 0 var(--r-full); }
-.scale span:nth-child(4) { border-radius: 0 var(--r-full) var(--r-full) 0; --tone: var(--brand); }
+.scale span:nth-child(4) { border-radius: 0 var(--r-full) var(--r-full) 0; --tone: var(--danger); }
 .scale b { position: absolute; top: 50%; width: 1.1rem; height: 1.1rem; border-radius: var(--r-full); background: var(--surface); border: 4px solid var(--text); transform: translate(-50%, -50%); }
 .scale-labels { display: grid; grid-template-columns: 3.5fr 6.5fr 5fr 10fr; color: var(--text-2); font-size: var(--fs-xs); }
 
@@ -200,7 +200,7 @@ textarea:disabled { opacity: 0.5; cursor: not-allowed; }
 input, select { width: 100%; min-width: 0; min-height: 3rem; padding: 0 var(--s4); border: 1px solid transparent; border-radius: var(--r-s); background: var(--surface-2); color: var(--text); font: 600 var(--fs-m) var(--font); transition: border-color var(--dur-1) var(--ease-out); }
 input:focus, select:focus { border-color: var(--brand); outline: none; }
 input:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
-input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--brand); }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
 input.big { min-height: 4.5rem; text-align: center; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 800; }
 form { display: grid; gap: var(--s4); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
@@ -242,7 +242,7 @@ dialog::backdrop { background: oklch(14% 0.02 45 / 55%); backdrop-filter: blur(4
 @media (min-width: 40rem) { dialog { margin: auto; border-radius: var(--r-l); } }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s4); }
 .sheet-head h2 { font-size: var(--fs-l); }
-.error { color: var(--brand); font-size: var(--fs-s); font-weight: 700; }
+.error { color: var(--danger); font-size: var(--fs-s); font-weight: 700; }
 
 /* the setup wizard: full-screen like #tour, same technique — the dialog itself keeps its default
    display (never display:flex/grid on a <dialog>, which is the one thing that broke it before);
@@ -406,7 +406,7 @@ html[dir="rtl"] * { letter-spacing: 0 !important; font-variant-numeric: normal !
 .nutrient .name { font-size: var(--fs-s); font-weight: 800; }
 .nutrient .amount { display: flex; align-items: baseline; gap: var(--s1); }
 .nutrient strong { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 800; line-height: 1.3; }
-.nutrient.over strong { color: var(--brand); }
+.nutrient.over strong { color: var(--danger); }
 .nutrient .meter { margin: 0; background: var(--surface); }
 /* the voice message */
 .voice { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s4); padding: var(--s2); border-radius: var(--r-full); background: var(--surface-2); }
@@ -428,7 +428,7 @@ html[dir="rtl"] * { letter-spacing: 0 !important; font-variant-numeric: normal !
 .left .amount { display: flex; align-items: baseline; gap: var(--s1); }
 .left strong { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 800; line-height: 1.35; }
 .left small { color: var(--text-2); font-size: var(--fs-xs); font-weight: 700; }
-.left.over strong { color: var(--brand); }
+.left.over strong { color: var(--danger); }
 .left .meter { height: 0.35rem; margin: var(--s1) 0 0; background: var(--surface); }
 /* home: water, sleep, quality and mood, one below the other */
 .track { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
@@ -463,15 +463,13 @@ li + li > .stat-row { border-top: 1px solid var(--line); }
 
 /* diabetes mode: over the limit looks dangerous, close to it looks like a warning */
 .nutrient.near, .left.near { background: color-mix(in srgb, var(--amber) 20%, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--amber); }
-.nutrient.danger, .left.danger { background: color-mix(in srgb, #e5484d 24%, var(--surface-2)); box-shadow: inset 0 0 0 2px #e5484d; }
-.nutrient.danger strong, .left.danger strong, .nutrient.danger .name, .left.danger .name { color: #e5484d; }
-.nutrient.danger .meter span, .left.danger .meter span { background: #e5484d; }
+.nutrient.danger, .left.danger { background: color-mix(in srgb, var(--danger) 24%, var(--surface-2)); box-shadow: inset 0 0 0 2px var(--danger); }
+.nutrient.danger strong, .left.danger strong, .nutrient.danger .name, .left.danger .name { color: var(--danger); }
+.nutrient.danger .meter span, .left.danger .meter span { background: var(--danger); }
 .facts span.near { background: color-mix(in srgb, var(--amber) 28%, transparent); color: var(--text); }
-.facts span.danger { background: #c62a2f; color: #fff; }
+.facts span.danger { background: var(--danger); color: var(--on-danger); }
 #h-unknown:empty, #f-unknown:empty { display: none; }
 /* with the blue accent, what is over or wrong stays red */
-html[data-diabetes] .meter span.over, html[data-diabetes] .week .bar span.over { background: #e5484d; }
-html[data-diabetes] .error { color: #e5484d; }
 .mode-tag { display: none; }
 html[data-diabetes] .mode-tag { display: inline-flex; align-items: center; gap: var(--s1); margin-top: var(--s1); padding: 0 var(--s3); border-radius: var(--r-full); background: var(--brand-soft); color: var(--brand); font-size: var(--fs-xs); font-weight: 800; }
 

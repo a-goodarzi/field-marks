@@ -102,17 +102,17 @@ yarn add field-marks</pre>
         attribute rather than setting it to "ember" (there's no such value — DESIGN.md → Accent themes).</p>
       <div class="row-wrap" id="fm-accent-tabs">
         <button type="button" class="icon-btn" data-accent="" aria-pressed="true" aria-label="Ember (default)" style="background:var(--brand)"></button>
-        <button type="button" class="icon-btn" data-accent="ocean" aria-pressed="false" aria-label="Ocean" style="background:oklch(52% 0.13 235)"></button>
-        <button type="button" class="icon-btn" data-accent="forest" aria-pressed="false" aria-label="Forest" style="background:oklch(57% 0.19 150)"></button>
-        <button type="button" class="icon-btn" data-accent="teal" aria-pressed="false" aria-label="Teal" style="background:oklch(57% 0.19 185)"></button>
-        <button type="button" class="icon-btn" data-accent="violet" aria-pressed="false" aria-label="Violet" style="background:oklch(57% 0.19 290)"></button>
-        <button type="button" class="icon-btn" data-accent="indigo" aria-pressed="false" aria-label="Indigo" style="background:oklch(57% 0.19 265)"></button>
-        <button type="button" class="icon-btn" data-accent="rose" aria-pressed="false" aria-label="Rose" style="background:oklch(57% 0.19 350)"></button>
+        <button type="button" class="icon-btn" data-accent="ocean" aria-pressed="false" aria-label="Ocean" style="background:oklch(48% 0.13 235)"></button>
+        <button type="button" class="icon-btn" data-accent="forest" aria-pressed="false" aria-label="Forest" style="background:oklch(46% 0.19 150)"></button>
+        <button type="button" class="icon-btn" data-accent="teal" aria-pressed="false" aria-label="Teal" style="background:oklch(44% 0.19 185)"></button>
+        <button type="button" class="icon-btn" data-accent="violet" aria-pressed="false" aria-label="Violet" style="background:oklch(51% 0.19 290)"></button>
+        <button type="button" class="icon-btn" data-accent="indigo" aria-pressed="false" aria-label="Indigo" style="background:oklch(50% 0.19 265)"></button>
+        <button type="button" class="icon-btn" data-accent="rose" aria-pressed="false" aria-label="Rose" style="background:oklch(51% 0.19 350)"></button>
         <button type="button" class="icon-btn" data-accent="slate" aria-pressed="false" aria-label="Slate" style="background:oklch(50% 0.04 250)"></button>
         <button type="button" class="icon-btn" data-accent="navy" aria-pressed="false" aria-label="Navy" style="background:oklch(38% 0.11 258)"></button>
-        <button type="button" class="icon-btn" data-accent="plum" aria-pressed="false" aria-label="Plum" style="background:oklch(57% 0.19 325)"></button>
-        <button type="button" class="icon-btn" data-accent="gold" aria-pressed="false" aria-label="Gold" style="background:oklch(57% 0.19 50)"></button>
-        <button type="button" class="icon-btn" data-accent="crimson" aria-pressed="false" aria-label="Crimson" style="background:oklch(57% 0.19 10)"></button>
+        <button type="button" class="icon-btn" data-accent="plum" aria-pressed="false" aria-label="Plum" style="background:oklch(52% 0.19 325)"></button>
+        <button type="button" class="icon-btn" data-accent="gold" aria-pressed="false" aria-label="Gold" style="background:oklch(51% 0.19 50)"></button>
+        <button type="button" class="icon-btn" data-accent="crimson" aria-pressed="false" aria-label="Crimson" style="background:oklch(51% 0.19 10)"></button>
       </div>
       <pre style="margin-top:var(--s2)" id="fm-accent-code">document.documentElement.removeAttribute("data-accent"); // Ember</pre>
 
@@ -178,6 +178,7 @@ yarn add field-marks</pre>
         <div class="swatch"><i style="background:var(--green)"></i><span>--green (Moss)</span></div>
         <div class="swatch"><i style="background:var(--amber)"></i><span>--amber (Gold)</span></div>
         <div class="swatch"><i style="background:var(--violet)"></i><span>--violet (Iris)</span></div>
+        <div class="swatch"><i style="background:var(--danger)"></i><span>--danger</span></div>
       </div>
       <p style="color:var(--text-2);font-size:var(--fs-s)">The colour modifier classes (<code>.blue</code>,
         <code>.green</code>, <code>.amber</code>, <code>.violet</code>, <code>.volt</code>) set <code>--tone</code>;
@@ -346,6 +347,10 @@ yarn add field-marks</pre>
           <label>Amount<input class="big" type="number" placeholder="148"></label>
         </div>
         <label>Note<textarea placeholder="Optional"></textarea></label>
+        <div>
+          <label>Invalid field<input type="number" value="-1" aria-invalid="true"></label>
+          <p class="error">Enter a number above zero. Errors use --danger in every accent.</p>
+        </div>
       </form>
       <p style="color:var(--text-2);font-size:var(--fs-s)"><code>.pair</code> is a 2-up row — only for fields
         that belong side by side, like Name and Amount. Note sits outside it, as a normal full-width row;
@@ -356,6 +361,8 @@ yarn add field-marks</pre>
     &lt;label&gt;Amount&lt;input class="big"&gt;&lt;/label&gt;
   &lt;/div&gt;
   &lt;label&gt;Note&lt;textarea&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;label&gt;Invalid field&lt;input aria-invalid="true"&gt;&lt;/label&gt;
+  &lt;p class="error"&gt;Enter a number above zero.&lt;/p&gt;
 &lt;/form&gt;</pre>
     </section>
 
