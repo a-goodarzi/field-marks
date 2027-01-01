@@ -24,7 +24,7 @@
   --text-2: light-dark(#6b6058, #a89c8e);
   --line: light-dark(#e6ded5, #352b22);
 
-  /* ---- Signal palette: one method, five voices ----
+  /* ---- Signal palette: one method, six voices ----
      Every hue below is generated the same way: oklch(L C H). Light mode sits lower in lightness for
      contrast on paper; dark mode sits higher for contrast on ink (same rule the neutrals follow).
      Ember and Volt are the two "loud" colours (C 0.17–0.19) — action and celebration. Azure, Moss and
@@ -72,13 +72,10 @@
 
   /* ---- Shape: pills press, tiles read ----
      Anything you tap that behaves like a single control (buttons, tags, the segmented control, the
-     tab bar, meters) is a full pill — the "press here" shape, and stays one regardless of the
-     roundness level below: it's a distinct shape language, not a point on a roundness dial. Anything
-     you read as a surface (cards, chips, dialogs) is a squared, tile that gets rounder or sharper
-     together as one dial — the "look here" shape. Both shapes share the one dial below, so a single
-     setting still dials the *whole* system together, not just half of it — the distinction is in
-     each shape's own base amount (tiles step from 0 to 44px, pills from 0 to a full capsule), not in
-     whether the dial reaches it.
+     tab bar, meters) is a pill, the "press here" shape. Anything you read as a surface (cards, chips,
+     dialogs) is a rounded tile, the "look here" shape. One --radius-scale dials both: they differ in
+     their base amount (tiles step from 0 to 44px, pills start at a full capsule), not in whether the
+     setting reaches them.
 
      --r-1…--r-8 is the full tile ladder, scaled together by --radius-scale (below) so a project can
      dial the whole system sharper or rounder with one live setting (html[data-radius], same mechanism

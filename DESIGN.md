@@ -21,7 +21,7 @@ instead of defaulting to the generic "Inter + indigo-500 on white" look:
 2. **Colour is warm, not cold, and built from one formula.** Every neutral carries a faint warm (28°)
    tint instead of the cold blue-grey of a generic dashboard. Every accent hue is generated with the
    same method (`oklch(L C H)`, matched lightness bands between light and dark mode) so the palette
-   reads as one family, not five unrelated brand colours. Two hues — Ember and Volt — are allowed to
+   reads as one family, not six unrelated brand colours. Two hues — Ember and Volt — are allowed to
    run hot (higher chroma) because they carry meaning: Ember is "do something", Volt is "something
    good just happened". Everything else stays quieter on purpose.
 
@@ -35,7 +35,7 @@ rounding every corner the same amount.
 
 - `tokens.css` — every colour, type step, spacing step, radius, shadow and motion value.
   Light and dark follow the device automatically via `color-scheme: light dark` and CSS `light-dark()`
-  — there is no manual toggle and none of this needs JavaScript.
+  — no JavaScript needed. `html[data-theme="light"|"dark"]` forces one of them.
 - `style.css` — every reusable component, built only from the tokens above.
 - `vendor/` — fonts and icons, self-hosted in the shipped package, no CDN, no internet needed at
   runtime: Figtree, Bricolage Grotesque, Vazirmatn and Estedad (all OFL), Phosphor icons (MIT). The
@@ -70,7 +70,7 @@ values below *are* the warm-tinted oklch neutrals, just pre-converted.
 Contrast: `--text` on `--bg`/`--surface` exceeds 15:1 in both modes; `--text-2` on `--surface` is
 ≥ 4.6:1 in both modes — both clear WCAG AA for body text (4.5:1).
 
-### Signal palette — one method, five voices
+### Signal palette — one method, six voices
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
@@ -98,12 +98,12 @@ lightness even when hue is compressed).
   one place the palette is allowed a gradient, and it stays within the Ember hue family rather than
   reaching for an unrelated second colour.
 
-**`--volt` is used in exactly four places, all genuinely "something good just happened," nowhere
+**`--volt` is used in exactly five places, all genuinely "something good just happened," nowhere
 else:** a habit's streak badge once it reaches 3 days in a row (Home, `habits.js`), the "Best so far"
 badge shown live during a workout once today's set beats the previous best (`workout.js`), the
 "New record" rows in the post-workout summary and the Progress → Trends "Personal records" list
 (`workout.js`, `progress.js`), and the Progress → What-if weight-trend line when the predicted
-change moves the same direction as the goal (`plan.js`). All five reuse the same `.tag.volt` /
+change moves the same direction as the goal (`plan.js`). All of them reuse the same `.tag.volt` /
 `.chip.volt` tone mechanism (`.volt { --tone: var(--volt); }`) — no new markup pattern, no new
 colour. Nowhere else in the app claims a record, a streak or a trend it hasn't actually computed
 from logged data.
@@ -153,12 +153,10 @@ and every neutral stays exactly as `:root` defines it, only `--brand`/`--brand-1
 chroma and lightness bands — so adding another full-strength accent later is a one-line hue choice,
 not a hand-tuned exception. `ocean`, `slate` and `navy` are the three deliberate departures, each for
 the stated reason above — pick a new theme's chroma mechanically unless it has an equally concrete
-reason not to. Hues are spaced around the wheel deliberately (10/29/50/150/185/220–235/250/258/265/
-290/300/325/350), never within ~15–25° of each other or of a signal hue, so no two themes — or a
-theme and a signal colour — read as the same colour; where two themes do sit close in hue (`slate`/
-`navy`/`indigo` all in the 250–265 range), they're differentiated by chroma and lightness instead,
-the same way `ocean` already differs from `--blue` by being quieter rather than by a very different
-hue.
+reason not to. Hues are spread around
+the wheel, but not evenly. A few sit close to a signal hue (Forest is 5° from Moss, Violet 10° from
+Iris) or to each other (`slate`, `navy` and `indigo` at 250–265, told apart by chroma and lightness).
+Check an accent against the signal colours your screens show next to it.
 
 **Only the accent moves.** A theme never touches a signal colour's meaning (weight stays Azure,
 medicine stays Moss, and so on) — it would undermine "colour alone tells you what kind of thing
@@ -387,7 +385,7 @@ adjacent `.error` paragraph still carries the message, unchanged). `input.big` (
 **`label`** — `--text-2`, `--fs-s`, weight 700. **`form` / `.pair`** — unchanged grid layout.
 
 **`.segmented`** — pill track (`--surface-2`), buttons transition background/colour/shadow over
-`--dur-1`. Selected (`[aria-pressed=true]`): `--surface` background, `--shadow`.
+`--dur-1`. Selected (`[aria-pressed=true]`): `--brand-soft` background, `--brand` text, `--shadow`.
 
 **Every multi-group view is tabs.** Any view whose cards fall into more than one group becomes a
 `.segmented` control plus one `.panel` per group (`hidden` on every panel but the first), instead of

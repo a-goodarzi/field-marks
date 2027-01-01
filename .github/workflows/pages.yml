@@ -33,7 +33,7 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
-      # Only the files the site actually serves — not node_modules, scripts/, package.json, etc.
+      # Only the files the site actually serves — not node_modules or scripts/. package.json is for the version badge.
       - run: |
           mkdir _site
           cp index.html tokens.css style.css package.json _site/

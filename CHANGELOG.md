@@ -12,31 +12,12 @@ See README.md → Versioning for how to pin one.
 
 ### Features
 
-* **site:** live version badge, live-updating code snippets, yarn command ([0cbc2c8](https://github.com/a-goodarzi/field-marks/commit/0cbc2c892f3c4796ed08b78fdf5ffe88b633f282a4fa4427237c5a04038d339a))
 * **site:** live version badge, live-updating code snippets, yarn command ([c3b8358](https://github.com/a-goodarzi/field-marks/commit/c3b8358ea8c7d7d058cb26f778ac4aaf464503be3cf93cd61cdeb1a0e3fc9370))
 
 
 ### Bug Fixes
 
 * **site:** make pills part of the radius scale, fix layout bugs, add code snippets everywhere ([38d1a61](https://github.com/a-goodarzi/field-marks/commit/38d1a611e172f7f621fed3330a29bb19ae532fdd6c19f8a05536a22fe9b58c04))
-* **site:** pills follow global radius, layout fixes, code everywhere, Global configuration rename ([3132a40](https://github.com/a-goodarzi/field-marks/commit/3132a40e2f62580c5cfec6dee885d802bc129466d777e303fc664f9af2a78258))
-
-## 1.0.0 (2027-01-01)
-
-
-### Features
-
-* **release:** set up tagged releases with GitHub Release + npm publish automation ([185bba5](https://github.com/a-goodarzi/field-marks/commit/185bba58c7c38d1a50444e2ecb5fecef34ab14564abbd0e09d694b3ed8ef8901))
-* **release:** switch to release-please + npm Trusted Publishing ([5b10418](https://github.com/a-goodarzi/field-marks/commit/5b1041824a81366230a5a76031964e77303f1911407115ddc77d40e9caa95535))
-* **release:** switch to release-please + npm Trusted Publishing ([b105772](https://github.com/a-goodarzi/field-marks/commit/b105772fc1b93ceff600c072b2ef76d91b0e1ecfc1243ea27adee5954024f399))
-* **site:** add a live Customize panel (theme, accent, radius) and fix preview centering ([45a8440](https://github.com/a-goodarzi/field-marks/commit/45a84401eac3a7da99d9c4441f687e2a64df820100ae5f72acba3fa9454a19a5))
-* **site:** live Customize panel + preview centering fix + CDN install docs ([2934a6b](https://github.com/a-goodarzi/field-marks/commit/2934a6b87f369ed6051b699e674a5625e33559133f21a5e3c3497b1cafca4709))
-
-
-### Bug Fixes
-
-* **release:** move NPM_TOKEN secret out of step if: into job env ([52b7721](https://github.com/a-goodarzi/field-marks/commit/52b7721df19f863d3140abb21fe33faf436efb8ad2e8cdec6f8687f63287c855))
-* **site:** page-wide horizontal scroll and preview iframe overflow on mobile ([7356f4b](https://github.com/a-goodarzi/field-marks/commit/7356f4b05ac2fcdae90d13fea95ba0e991f12e11634b90a1cc54d904ce48e1fb))
 
 ## 1.0.0 — 2027-01-01
 
