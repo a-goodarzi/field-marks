@@ -72,7 +72,7 @@ yarn add field-marks
 | | |
 |---|---|
 | **Components** | buttons, chips, tags, cards, hero, stats, rows, inputs, segmented control, dialog and bottom sheet, toast, FAB, tab bar and sidebar, meter, scale |
-| **Animations** | `.anim-` fade, rise, drop, slide, pop, shake, pulse, bounce, spin, shimmer |
+| **Animations** | `.anim-` fade, rise, drop, slide, slide-end, zoom, flip, blur, pop, shake, swing, wiggle, pulse, bounce, float, beat, blink, spin, shimmer, with speed, delay, repeat, easing and stagger controls |
 | **Themes** | light, dark and 12 accents |
 | **Type** | Figtree and Bricolage Grotesque, Vazirmatn and Estedad for Farsi |
 | **Icons** | the full [Phosphor](https://phosphoricons.com) set, regular and fill |

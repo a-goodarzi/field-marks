@@ -391,7 +391,13 @@
 
     <section>
       <h2>Animation</h2>
-      <p style="color:var(--text-2)">Add one class. Press a name to play it again and see its code.</p>
+      <p style="color:var(--text-2)">Add one class. Press a name to play it again and see its code. The timing buttons change all of them.</p>
+      <div class="stack" style="margin-bottom:var(--s4)">
+        <div><p class="env-label">Speed</p><div class="chips" data-timing="speed"><button type="button" class="btn toggle" data-value="anim-fast" aria-pressed="false">fast</button><button type="button" class="btn toggle" data-value="" aria-pressed="true">normal</button><button type="button" class="btn toggle" data-value="anim-slow" aria-pressed="false">slow</button></div></div>
+        <div><p class="env-label">Delay</p><div class="chips" data-timing="delay"><button type="button" class="btn toggle" data-value="" aria-pressed="true">none</button><button type="button" class="btn toggle" data-value="anim-delay-1" aria-pressed="false">150ms</button><button type="button" class="btn toggle" data-value="anim-delay-2" aria-pressed="false">300ms</button><button type="button" class="btn toggle" data-value="anim-delay-3" aria-pressed="false">600ms</button></div></div>
+        <div><p class="env-label">Repeat</p><div class="chips" data-timing="repeat"><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-once" aria-pressed="false">once</button><button type="button" class="btn toggle" data-value="anim-loop" aria-pressed="false">loop</button></div></div>
+        <div><p class="env-label">Easing</p><div class="chips" data-timing="ease"><button type="button" class="btn toggle" data-value="" aria-pressed="true">default</button><button type="button" class="btn toggle" data-value="anim-snap" aria-pressed="false">snap</button><button type="button" class="btn toggle" data-value="anim-smooth" aria-pressed="false">smooth</button><button type="button" class="btn toggle" data-value="anim-linear" aria-pressed="false">linear</button></div></div>
+      </div>
       <div class="anim-grid">
         <div class="anim-tile"><div class="anim-stage"><div class="card anim-fade">Fade</div></div><button type="button" class="btn" data-anim="fade" aria-pressed="true">fade</button></div>
         <div class="anim-tile"><div class="anim-stage"><div class="card anim-rise">Rise</div></div><button type="button" class="btn" data-anim="rise" aria-pressed="false">rise</button></div>
@@ -399,12 +405,36 @@
         <div class="anim-tile"><div class="anim-stage"><div class="card anim-slide">Slide</div></div><button type="button" class="btn" data-anim="slide" aria-pressed="false">slide</button></div>
         <div class="anim-tile"><div class="anim-stage"><div class="card anim-pop">Pop</div></div><button type="button" class="btn" data-anim="pop" aria-pressed="false">pop</button></div>
         <div class="anim-tile"><div class="anim-stage"><div class="card anim-shake">Shake</div></div><button type="button" class="btn" data-anim="shake" aria-pressed="false">shake</button></div>
+        <div class="anim-tile"><div class="anim-stage"><div class="card anim-slide-end">Slide end</div></div><button type="button" class="btn" data-anim="slide-end" aria-pressed="false">slide-end</button></div>
+        <div class="anim-tile"><div class="anim-stage"><div class="card anim-zoom">Zoom</div></div><button type="button" class="btn" data-anim="zoom" aria-pressed="false">zoom</button></div>
+        <div class="anim-tile"><div class="anim-stage"><div class="card anim-flip">Flip</div></div><button type="button" class="btn" data-anim="flip" aria-pressed="false">flip</button></div>
+        <div class="anim-tile"><div class="anim-stage"><div class="card anim-blur">Blur</div></div><button type="button" class="btn" data-anim="blur" aria-pressed="false">blur</button></div>
+        <div class="anim-tile"><div class="anim-stage"><div class="card anim-swing">Swing</div></div><button type="button" class="btn" data-anim="swing" aria-pressed="false">swing</button></div>
+        <div class="anim-tile"><div class="anim-stage"><div class="card anim-wiggle">Wiggle</div></div><button type="button" class="btn" data-anim="wiggle" aria-pressed="false">wiggle</button></div>
         <div class="anim-tile"><div class="anim-stage"><span class="chip anim-pulse"><i class="ph ph-bell"></i></span></div><button type="button" class="btn" data-anim="pulse" aria-pressed="false">pulse</button></div>
         <div class="anim-tile"><div class="anim-stage"><span class="chip anim-bounce"><i class="ph ph-arrow-down"></i></span></div><button type="button" class="btn" data-anim="bounce" aria-pressed="false">bounce</button></div>
         <div class="anim-tile"><div class="anim-stage"><span class="chip"><i class="ph ph-circle-notch anim-spin"></i></span></div><button type="button" class="btn" data-anim="spin" aria-pressed="false">spin</button></div>
         <div class="anim-tile"><div class="anim-stage"><div class="anim-shimmer" style="width: 100%; height: 3rem"></div></div><button type="button" class="btn" data-anim="shimmer" aria-pressed="false">shimmer</button></div>
+        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-float"><i class="ph ph-cloud"></i></span></div><button type="button" class="btn" data-anim="float" aria-pressed="false">float</button></div>
+        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-beat"><i class="ph ph-heart"></i></span></div><button type="button" class="btn" data-anim="beat" aria-pressed="false">beat</button></div>
+        <div class="anim-tile"><div class="anim-stage"><span class="chip anim-blink"><i class="ph ph-circle"></i></span></div><button type="button" class="btn" data-anim="blink" aria-pressed="false">blink</button></div>
       </div>
       <pre style="margin-top:var(--s3)" id="fm-anim-code">&lt;div class="card anim-fade"&gt;Fade&lt;/div&gt;</pre>
+      <h3>Exact timing</h3>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">Set any value with a variable.</p>
+<script type="text/html" data-example="anim-vars">
+<div class="card anim-rise" style="--anim-duration: 900ms; --anim-delay: 200ms; --anim-ease: ease-in-out">Saved</div>
+</script>
+      <h3>Stagger</h3>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">Items arrive one after another. Change the gap with <code>--anim-step</code>.</p>
+<script type="text/html" data-example="anim-stagger">
+<div class="stack anim-stagger" style="--anim-step: 120ms">
+  <div class="card anim-rise">First</div>
+  <div class="card anim-rise">Second</div>
+  <div class="card anim-rise">Third</div>
+</div>
+</script>
+      <button type="button" class="btn" id="fm-anim-replay">Play again</button>
     </section>
 
     <section>
@@ -459,7 +489,7 @@
 </script>
       <h3>Dialog</h3>
       <p style="color:var(--text-2);font-size:var(--fs-s)">Pick how it opens, then press the button.</p>
-      <div class="chips" id="fm-dialog-anim"><button type="button" class="btn toggle" aria-pressed="true">default</button><button type="button" class="btn toggle" aria-pressed="false">fade</button><button type="button" class="btn toggle" aria-pressed="false">rise</button><button type="button" class="btn toggle" aria-pressed="false">drop</button><button type="button" class="btn toggle" aria-pressed="false">slide</button><button type="button" class="btn toggle" aria-pressed="false">pop</button><button type="button" class="btn toggle" aria-pressed="false">shake</button><button type="button" class="btn toggle" aria-pressed="false">shimmer</button></div>
+      <div class="chips" id="fm-dialog-anim"><button type="button" class="btn toggle" aria-pressed="true">default</button><button type="button" class="btn toggle" aria-pressed="false">fade</button><button type="button" class="btn toggle" aria-pressed="false">rise</button><button type="button" class="btn toggle" aria-pressed="false">drop</button><button type="button" class="btn toggle" aria-pressed="false">slide</button><button type="button" class="btn toggle" aria-pressed="false">pop</button><button type="button" class="btn toggle" aria-pressed="false">shake</button><button type="button" class="btn toggle" aria-pressed="false">slide-end</button><button type="button" class="btn toggle" aria-pressed="false">zoom</button><button type="button" class="btn toggle" aria-pressed="false">flip</button><button type="button" class="btn toggle" aria-pressed="false">blur</button><button type="button" class="btn toggle" aria-pressed="false">swing</button><button type="button" class="btn toggle" aria-pressed="false">wiggle</button><button type="button" class="btn toggle" aria-pressed="false">shimmer</button></div>
 <script type="text/html" data-example="dialog">
 <button type="button" class="btn primary" id="open-entry">Open a dialog</button>
 <dialog id="entry" aria-labelledby="entry-title">
@@ -669,17 +699,42 @@
     v.hidden = false;
   }).catch(function () {});
 
-  // each tile holds the exact markup shown in the code block; putting it back replays it
-  document.querySelectorAll("[data-anim]").forEach(function (button) {
-    var stage = button.previousElementSibling, code = stage.innerHTML;
-    button.onclick = function () {
-      stage.innerHTML = code;
-      var pre = document.getElementById("fm-anim-code");
-      pre.textContent = code;
-      highlight(pre);
-      document.querySelectorAll("[data-anim]").forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
+  // each tile holds the exact markup shown in the code block; the timing buttons add classes to it
+  var tiles = [].map.call(document.querySelectorAll("[data-anim]"), function (button) {
+    var stage = button.previousElementSibling;
+    return { button: button, stage: stage, source: stage.innerHTML };
+  });
+  var shown = tiles[0];
+  function play(tile) {
+    tile.stage.innerHTML = tile.source;
+    var target = tile.stage.querySelector('[class*="anim-"]');
+    document.querySelectorAll('[data-timing] [aria-pressed="true"]').forEach(function (choice) {
+      if (choice.dataset.value) target.classList.add(choice.dataset.value);
+    });
+    if (tile !== shown) return;
+    var pre = document.getElementById("fm-anim-code");
+    pre.textContent = tile.stage.innerHTML;
+    highlight(pre);
+  }
+  tiles.forEach(function (tile) {
+    tile.button.onclick = function () {
+      shown = tile;
+      play(tile);
+      tiles.forEach(function (other) { other.button.setAttribute("aria-pressed", other === tile); });
     };
   });
+  document.querySelectorAll("[data-timing] button").forEach(function (button) {
+    button.onclick = function () {
+      button.parentNode.querySelectorAll("button").forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
+      tiles.forEach(play);
+    };
+  });
+  document.getElementById("fm-anim-replay").onclick = function () {
+    var items = document.querySelectorAll(".anim-stagger, [style*='--anim-duration']");
+    items.forEach(function (item) {
+      item.parentNode.replaceChild(item.cloneNode(true), item);
+    });
+  };
 
   // the chosen animation goes on the demo dialog and into its code block
   document.querySelectorAll("#fm-dialog-anim button").forEach(function (button) {
