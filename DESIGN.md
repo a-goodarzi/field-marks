@@ -252,6 +252,10 @@ component needs a size the three names don't cover.
 Avatars are always circles (`50%`), whatever the radius setting. A pill taller than 48px (the floating
 menu, the voice bar) uses `calc(var(--r-full) * 2)`, so it stays a capsule and still follows the dial.
 
+A track that holds pills (the segmented control, the floating menu) takes its pill's radius plus the
+padding between them, capped so it is still square at level 1:
+`min(var(--r-full) + var(--s1), var(--r-full) * 2)`. The two curves then stay parallel at every level.
+
 ### Roundness as a live setting
 
 Every step above is actually `calc(base × var(--radius-scale))` (`--r-1`'s base is 0, so it stays
