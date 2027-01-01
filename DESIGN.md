@@ -473,8 +473,18 @@ so a forced theme never flashes the other one on load.
 **`.toast`** — pill, `--text`/`--bg` inverted, `--shadow-raised` plus an inset top hairline in
 `--volt` (every save is a small win). Entrance: `toast-in` keyframe, `--dur-2`/`--ease-snap`.
 
-**`.left` (tile)** — `--surface-2`, `--r-s`, name in `--fs-xs` 800 muted, value in `--font-display` at `--fs-l`; `.near` and `.danger` show a limit.
-**`.facts`** — the tag row under a name: `--fs-xs` pills on `--surface-2`; `near` and `danger` levels.
+**`.tile`** — `--surface-2`, `--r-s`, name in `--fs-xs` 800 muted, value in `--font-display` at `--fs-l`.
+Put tiles in a `.tiles` list, two across, or three with `.three`. `.warning` means close to a limit,
+`.danger` past it:
+
+```html
+<ul class="tiles three">
+  <li class="tile"><span class="name">Used</span><span class="amount"><strong>12</strong><small>GB</small></span></li>
+  <li class="tile warning"><span class="name">Left</span><span class="amount"><strong>3</strong><small>GB</small></span></li>
+</ul>
+```
+
+**`.facts`** — the tag row under a name: `--fs-xs` pills on `--surface-2`; `.warning` and `.danger` levels.
 
 **`.fab`** — `--r-m` (square-ish, not a pill — the one circle-adjacent control that's deliberately a
 tile, since it's the single most important target on the screen and a tile reads "press me" even
@@ -497,17 +507,36 @@ itself needs to change to support them:
 - Both attributes compose with `.fab`'s position so it never overlaps a non-bottom nav.
 
 **`.meter`** — `--r-full` track (`--surface-2`), fill transitions `width` over `--dur-2` with
-`--ease-linear` (continuous, measured — not a snap). `.over`: `--danger`. Tones: `.goal` (`--violet`)
+`--ease-linear` (continuous, measured — not a snap). `.danger` on the fill: `--danger`. Tones: `.goal` (`--violet`)
 and `.brand` (`--brand`, for step progress).
 
 **`.scale`** — a bar of four `--tone`-driven segments with a marker.
 
 **`.tally`** — an icon chip beside one big number at `--fs-xxl`.
 
-**`.picker` / `.pick`** — a native `<select>` shown as its value with a caret; your own script opens
-the choices in a sheet.
+**`.select` / `.select-value`** — a native `<select>` shown as its value with a caret; your own script
+opens the choices in a sheet:
+
+```html
+<span class="select">
+  <button type="button" class="select-value"><span>Weekly</span><i class="ph ph-caret-down"></i></button>
+  <select aria-hidden="true" tabindex="-1"><option>Weekly</option><option>Monthly</option></select>
+</span>
+```
 
 **`.md`** — spacing and type for running prose, such as rendered Markdown.
+
+### Renamed classes
+
+The old names still work and will be removed in 3.0.
+
+| Old | Use |
+|---|---|
+| `.left-grid`, `.left` | `.tiles`, `.tile` |
+| `.near` | `.warning` |
+| `.over` | `.danger` |
+| `.picker`, `.pick` | `.select`, `.select-value` |
+| `.off`, `.bare` | the `hidden` attribute |
 
 ## Behaviour
 
@@ -565,7 +594,7 @@ sentences.**
 
 | What you have | What to use |
 |---|---|
-| A number that matters | a tile (`.left` in a `ul.left-grid`, `.three` for three across): short name, big value, small unit, at most one tag |
+| A number that matters | a tile (`.tile` in a `ul.tiles`, `.three` for three across): short name, big value, small unit, at most one tag |
 | Facts about one thing | tags under its name (`.facts`), never a `·` chain |
 | One value per row | name and date on the left, the value on the right in `.record` |
 | Progress towards a target | the value, "x of y", and a `.meter` |

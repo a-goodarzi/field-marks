@@ -35,7 +35,7 @@ h3 { margin-top: var(--s4); font-size: var(--fs-m); font-weight: 800; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
 .muted { color: var(--text-2); font-size: var(--fs-s); }
 .num { font-variant-numeric: tabular-nums; }
-/* not shown: [hidden] is the plain HTML way, the two classes are for a setting that hides a part */
+/* .off and .bare are old: use the hidden attribute; they go in 3.0 */
 .off { display: none !important; }
 .bare { display: none !important; }
 
@@ -168,7 +168,7 @@ li + li > .stat-row { border-top: 1px solid var(--line); }
 
 .facts { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s1); }
 .facts span { padding: 0 var(--s2); border-radius: var(--r-full); background: var(--surface-2); color: var(--text-2); font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
-.facts span.near { background: color-mix(in srgb, var(--amber) 28%, transparent); color: var(--text); }
+.facts span:is(.warning, .near) { background: color-mix(in srgb, var(--amber) 28%, transparent); color: var(--text); }
 .facts span.danger { background: var(--danger); color: var(--on-danger); }
 .row .grow > .facts { margin: var(--s1) 0 0; }
 .stat-row .facts { margin: var(--s1) 0 0; justify-self: start; }
@@ -176,25 +176,26 @@ li + li > .stat-row { border-top: 1px solid var(--line); }
 .record { flex: none; font-family: var(--font-display); font-weight: 800; }
 
 /* ---- 8. Tiles: one number each ---- */
-.left-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin: var(--s3) 0; padding: 0; list-style: none; }
-.left-grid:empty { display: none; }
-.left-grid.three { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
-.left { display: grid; gap: 2px; padding: var(--s2) var(--s3); border-radius: var(--r-s); background: var(--surface-2); align-content: start; }
-.left .name { color: var(--text-2); font-size: var(--fs-xs); font-weight: 800; }
-.left .amount { display: flex; align-items: baseline; gap: var(--s1); }
-.left strong { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 800; line-height: 1.35; }
-.left small { color: var(--text-2); font-size: var(--fs-xs); font-weight: 700; }
-.left.over strong { color: var(--danger); }
-.left .meter { height: 0.35rem; margin: var(--s1) 0 0; background: var(--surface); }
-.left .tag { justify-self: start; padding: 0 var(--s2); font-size: var(--fs-xs); --tone: var(--text-2); }
-.left .tag.amber { --tone: var(--amber); }
-.left .tag.volt { --tone: var(--volt); }
+/* .left-grid, .left and .near are the old names of .tiles, .tile and .warning; they go in 3.0 */
+:is(.tiles, .left-grid) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin: var(--s3) 0; padding: 0; list-style: none; }
+:is(.tiles, .left-grid):empty { display: none; }
+:is(.tiles, .left-grid).three { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
+:is(.tile, .left) { display: grid; gap: 2px; padding: var(--s2) var(--s3); border-radius: var(--r-s); background: var(--surface-2); align-content: start; }
+:is(.tile, .left) .name { color: var(--text-2); font-size: var(--fs-xs); font-weight: 800; }
+:is(.tile, .left) .amount { display: flex; align-items: baseline; gap: var(--s1); }
+:is(.tile, .left) strong { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 800; line-height: 1.35; }
+:is(.tile, .left) small { color: var(--text-2); font-size: var(--fs-xs); font-weight: 700; }
+.left.over strong { color: var(--danger); } /* old name only: use .danger */
+:is(.tile, .left) .meter { height: 0.35rem; margin: var(--s1) 0 0; background: var(--surface); }
+:is(.tile, .left) .tag { justify-self: start; padding: 0 var(--s2); font-size: var(--fs-xs); --tone: var(--text-2); }
+:is(.tile, .left) .tag.amber { --tone: var(--amber); }
+:is(.tile, .left) .tag.volt { --tone: var(--volt); }
 /* close to a limit looks like a warning, past it looks dangerous */
-.left.near { background: color-mix(in srgb, var(--amber) 20%, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--amber); }
-.left.danger { background: color-mix(in srgb, var(--danger) 24%, var(--surface-2)); box-shadow: inset 0 0 0 2px var(--danger); }
-.left.danger strong, .left.danger .name { color: var(--danger); }
-.left.danger .meter span { background: var(--danger); }
-.left strong, .left .tag, .record, .facts span { unicode-bidi: plaintext; } /* the minus stays in front of the number in Farsi too */
+:is(.tile, .left):is(.warning, .near) { background: color-mix(in srgb, var(--amber) 20%, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--amber); }
+:is(.tile, .left).danger { background: color-mix(in srgb, var(--danger) 24%, var(--surface-2)); box-shadow: inset 0 0 0 2px var(--danger); }
+:is(.tile, .left).danger strong, :is(.tile, .left).danger .name { color: var(--danger); }
+:is(.tile, .left).danger .meter span { background: var(--danger); }
+:is(.tile, .left) strong, :is(.tile, .left) .tag, .record, .facts span { unicode-bidi: plaintext; } /* the minus stays in front of the number in Farsi too */
 
 /* ---- 9. Chips and tags ---- */
 /* icon chip: the colour says what the thing is */
@@ -208,7 +209,7 @@ li + li > .stat-row { border-top: 1px solid var(--line); }
 .meter span { display: block; height: 100%; border-radius: inherit; background: var(--amber); transition: width var(--dur-2) var(--ease-linear); }
 .meter.goal span { background: var(--violet); }
 .meter.brand span { background: var(--brand); }
-.meter span.over { background: var(--danger); }
+.meter span:is(.danger, .over) { background: var(--danger); }
 
 .scale { position: relative; display: grid; grid-template-columns: 3.5fr 6.5fr 5fr 10fr; gap: 2px; height: 0.6rem; margin: var(--s4) 0 var(--s2); }
 .scale span { background: var(--tone); }
@@ -260,13 +261,14 @@ form { display: grid; gap: var(--s4); }
 dialog > .pair { margin-top: var(--s4); }
 
 /* a pick list: a native select shown as the value with a caret, its choices opened by your own script */
-.picker { display: block; position: relative; flex: 1; min-width: 0; }
-.picker[hidden] { display: none; }
-.card-head .picker { flex: 0 1 auto; }
-.pick { display: flex; width: 100%; min-height: 3rem; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s4); border: 1px solid transparent; border-radius: var(--r-s); background: var(--surface-2); color: var(--text); font: 600 var(--fs-m) var(--font); text-align: start; cursor: pointer; }
-.pick span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pick:disabled { opacity: 0.5; cursor: not-allowed; }
-.picker select { position: absolute; inset: auto 0 0 0; height: 1px; min-height: 0; opacity: 0; pointer-events: none; }
+/* .picker and .pick are the old names of .select and .select-value; they go in 3.0 */
+:is(.select, .picker) { display: block; position: relative; flex: 1; min-width: 0; }
+:is(.select, .picker)[hidden] { display: none; }
+.card-head :is(.select, .picker) { flex: 0 1 auto; }
+:is(.select-value, .pick) { display: flex; width: 100%; min-height: 3rem; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s4); border: 1px solid transparent; border-radius: var(--r-s); background: var(--surface-2); color: var(--text); font: 600 var(--fs-m) var(--font); text-align: start; cursor: pointer; }
+:is(.select-value, .pick) span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.select-value, .pick):disabled { opacity: 0.5; cursor: not-allowed; }
+:is(.select, .picker) select { position: absolute; inset: auto 0 0 0; height: 1px; min-height: 0; opacity: 0; pointer-events: none; }
 input[list]::-webkit-calendar-picker-indicator { display: none !important; }
 
 /* ---- 14. Dialog: bottom sheet, centred on wide screens ---- */

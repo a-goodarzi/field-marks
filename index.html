@@ -23,7 +23,6 @@
   pre { margin: 0; padding: var(--s4); border-radius: var(--r-s); background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-s); }
   main p code, main li code, .codes code { padding: 0 var(--s1); border-radius: var(--s1); background: var(--surface-2); white-space: nowrap; }
   .codes { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; font-size: var(--fs-s); }
-  main ul { margin: var(--s3) 0; padding-inline-start: var(--s5); color: var(--text-2); }
   .code { position: relative; }
   .code pre { padding-inline-end: calc(var(--tap) + var(--s3)); }
   .code .icon-btn { position: absolute; top: var(--s1); inset-inline-end: var(--s1); }
@@ -338,6 +337,18 @@
     <div class="stat"><small>Metric C</small><strong>250</strong></div>
   </div>
 </div>
+</script>
+    </section>
+
+    <section>
+      <h2>Tiles</h2>
+      <p class="muted">One number each. <code>.warning</code> is close to a limit, <code>.danger</code> is past it.</p>
+<script type="text/html" data-example="tiles">
+<ul class="tiles three">
+  <li class="tile"><span class="name">Photos</span><span class="amount"><strong>12</strong><small>GB</small></span></li>
+  <li class="tile warning"><span class="name">Mail</span><span class="amount"><strong>14</strong><small>GB</small></span></li>
+  <li class="tile danger"><span class="name">Backup</span><span class="amount"><strong>18</strong><small>GB</small></span></li>
+</ul>
 </script>
     </section>
 
