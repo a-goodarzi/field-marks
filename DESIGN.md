@@ -245,7 +245,7 @@ component needs a size the three names don't cover.
 | `--r-4` | 14px | `--r-s` | icon chips/tiles, inputs/textareas, thumbnails, the advice banner |
 | `--r-5` | 20px | `--r-m` | cards, the FAB |
 | `--r-6` | 28px | | between a card and the hero |
-| `--r-7` | 32px | `--r-l` | the hero, dialogs/bottom sheets, the empty state |
+| `--r-7` | 32px | `--r-l` (capped at 36px) | the hero, dialogs/bottom sheets, the empty state |
 | `--r-8` | 44px | | a larger hero/decorative variant |
 | `--r-full` | 1.5rem (24px) base → a full capsule at any normal pill height | | buttons, tags, the tab bar, the segmented control, meter tracks, the toast |
 
@@ -259,8 +259,9 @@ square at any scale). `--radius-scale` defaults to `1` — today's values, uncha
 override it live with `html[data-radius="1".."8"]`, the same mechanism `data-theme`/`data-nav` already
 use: no JavaScript beyond setting the attribute, and every shape in the system — tiles and pills both
 — gets sharper or rounder together, instantly. `"5"` is the normal amount (one step past dead centre);
-`"1"` flattens every tile to a square and every pill to a plain rectangle; `"8"` nearly doubles
-today's tile roundness (pills are already a full capsule by `"5"`, so they don't visibly change
+`"1"` flattens every tile to a square and every pill to a plain rectangle; `"6"` to `"8"` are gentle
+steps (1.1, 1.2, 1.3), so rectangles stay rectangles, and `--r-l` is capped at 36px so the hero and
+dialogs never become capsules (pills are already a full capsule by `"5"`, so they don't visibly change
 further — border-radius clamps to 50% of a box's own size no matter how large the value requests).
 This is a tool for a project to pick a house style (or offer as a person's own preference, the same
 way Appearance does for light/dark) — not something this document's own components switch between
