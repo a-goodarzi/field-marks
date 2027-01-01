@@ -339,6 +339,13 @@ Add one class to an element. No JavaScript is needed to play it on load.
 <div class="card anim-rise">Saved</div>
 ```
 
+A `dialog` slides up on its own. Give it one of these classes to open it differently; it plays on every
+`showModal()`:
+
+```html
+<dialog class="anim-pop">...</dialog>
+```
+
 To play one again, remove the class, read `element.offsetWidth`, then add it back.
 `prefers-reduced-motion: reduce` switches all of them off, so never let motion be the only signal.
 

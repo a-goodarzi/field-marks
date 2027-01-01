@@ -21,7 +21,7 @@ h2 { font-family: var(--font-display); font-size: var(--fs-m); font-weight: 800;
 main { max-width: 44rem; margin: 0 auto; padding: 0 var(--s4) calc(9rem + env(safe-area-inset-bottom)); }
 .view, .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .view { animation: rise var(--dur-2) var(--ease-out); }
-.view > :empty, .panel > :empty, .stack > :empty { display: none; } /* an empty list must not leave a gap */
+:is(.view, .panel, .stack) > :empty:not(.anim-shimmer) { display: none; } /* an empty list must not leave a gap; a loading placeholder is empty on purpose */
 .view[id] { scroll-margin-top: 12rem; } /* opening a tab by its address must not scroll the title away */
 @keyframes rise { from { opacity: 0; transform: translateY(0.5rem); } }
 
@@ -140,7 +140,7 @@ dialog > .pair { margin-top: var(--s4); }
 
 /* bottom sheet, dialog on wide screens */
 dialog { width: min(30rem, 100%); max-width: 100%; max-height: 92dvh; margin: auto auto 0; padding: var(--s5) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom)); border: 0; border-radius: var(--r-l) var(--r-l) 0 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-raised); }
-dialog[open] { animation: up var(--dur-2) var(--ease-snap); }
+:where(dialog[open]) { animation: up var(--dur-2) var(--ease-snap); } /* zero weight: an .anim-* class replaces it */
 dialog::backdrop { background: oklch(14% 0.02 45 / 55%); backdrop-filter: blur(4px); }
 @keyframes up { from { transform: translateY(2rem); opacity: 0; } }
 @media (min-width: 40rem) { dialog { margin: auto; border-radius: var(--r-l); } }
@@ -166,7 +166,8 @@ html[dir="rtl"] .anim-slide { animation-name: slide-rtl; }
 .anim-pulse { animation: pulse 1.6s var(--ease-out) infinite; }
 .anim-bounce { animation: bounce 0.6s ease-in-out infinite alternate; }
 .anim-spin { animation: spin 0.8s var(--ease-linear) infinite; }
-.anim-shimmer { border-radius: var(--r-s); background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%) 0 0 / 200% 100%; animation: shimmer 1.4s var(--ease-linear) infinite; }
+:where(.anim-shimmer) { border-radius: var(--r-s); }
+.anim-shimmer { background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%) 0 0 / 200% 100%; animation: shimmer 1.4s var(--ease-linear) infinite; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes drop { from { transform: translateY(-1rem); opacity: 0; } }
 @keyframes slide { from { transform: translateX(-2rem); opacity: 0; } }

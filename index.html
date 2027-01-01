@@ -457,6 +457,8 @@
 <button type="button" class="fab" aria-label="Add"><i class="ph ph-plus"></i></button>
 </script>
       <h3>Dialog</h3>
+      <p style="color:var(--text-2);font-size:var(--fs-s)">Pick how it opens, then press the button.</p>
+      <div class="chips" id="fm-dialog-anim"><button type="button" class="btn toggle" aria-pressed="true">default</button><button type="button" class="btn toggle" aria-pressed="false">fade</button><button type="button" class="btn toggle" aria-pressed="false">rise</button><button type="button" class="btn toggle" aria-pressed="false">drop</button><button type="button" class="btn toggle" aria-pressed="false">slide</button><button type="button" class="btn toggle" aria-pressed="false">pop</button><button type="button" class="btn toggle" aria-pressed="false">shake</button><button type="button" class="btn toggle" aria-pressed="false">shimmer</button></div>
 <script type="text/html" data-example="dialog">
 <button type="button" class="btn primary" id="open-entry">Open a dialog</button>
 <dialog id="entry" aria-labelledby="entry-title">
@@ -519,6 +521,7 @@
         inert.replaceWith(live);
       });
     }
+    pre.id = "fm-" + source.dataset.example + "-example";
     source.after(pre);
   });
 
@@ -674,6 +677,19 @@
       pre.textContent = code;
       highlight(pre);
       document.querySelectorAll("[data-anim]").forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
+    };
+  });
+
+  // the chosen animation goes on the demo dialog and into its code block
+  document.querySelectorAll("#fm-dialog-anim button").forEach(function (button) {
+    button.onclick = function () {
+      var name = button.textContent;
+      var attr = name === "default" ? "" : ' class="anim-' + name + '"';
+      var pre = document.getElementById("fm-dialog-example");
+      document.getElementById("entry").className = name === "default" ? "" : "anim-" + name;
+      pre.textContent = exampleSource("dialog").replace('<dialog id="entry"', '<dialog id="entry"' + attr);
+      highlight(pre);
+      document.querySelectorAll("#fm-dialog-anim button").forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
     };
   });
 
