@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Field Marks</title>
 <meta name="description" content="A design system built so any agent or developer can build matching UI without guessing values.">
+<!-- applied before first paint, so a forced choice never flashes the OS one — the exact mechanism
+     DESIGN.md's "Appearance" section documents for a consuming app; this page uses its own docs. -->
+<script>try {
+  var t = localStorage.getItem("fm-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  var a = localStorage.getItem("fm-accent"); if (a) document.documentElement.dataset.accent = a;
+  var r = localStorage.getItem("fm-radius"); if (r) document.documentElement.dataset.radius = r;
+} catch (e) {}</script>
 <link rel="stylesheet" href="vendor/icons.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
@@ -44,6 +51,8 @@
   .envs .env-label { padding: var(--s2) var(--s4); font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); background: var(--surface-2); }
   @media (max-width: 40rem) { .envs { grid-template-columns: 1fr; } }
   .nav-preview, .dir-preview, .radius-preview, .accent-preview { display: block; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); }
+  #fm-accent-tabs .icon-btn { border: 1px solid var(--line); }
+  #fm-accent-tabs .icon-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
 </style>
 </head>
 <body>
@@ -66,12 +75,53 @@
       — see "Menu placement" and "FAB, dialog &amp; toast" below for those, live.
     </p>
 
+    <section id="fm-customize">
+      <h2>Customize this page</h2>
+      <p style="color:var(--text-2)">These three controls set real attributes on this page's own <code>&lt;html&gt;</code>
+        — the exact mechanisms DESIGN.md documents for a consuming app to offer its own users, not a simulation.
+        Everything below reacts live, the pill buttons throughout included.</p>
+
+      <p class="section-label" style="margin:var(--s4) 0 var(--s2)">Theme</p>
+      <div class="segmented" id="fm-theme-tabs" style="max-width:20rem">
+        <button type="button" data-theme="system" aria-pressed="true">System</button>
+        <button type="button" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <pre style="margin-top:var(--s2)">document.documentElement.dataset.theme = "dark"; // "light", or clear it for "system"</pre>
+
+      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Accent</p>
+      <div class="row-wrap" id="fm-accent-tabs">
+        <button type="button" class="icon-btn" data-accent="" aria-pressed="true" aria-label="Ember (default)" style="background:var(--brand)"></button>
+        <button type="button" class="icon-btn" data-accent="ocean" aria-pressed="false" aria-label="Ocean" style="background:oklch(52% 0.13 235)"></button>
+        <button type="button" class="icon-btn" data-accent="forest" aria-pressed="false" aria-label="Forest" style="background:oklch(57% 0.19 150)"></button>
+        <button type="button" class="icon-btn" data-accent="teal" aria-pressed="false" aria-label="Teal" style="background:oklch(57% 0.19 185)"></button>
+        <button type="button" class="icon-btn" data-accent="violet" aria-pressed="false" aria-label="Violet" style="background:oklch(57% 0.19 290)"></button>
+        <button type="button" class="icon-btn" data-accent="indigo" aria-pressed="false" aria-label="Indigo" style="background:oklch(57% 0.19 265)"></button>
+        <button type="button" class="icon-btn" data-accent="rose" aria-pressed="false" aria-label="Rose" style="background:oklch(57% 0.19 350)"></button>
+        <button type="button" class="icon-btn" data-accent="slate" aria-pressed="false" aria-label="Slate" style="background:oklch(50% 0.04 250)"></button>
+        <button type="button" class="icon-btn" data-accent="navy" aria-pressed="false" aria-label="Navy" style="background:oklch(38% 0.11 258)"></button>
+        <button type="button" class="icon-btn" data-accent="plum" aria-pressed="false" aria-label="Plum" style="background:oklch(57% 0.19 325)"></button>
+        <button type="button" class="icon-btn" data-accent="gold" aria-pressed="false" aria-label="Gold" style="background:oklch(57% 0.19 50)"></button>
+        <button type="button" class="icon-btn" data-accent="crimson" aria-pressed="false" aria-label="Crimson" style="background:oklch(57% 0.19 10)"></button>
+      </div>
+      <pre style="margin-top:var(--s2)">document.documentElement.dataset.accent = "indigo"; // or remove the attribute for Ember</pre>
+
+      <p class="section-label" style="margin:var(--s5) 0 var(--s2)">Radius</p>
+      <div class="segmented" id="fm-radius-tabs" style="max-width:28rem">
+        <button type="button" data-radius="1">1</button><button type="button" data-radius="2">2</button>
+        <button type="button" data-radius="3">3</button><button type="button" data-radius="4">4</button>
+        <button type="button" data-radius="5" aria-pressed="true">5</button><button type="button" data-radius="6">6</button>
+        <button type="button" data-radius="7">7</button><button type="button" data-radius="8">8</button>
+      </div>
+      <pre style="margin-top:var(--s2)">document.documentElement.dataset.radius = "7"; // "1".."8"; remove it for the default (= "5")</pre>
+    </section>
+
     <section>
       <h2>Both environments, automatically</h2>
       <p style="color:var(--text-2)">No toggle needed in a consuming app — <code>color-scheme: light dark</code> plus
         <code>light-dark()</code> in <code>tokens.css</code> follows the OS on its own. Shown side by side, forced,
-        so you can see both without changing your system setting (a project can still let someone override it per
-        DESIGN.md's "Appearance" section — that's a feature of the app, not of this page).</p>
+        so you can see both without changing your system setting (use the Theme control above to browse the rest
+        of this page in either one instead).</p>
       <div class="envs">
         <div style="color-scheme:light">
           <p class="env-label">Light</p>
@@ -348,19 +398,50 @@
     f.srcdoc = previewDoc({ dir: f.dataset.dir, lang: f.dataset.lang }, dirBody(f.dataset.lang));
   });
 
-  var radiusBody = '<main style="padding:.75rem"><div class="card" style="padding:var(--s3)">' +
+  // centered with flex, not just padded, or the content sits at the top with a large empty gap
+  // below it inside the fixed-height iframe — looked broken, not just imbalanced.
+  var mainCentered = 'style="box-sizing:border-box;min-height:100vh;margin:0;padding:.75rem;display:flex;flex-direction:column;justify-content:center"';
+  var radiusBody = '<main ' + mainCentered + '><div class="card" style="padding:var(--s3)">' +
     '<div class="row-wrap" style="gap:.5rem"><span class="chip"><i class="ph ph-star"></i></span>' +
     '<button class="btn primary" style="pointer-events:none">Primary</button></div></main>';
   document.querySelectorAll(".radius-preview").forEach(function (f) {
     f.srcdoc = previewDoc({ "data-radius": f.dataset.radius }, radiusBody);
   });
 
-  var accentBody = '<main style="padding:.75rem"><a class="hero" style="padding:var(--s3);pointer-events:none">' +
+  var accentBody = '<main ' + mainCentered + '><a class="hero" style="padding:var(--s3);pointer-events:none">' +
     '<small>Current total</small><div class="value num">148</div></a>' +
     '<button class="btn primary" style="margin-top:.5rem;pointer-events:none">Primary</button></main>';
   document.querySelectorAll(".accent-preview").forEach(function (f) {
     f.srcdoc = previewDoc(f.dataset.accent ? { "data-accent": f.dataset.accent } : {}, accentBody);
   });
+
+  // "Customize this page": these set attributes on the real <html>, not an iframe — the rest of the
+  // page (every button, chip, card below) reacts live, the same as a consuming app's own users would see.
+  function wireLive(containerId, datasetKey, storageKey, onSet) {
+    var container = document.getElementById(containerId);
+    container.querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () {
+        var raw = b.dataset[datasetKey];
+        var value = raw === "system" ? "" : raw; // "system" (theme only) means "no attribute", not the literal string
+        if (value) { document.documentElement.dataset[datasetKey] = value; } else { delete document.documentElement.dataset[datasetKey]; }
+        try { value ? localStorage.setItem(storageKey, value) : localStorage.removeItem(storageKey); } catch (e) {}
+        container.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+        if (onSet) onSet(value);
+      };
+    });
+  }
+  wireLive("fm-theme-tabs", "theme", "fm-theme");
+  wireLive("fm-accent-tabs", "accent", "fm-accent");
+  wireLive("fm-radius-tabs", "radius", "fm-radius");
+  // reflect whatever the early inline <script> in <head> already restored from localStorage
+  (function () {
+    var theme = document.documentElement.dataset.theme || "system";
+    var accent = document.documentElement.dataset.accent || "";
+    var radius = document.documentElement.dataset.radius || "5";
+    document.querySelectorAll('#fm-theme-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.theme === theme); });
+    document.querySelectorAll('#fm-accent-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.accent === accent); });
+    document.querySelectorAll('#fm-radius-tabs button').forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.radius === radius); });
+  })();
 
   var dialog = document.getElementById("demo-dialog");
   document.getElementById("open-dialog").onclick = function () { dialog.showModal(); };

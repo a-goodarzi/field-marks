@@ -36,6 +36,21 @@ below is only needed when working in *this* repo, not when installing it as a de
 Without npm, copy `tokens.css`, `style.css` and `vendor/` directly into the project, keeping them
 siblings, and link them the same way.
 
+### Vanilla CSS, via a CDN — no install, no build step
+
+Since the package is published to npm, [jsDelivr](https://www.jsdelivr.com/) and
+[unpkg](https://unpkg.com/) mirror it automatically — link it straight from a plain HTML page:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.0.0/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.0.0/style.css">
+```
+
+Pin the exact version in the URL (`@1.0.0`) the same way you would in `package.json` — dropping it
+(`field-marks@latest`) tracks whatever's newest instead, which can change under you without warning.
+`vendor/` resolves the same way automatically (both files `url()`-reference it as a relative sibling
+path, and jsDelivr/unpkg preserve the package's folder structure), so there's nothing else to link.
+
 ## Working in this repo
 
 The actual font and icon files aren't committed to git — `npm install` pulls them in as regular npm
