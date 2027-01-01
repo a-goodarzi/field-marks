@@ -1,19 +1,52 @@
 # Field Marks
 
-A design system built so any agent or developer can build matching UI without guessing values: every
-colour, size, radius and motion value is a named token, not a one-off pick. Warm neutral palette, one
-type scale, pills for anything tappable, rounded tiles for anything read as a surface.
+[![npm](https://img.shields.io/npm/v/field-marks)](https://www.npmjs.com/package/field-marks)
+[![jsDelivr hits](https://img.shields.io/jsdelivr/npm/hm/field-marks)](https://www.jsdelivr.com/package/npm/field-marks)
+[![release](https://github.com/a-goodarzi/field-marks/actions/workflows/release.yml/badge.svg)](https://github.com/a-goodarzi/field-marks/actions/workflows/release.yml)
+[![license](https://img.shields.io/npm/l/field-marks)](LICENSE)
 
-`DESIGN.md` is the full write-up (identity, colour/type/spacing derivation, every component, rules);
-`tokens.css` and `style.css` are the real, working source — not a rewrite — so anything built from
-the doc alone will already match pixel-for-pixel. **This site itself (`index.html`) is the living
-reference** — every component on it is real `style.css`/`tokens.css`, including the fixed-position
-ones (the nav bar genuinely switches between a bottom bar and a left sidebar at 60rem wide, the FAB,
-a triggered dialog and toast), nothing reproduced or approximated.
+A CSS design system with no framework and no required JavaScript. Every colour, size, radius and motion
+value is a named token, so people and agents can build matching UI without guessing.
 
-**If you're an agent:** read `AGENTS.md` before doing any UI work in a project that depends on this
-package — it covers checking for and pulling updates first, and what to do if you find a gap in the
-system itself.
+**[Live demo](https://a-goodarzi.github.io/field-marks/)** · [Design guide](DESIGN.md) · [Changelog](CHANGELOG.md)
+
+![The same screen in light and dark](docs/preview.png)
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Install](#install)
+- [What you get](#what-you-get)
+- [Customise](#customise)
+- [For agents](#for-agents)
+- [Versions](#versions)
+- [Contributing](#contributing)
+- [Licenses](#licenses)
+
+## Quick start
+
+No install and no build step. Save this as an HTML file and open it:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/vendor/icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/tokens.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css">
+</head>
+<body>
+  <main class="stack">
+    <div class="hero"><small>Current total</small><div class="value num">148</div></div>
+    <button class="btn primary">Add <i class="ph ph-plus"></i></button>
+  </main>
+</body>
+</html>
+```
+
+`@2` serves the newest 2.x release. In production, pin an exact version such as `@2.2.0`.
 
 ## Install
 
@@ -24,112 +57,97 @@ yarn add field-marks
 ```
 
 ```html
-<link rel="stylesheet" href="node_modules/field-marks/vendor/icons.css">
-<link rel="stylesheet" href="node_modules/field-marks/tokens.css">
-<link rel="stylesheet" href="node_modules/field-marks/style.css">
+<link rel="stylesheet" href="node_modules/field-marks/vendor/icons.min.css">
+<link rel="stylesheet" href="node_modules/field-marks/tokens.min.css">
+<link rel="stylesheet" href="node_modules/field-marks/style.min.css">
 ```
 
-(Point your bundler/static-copy step at `node_modules/field-marks/vendor/` too — the CSS files
-reference it by relative path, so keep it alongside them however your build serves them. The icon
-stylesheet, `vendor/icons.css`, is not imported by the other two, so link it yourself. The published
-npm package already has real font/icon files in `vendor/` — the fetch step
-below is only needed when working in *this* repo, not when installing it as a dependency.)
+- Link `tokens.css` before `style.css`.
+- Keep `vendor/` next to them. The stylesheets load fonts and icons by relative path.
+- Every file also ships unminified. Drop `.min` to read it.
+- Without npm, copy `tokens.css`, `style.css` and `vendor/` from the published package into your project.
 
-Without npm, copy `tokens.css`, `style.css` and `vendor/` directly into the project, keeping them
-siblings, and link them the same way.
+## What you get
 
-### Vanilla CSS, via a CDN — no install, no build step
+| | |
+|---|---|
+| **Components** | buttons, chips, tags, cards, hero, stats, rows, inputs, segmented control, dialog and bottom sheet, toast, FAB, tab bar and sidebar, meter, scale |
+| **Animations** | `.anim-` fade, rise, drop, slide, pop, shake, pulse, bounce, spin, shimmer |
+| **Themes** | light, dark and 12 accents |
+| **Type** | Figtree and Bricolage Grotesque, Vazirmatn and Estedad for Farsi |
+| **Icons** | the full [Phosphor](https://phosphoricons.com) set, regular and fill |
+| **Accessibility** | 44px touch targets, visible focus, reduced motion, right to left |
 
-Since the package is published to npm, [jsDelivr](https://www.jsdelivr.com/) and
-[unpkg](https://unpkg.com/) mirror it automatically — link it straight from a plain HTML page:
+The [live demo](https://a-goodarzi.github.io/field-marks/) has a copyable code block for each element.
+The package is CSS only: you write the HTML and any behaviour.
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/vendor/icons.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/tokens.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css">
+## Customise
+
+Set an attribute on `<html>`. Leave it off to get the default.
+
+| Attribute | Values | Default |
+|---|---|---|
+| `data-theme` | `light`, `dark` | follows the device |
+| `data-accent` | `ocean`, `forest`, `teal`, `violet`, `indigo`, `rose`, `slate`, `navy`, `plum`, `gold`, `crimson` | Ember |
+| `data-radius` | `1` (square) to `8` (round) | `5` |
+| `data-nav` | `top`, `left`, `right` | bottom bar, sidebar on wide screens |
+| `data-float` | no value | off |
+| `dir`, `lang` | `rtl`, `fa` | left to right |
+
+![The 12 accent themes](docs/themes.png)
+
+To change a value for your own project, override its token:
+
+```css
+:root { --tap: 3rem; }
 ```
 
-Every stylesheet also ships unminified: drop `.min` from the name to read it. `@2` serves the newest 2.x release. In production, pin an exact version (`@2.0.0`) so nothing changes
-under you.
-`vendor/` resolves the same way automatically (the files `url()`-reference it as a relative sibling
-path, and jsDelivr/unpkg preserve the package's folder structure), so the three links above are all
-you need.
+## For agents
 
-## Working in this repo
+Point your agent at [`AGENTS.md`](AGENTS.md) before it writes UI. It covers checking the installed
+version, reading the changelog, and what to do when the system is missing something. A line like this in
+your project's instructions is enough:
 
-The actual font and icon files aren't committed to git — `npm install` pulls them in as regular npm
-packages (Fontsource, Phosphor — see Licenses below), and `npm run build` (also runs automatically
-before `npm pack`/`npm publish` via `prepack`) copies the specific font weights this system uses, and
-the complete Phosphor icon set, into `vendor/`, generating `vendor/fonts.generated.css` (which
-`tokens.css` imports) and `vendor/icons.css`. Run `npm install && npm run build` once before opening
-`index.html` locally.
+> This project's UI follows the field-marks design system. Read `node_modules/field-marks/AGENTS.md`
+> before any UI work.
 
-## Setup
+## Versions
 
-1. Link `tokens.css` before `style.css` in `<head>`.
-2. `color-scheme: light dark` is already set on `:root` in `tokens.css` — dark mode follows the OS
-   automatically, no toggle needed, unless the project wants a manual override (see DESIGN.md →
-   "Appearance").
-3. For Farsi/RTL support, set `document.documentElement.lang` / `.dir` — see DESIGN.md →
-   "Translation (Farsi) and RTL". If a project doesn't need Farsi, the `@fontsource-variable/vazirmatn`
-   and `@fontsource-variable/estedad` entries can be dropped from `package.json`'s devDependencies and
-   `FONTS` in `scripts/build-fonts.mjs`, and the `html[lang="fa"]` rule removed from `tokens.css`.
+Releases follow [semantic versioning](https://semver.org): `fix` is a patch, `feat` is minor, and a
+breaking change is major. See the [releases](https://github.com/a-goodarzi/field-marks/releases).
 
-## What's not included
+| To get | Use |
+|---|---|
+| the latest release | `npm install field-marks` |
+| one exact version | `npm install field-marks@2.2.0` |
+| a tag straight from GitHub | `npm install github:a-goodarzi/field-marks#v2.2.0` |
 
-- Any third-party widget (date pickers, etc.) — recolour them through these tokens rather than
-  introducing new raw values; see DESIGN.md's flatpickr note for the pattern.
-- Component markup/JS (tabs, dialogs, a tour, i18n machinery) — `style.css` has the component CSS,
-  but each project writes its own HTML/JS structure per DESIGN.md's component inventory.
-- Any one app's own brand icons/identity assets — bring your own.
+## Contributing
 
-## Updating a project that depends on this
+```sh
+npm install
+npm run build
+python3 -m http.server
+```
 
-Read `AGENTS.md`. In short: check the installed version against the latest release, update first,
-read every `CHANGELOG.md` entry in between, then write new UI — never patch around a design-system
-gap locally. If you hit a real gap, fix it here (branch + PR), release it, then pull the update.
+Fonts, icons and `.min.css` files are generated by the build and are not committed. Open the local server
+to see the demo.
 
-## Versioning
+- Open a pull request. Do not push to `main`.
+- Use [Conventional Commits](https://www.conventionalcommits.org). They decide the next version.
+- A new feature needs a demo on the site, a section in `DESIGN.md` and a code example.
+- If you find a gap while using the system, fix it here instead of overriding it in your project.
 
-Releases are managed by [release-please](https://github.com/googleapis/release-please) — nobody
-hand-writes a version number or a tag. It watches [Conventional Commits](https://www.conventionalcommits.org)
-on `main` (`fix:` → patch, `feat:` → minor, `feat!:`/a `BREAKING CHANGE:` footer → major) and keeps
-one open "release PR" up to date with the version bump and `CHANGELOG.md` entries those commits
-imply. **Merging that PR is the release**: release-please tags it (`vX.Y.Z`), bumps `package.json`,
-and creates the GitHub Release itself. `.github/workflows/release.yml` only adds what release-please
-doesn't do on its own — publishing the resulting build to npm right after, via npm's
-[Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC from this exact workflow file,
-configured once on the package's npmjs.com settings page). No token or secret is stored in this repo
-for it. Trusted Publishing can only be configured for a package that already exists on the registry,
-so the very first version has to be published manually, once, from a maintainer's own machine:
-`npm login`, then `npm install && npm run build && npm publish --access public` from the repo root.
-After that, add the GitHub Actions publisher on the package's npmjs.com page (Settings → Trusted
-Publisher): organization/user `a-goodarzi`, repository `field-marks`, workflow file `release.yml` —
-every release after that publishes itself.
+### Releasing
 
-Bare `npm install field-marks` (or `yarn add field-marks`) always installs whichever version
-currently carries the registry's `latest` dist-tag — in effect, whatever version the most recent
-`npm publish` ran with, not automatically "the highest version number" if releases were ever
-published out of order. A pre-release can be published under a different tag (`npm publish --tag
-next`) without ever touching what plain `npm install field-marks` resolves to.
-
-To pin an exact version instead of tracking `latest` (or `main`):
-
-- **npm, once published to the registry:** `npm install field-marks@1.1.0`, or pin a range in
-  `package.json` (`"field-marks": "1.1.0"` for an exact version, `"^1.1.0"` to also accept non-breaking
-  updates).
-- **npm, straight from GitHub (works today, no registry publish needed):**
-  `npm install github:a-goodarzi/field-marks#v1.1.0`
-- **Plain git:** `git clone --branch v1.1.0 --depth 1 https://github.com/a-goodarzi/field-marks.git`,
-  or add it as a submodule pinned to that tag.
-- **No pin at all** (not recommended for anything but trying the system out) tracks `main`, which can
-  change under you at any time — see `AGENTS.md` for why a real project should always pin and update
-  deliberately instead.
+[release-please](https://github.com/googleapis/release-please) keeps a release pull request open.
+Merging it tags the version, publishes to npm through
+[Trusted Publishing](https://docs.npmjs.com/trusted-publishers) from `release.yml`, then deploys the
+demo site.
 
 ## Licenses
 
-MIT (`LICENSE`) for the CSS itself. Fonts and icons aren't vendored in this repo — they come from
-their own npm packages at build time, and keep those packages' licenses:
+The CSS is [MIT](LICENSE). Fonts and icons come from their own packages and keep their licenses:
 
 | What | Package | License |
 |---|---|---|
