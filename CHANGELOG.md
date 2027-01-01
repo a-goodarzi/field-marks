@@ -7,6 +7,14 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.6.0](https://github.com/a-goodarzi/field-marks/compare/v2.5.0...v2.6.0) (2027-01-01)
+
+
+### Features
+
+* add an optional script for dialogs, toasts and toggles ([#51](https://github.com/a-goodarzi/field-marks/issues/51)) ([42589a1](https://github.com/a-goodarzi/field-marks/commit/42589a16c8e22a6070fb2cab6ad8c8282a69e765d2b346cbeab4aa0a72e3d42d))
+* clearer names for tiles, select and limit classes ([#54](https://github.com/a-goodarzi/field-marks/issues/54)) ([101cc1e](https://github.com/a-goodarzi/field-marks/commit/101cc1e3af50e9b91f961c806ffac76b776f3016b5b9a324144e177adab29749))
+
 ## [2.5.0](https://github.com/a-goodarzi/field-marks/compare/v2.4.0...v2.5.0) (2027-01-01)
 
 
