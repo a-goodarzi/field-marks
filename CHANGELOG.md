@@ -7,6 +7,20 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [1.1.0](https://github.com/a-goodarzi/field-marks/compare/v1.0.0...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* **site:** live version badge, live-updating code snippets, yarn command ([0cbc2c8](https://github.com/a-goodarzi/field-marks/commit/0cbc2c892f3c4796ed08b78fdf5ffe88b633f282a4fa4427237c5a04038d339a))
+* **site:** live version badge, live-updating code snippets, yarn command ([c3b8358](https://github.com/a-goodarzi/field-marks/commit/c3b8358ea8c7d7d058cb26f778ac4aaf464503be3cf93cd61cdeb1a0e3fc9370))
+
+
+### Bug Fixes
+
+* **site:** make pills part of the radius scale, fix layout bugs, add code snippets everywhere ([38d1a61](https://github.com/a-goodarzi/field-marks/commit/38d1a611e172f7f621fed3330a29bb19ae532fdd6c19f8a05536a22fe9b58c04))
+* **site:** pills follow global radius, layout fixes, code everywhere, Global configuration rename ([3132a40](https://github.com/a-goodarzi/field-marks/commit/3132a40e2f62580c5cfec6dee885d802bc129466d777e303fc664f9af2a78258))
+
 ## 1.0.0 (2027-01-01)
 
 
