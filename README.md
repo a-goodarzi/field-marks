@@ -44,13 +44,13 @@ Since the package is published to npm, [jsDelivr](https://www.jsdelivr.com/) and
 [unpkg](https://unpkg.com/) mirror it automatically — link it straight from a plain HTML page:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.1.0/vendor/icons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.1.0/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@1.1.0/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/vendor/icons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.css">
 ```
 
-Pin the exact version in the URL (`@1.1.0`) the same way you would in `package.json` — dropping it
-(`field-marks@latest`) tracks whatever's newest instead, which can change under you without warning.
+`@2` serves the newest 2.x release. In production, pin an exact version (`@2.0.0`) so nothing changes
+under you.
 `vendor/` resolves the same way automatically (the files `url()`-reference it as a relative sibling
 path, and jsDelivr/unpkg preserve the package's folder structure), so the three links above are all
 you need.
