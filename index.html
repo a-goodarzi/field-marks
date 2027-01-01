@@ -32,6 +32,7 @@
   .row-wrap { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
   .swatch { display: grid; gap: var(--s1); }
   .swatch i { display: block; width: 4rem; height: 4rem; border-radius: var(--r-s); border: 1px solid var(--line); }
+  .ladder .swatch i { width: 6rem; height: 6rem; }
   .swatch span { font-size: var(--fs-s); color: var(--text-2); }
   .type-row { display: flex; align-items: baseline; gap: var(--s3); }
   .type-row span.tok { width: 7rem; color: var(--text-2); font-size: var(--fs-s); }
@@ -228,7 +229,7 @@ yarn add field-marks</pre>
         <code>--r-m</code>/<code>--r-l</code> (used everywhere else on this page) are aliases onto steps 4, 5 and 7.
         Pills (<code>--r-full</code>) are a separate shape — a different base amount, always a full capsule at
         the default setting — but the same live dial below reaches them too; see "Global radius" above.</p>
-      <div class="row-wrap">
+      <div class="row-wrap ladder">
         <div class="swatch"><i style="border-radius:var(--r-1);background:var(--surface-2)"></i><span>--r-1 · 0</span></div>
         <div class="swatch"><i style="border-radius:var(--r-2);background:var(--surface-2)"></i><span>--r-2 · 4px</span></div>
         <div class="swatch"><i style="border-radius:var(--r-3);background:var(--surface-2)"></i><span>--r-3 · 8px</span></div>

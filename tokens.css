@@ -103,7 +103,7 @@
   --r-8: calc(2.75rem * var(--radius-scale));   /* 44px · a bigger hero/decorative variant */
   --r-s: var(--r-4);
   --r-m: var(--r-5);
-  --r-l: var(--r-7);
+  --r-l: min(var(--r-7), 2.25rem);         /* capped so large surfaces never turn into capsules */
   --r-full: calc(1.5rem * var(--radius-scale));  /* pills: buttons, tags, tab bar, segmented, meters */
 
   /* ---- Elevation: warm ink shadows, never pure black ----
@@ -142,9 +142,9 @@ html[data-radius="2"] { --radius-scale: 0.3; }
 html[data-radius="3"] { --radius-scale: 0.6; }
 html[data-radius="4"] { --radius-scale: 0.85; }
 html[data-radius="5"] { --radius-scale: 1; }
-html[data-radius="6"] { --radius-scale: 1.25; }
-html[data-radius="7"] { --radius-scale: 1.5; }
-html[data-radius="8"] { --radius-scale: 1.85; }
+html[data-radius="6"] { --radius-scale: 1.1; }
+html[data-radius="7"] { --radius-scale: 1.2; }
+html[data-radius="8"] { --radius-scale: 1.3; }
 
 /* Farsi has its own two voices: Vazirmatn for sentences, Estedad for numbers and titles. */
 html[lang="fa"] { --font: "Vazirmatn", system-ui, sans-serif; --font-display: "Estedad", "Vazirmatn", system-ui, sans-serif; }
