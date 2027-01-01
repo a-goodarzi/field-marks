@@ -115,6 +115,9 @@ li + li > .row:first-child:not(.card) { padding-top: var(--s3); } /* as strong a
 .btn.primary { background: var(--gradient-strong); color: #fff; }
 .btn.primary:hover { filter: brightness(1.08); }
 .btn.primary:active { filter: brightness(0.94); }
+/* an action without a filled shape: still a 44px target, and still space around its text */
+.btn.plain { padding-inline: var(--s2); background: none; color: var(--brand); }
+.btn.plain:hover { background: var(--surface-2); }
 .btn:disabled { transform: none; filter: none; }
 .icon-btn { display: grid; place-items: center; width: var(--tap); height: var(--tap); flex: none; border: 0; border-radius: var(--r-full); background: none; color: var(--text-2); font-size: 1.25rem; cursor: pointer; transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-snap); }
 .icon-btn:hover { background: var(--surface-2); color: var(--text); }

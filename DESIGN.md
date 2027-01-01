@@ -480,6 +480,12 @@ the choices in a sheet.
 - No new colour value anywhere outside `tokens.css` except the documented exceptions above.
 - `--volt` marks a real, already-computed win, never an invented one.
 
+**Text never touches the edge of its shape.** Anything with a background or a border keeps space before
+and after its text: at least `--s2` (8px), and `--s3` (12px) or more for a filled shape. Keep the padding
+a class gives you, and do not strip it with a `p-0` style reset. For an action that should look like text,
+use `.btn.plain`: no fill, `--s2` on each side, the same 44px target. A label too long for one line wraps
+inside the padding.
+
 ## Read at a glance
 
 A page is read on a phone, in the middle of doing something else. **Show numbers and short labels, not
