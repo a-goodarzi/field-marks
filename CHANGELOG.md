@@ -7,6 +7,19 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.2.0](https://github.com/a-goodarzi/field-marks/compare/v2.1.1...v2.2.0) (2027-01-01)
+
+
+### Features
+
+* add ten ready-made animation classes ([#39](https://github.com/a-goodarzi/field-marks/issues/39)) ([21b20e7](https://github.com/a-goodarzi/field-marks/commit/21b20e7c70a58b4ce0dddf87735bf7f34395c0b2613641723b9d5a382ab0f57c))
+
+
+### Bug Fixes
+
+* let an animation class control how a dialog opens ([#41](https://github.com/a-goodarzi/field-marks/issues/41)) ([773d8f5](https://github.com/a-goodarzi/field-marks/commit/773d8f594f08f1b8b29980490cd96fdc0be8f8718a9d5aa0243904cd1a5dcd31))
+* make radius step 8 fully round and clean up the accent dots ([#37](https://github.com/a-goodarzi/field-marks/issues/37)) ([4316a04](https://github.com/a-goodarzi/field-marks/commit/4316a043f01265593e3d43f936d5d1ee74ddd28c73b0be674bff52e458ae5545))
+
 ## [2.1.1](https://github.com/a-goodarzi/field-marks/compare/v2.1.0...v2.1.1) (2027-01-01)
 
 
