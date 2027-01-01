@@ -23,10 +23,19 @@
   main p code, main li code, .codes code { padding: 0 var(--s1); border-radius: var(--s1); background: var(--surface-2); white-space: nowrap; }
   .codes { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; font-size: var(--fs-s); }
   main ul { margin: var(--s3) 0; padding-inline-start: var(--s5); color: var(--text-2); }
+  .code { position: relative; }
+  .code pre { padding-inline-end: calc(var(--tap) + var(--s3)); }
+  .code .icon-btn { position: absolute; top: var(--s1); inset-inline-end: var(--s1); }
+  /* syntax colours: the system's own hues, pulled towards --text so they stay readable on --surface-2 */
+  .hl-tag { color: color-mix(in oklab, var(--brand) 80%, var(--text)); }
+  .hl-attr { color: color-mix(in oklab, var(--violet) 80%, var(--text)); }
+  .hl-str { color: color-mix(in oklab, var(--green) 80%, var(--text)); }
+  .hl-key { color: color-mix(in oklab, var(--blue) 80%, var(--text)); }
+  .hl-num { color: color-mix(in oklab, var(--amber) 80%, var(--text)); }
   .links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s4) 0; }
   section { margin-top: var(--s6); }
   section > h2 { margin-bottom: var(--s3); }
-  section > p:not(.section-label) + *, section > pre + *, section > div + p { margin-top: var(--s3); }
+  section > p:not(.section-label) + *, section > .code + *, section > div + p { margin-top: var(--s3); }
   main a:not([class]) { color: var(--brand); }
   .row-wrap { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
   .swatch { display: grid; gap: var(--s1); }
@@ -60,9 +69,8 @@
   </header>
 
   <main>
-    <pre>npm install field-marks
-
-yarn add field-marks</pre>
+    <pre>npm install field-marks</pre>
+    <pre style="margin-top:var(--s2)">yarn add field-marks</pre>
     <pre style="margin-top:var(--s2)">&lt;link rel="stylesheet" href="node_modules/field-marks/vendor/icons.css"&gt;
 &lt;link rel="stylesheet" href="node_modules/field-marks/tokens.css"&gt;
 &lt;link rel="stylesheet" href="node_modules/field-marks/style.css"&gt;</pre>
@@ -487,6 +495,22 @@ yarn add field-marks</pre>
   // see, and every preview iframe above re-renders to pick up the new global state too. Each control's
   // <pre> is kept in sync with the exact line that just ran, via updateCode below, rather than showing
   // one fixed example regardless of what's actually selected.
+  // a few patterns cover every snippet on this page (shell, HTML, CSS, JS); textContent stays unchanged
+  var syntax = /(?<str>"[^"\n]*"|'[^'\n]*')|(?<tag><\/?[a-z][\w-]*|\/?>)|(?<attr>\b[a-z][\w-]*(?==")|(?<= )data-float)|(?<num>--[\w-]+|(?<=: ?)\d[\d.]*(?:px|rem|%)?)|(?<key>\b(?:var|function|document|npm|yarn)\b|(?<=[{;] ?)[a-z-]+(?=:))/g;
+  function highlight(pre) {
+    var text = pre.textContent, last = 0, parts = [];
+    text.replace(syntax, function (match) {
+      var groups = arguments[arguments.length - 1], at = arguments[arguments.length - 3];
+      var span = document.createElement("span");
+      span.className = "hl-" + Object.keys(groups).find(function (k) { return groups[k]; });
+      span.textContent = match;
+      parts.push(text.slice(last, at), span);
+      last = at + match.length;
+    });
+    parts.push(text.slice(last));
+    pre.replaceChildren.apply(pre, parts);
+  }
+
   function updateCode(datasetKey, value) {
     var pre = document.getElementById("fm-" + datasetKey + "-code");
     if (!pre) return;
@@ -494,6 +518,7 @@ yarn add field-marks</pre>
       ? 'document.documentElement.dataset.' + datasetKey + ' = "' + value + '";'
       : 'document.documentElement.removeAttribute("data-' + datasetKey + '");';
     pre.textContent = line;
+    highlight(pre);
   }
   function wireLive(containerId, datasetKey, storageKey) {
     var container = document.getElementById(containerId);
@@ -550,6 +575,29 @@ yarn add field-marks</pre>
   document.getElementById("open-dialog").onclick = function () { dialog.showModal(); };
   document.getElementById("open-dialog-fab").onclick = function () { dialog.showModal(); };
   dialog.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { dialog.close(); }; });
+
+  // every snippet gets a copy button; it reads the <pre> at click time, so live snippets copy what they show
+  document.querySelectorAll("pre").forEach(function (pre) {
+    var box = document.createElement("div");
+    var button = document.createElement("button");
+    box.className = "code";
+    box.style.cssText = pre.style.cssText;
+    pre.removeAttribute("style");
+    pre.replaceWith(box);
+    button.type = "button";
+    button.className = "icon-btn";
+    button.setAttribute("aria-label", "Copy code");
+    button.innerHTML = '<i class="ph ph-copy"></i>';
+    button.onclick = function () {
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        button.firstChild.className = "ph ph-check";
+        clearTimeout(button._t);
+        button._t = setTimeout(function () { button.firstChild.className = "ph ph-copy"; }, 1500);
+      }, function () { getSelection().selectAllChildren(pre); }); // no clipboard access: select it instead
+    };
+    box.append(pre, button);
+    highlight(pre);
+  });
 
   var toast = document.getElementById("toast");
   document.getElementById("show-toast").onclick = function () {
