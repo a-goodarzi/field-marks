@@ -154,6 +154,29 @@ dialog::backdrop { background: oklch(14% 0.02 45 / 55%); backdrop-filter: blur(4
 .toast { position: fixed; z-index: 4; left: 50%; bottom: calc(6rem + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: var(--s2); width: max-content; max-width: calc(100% - 2rem); padding: var(--s3) var(--s5); border-radius: var(--r-full); background: var(--text); color: var(--bg); font-size: var(--fs-s); font-weight: 700; box-shadow: var(--shadow-raised), inset 0 3px 0 0 var(--volt); animation: toast-in var(--dur-2) var(--ease-snap); }
 @keyframes toast-in { from { translate: -50% 0.75rem; opacity: 0; } }
 
+/* ready-made animations: add one class. Entrances play once, the last four repeat */
+:where(i[class*="anim-"], span[class*="anim-"]) { display: inline-block; } /* transforms need a box; a component's own display still wins */
+.anim-fade { animation: fade var(--dur-3) var(--ease-out) both; }
+.anim-rise { animation: rise var(--dur-3) var(--ease-out) both; }
+.anim-drop { animation: drop var(--dur-3) var(--ease-out) both; }
+.anim-slide { animation: slide var(--dur-3) var(--ease-out) both; }
+html[dir="rtl"] .anim-slide { animation-name: slide-rtl; }
+.anim-pop { animation: pop var(--dur-3) var(--ease-snap) both; }
+.anim-shake { animation: shake var(--dur-3) var(--ease-linear) both; }
+.anim-pulse { animation: pulse 1.6s var(--ease-out) infinite; }
+.anim-bounce { animation: bounce 0.6s ease-in-out infinite alternate; }
+.anim-spin { animation: spin 0.8s var(--ease-linear) infinite; }
+.anim-shimmer { border-radius: var(--r-s); background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%) 0 0 / 200% 100%; animation: shimmer 1.4s var(--ease-linear) infinite; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes drop { from { transform: translateY(-1rem); opacity: 0; } }
+@keyframes slide { from { transform: translateX(-2rem); opacity: 0; } }
+@keyframes slide-rtl { from { transform: translateX(2rem); opacity: 0; } }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes shake { 20%, 60% { transform: translateX(-0.4rem); } 40%, 80% { transform: translateX(0.4rem); } }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@keyframes bounce { to { transform: translateY(-0.5rem); } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 .fold > .row { min-height: var(--tap); padding: var(--s3) 0; font-weight: 800; }
