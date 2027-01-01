@@ -124,7 +124,7 @@
   --ease-linear: linear;
   --dur-1: 120ms;  /* micro: hover, focus, icon-button background */
   --dur-2: 220ms;  /* standard: sheets, toasts, tab switches, meters */
-  --dur-3: 420ms;  /* notable: PR/record reveals, the tour spotlight */
+  --dur-3: 420ms;  /* notable: record reveals */
 
   --tap: 2.75rem; /* 44px minimum touch target, every interactive control */
 }
