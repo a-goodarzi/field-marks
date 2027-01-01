@@ -44,12 +44,12 @@ Since the package is published to npm, [jsDelivr](https://www.jsdelivr.com/) and
 [unpkg](https://unpkg.com/) mirror it automatically — link it straight from a plain HTML page:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/vendor/icons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/vendor/icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/tokens.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css">
 ```
 
-`@2` serves the newest 2.x release. In production, pin an exact version (`@2.0.0`) so nothing changes
+Every stylesheet also ships unminified: drop `.min` from the name to read it. `@2` serves the newest 2.x release. In production, pin an exact version (`@2.0.0`) so nothing changes
 under you.
 `vendor/` resolves the same way automatically (the files `url()`-reference it as a relative sibling
 path, and jsDelivr/unpkg preserve the package's folder structure), so the three links above are all
