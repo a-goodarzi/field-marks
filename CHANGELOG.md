@@ -7,6 +7,23 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.11.0](https://github.com/a-goodarzi/field-marks/compare/v2.10.0...v2.11.0) (2027-01-02)
+
+
+### Features
+
+* accordion ([#80](https://github.com/a-goodarzi/field-marks/issues/80)) ([76bd1d5](https://github.com/a-goodarzi/field-marks/commit/76bd1d5ce0adb3ffc826bdcb117bc0e4a8db818a99fef71b1fd3e7c8be34d4df))
+* autocomplete ([#83](https://github.com/a-goodarzi/field-marks/issues/83)) ([96562e3](https://github.com/a-goodarzi/field-marks/commit/96562e36f9e3e43bc6269f194e062083d83c85debed18f84492bb2a155e97889))
+* carousel ([#81](https://github.com/a-goodarzi/field-marks/issues/81)) ([34712f0](https://github.com/a-goodarzi/field-marks/commit/34712f05d0312a2de1a62c5b2603945732cc90fc8578df5a2e53d896c1ab00a1))
+* date and time fields ([#84](https://github.com/a-goodarzi/field-marks/issues/84)) ([cd19442](https://github.com/a-goodarzi/field-marks/commit/cd1944259166773d9550eafa6ba0766fef2863ac1b2645cd056c12f4131fff80))
+* drawer ([#82](https://github.com/a-goodarzi/field-marks/issues/82)) ([363bd59](https://github.com/a-goodarzi/field-marks/commit/363bd5976bcabc76b049c06b765275222e0377f762e82aedfb2ba0a1ab40be4f))
+
+
+### Bug Fixes
+
+* keep the corner radius on a focused field ([#85](https://github.com/a-goodarzi/field-marks/issues/85)) ([5885e35](https://github.com/a-goodarzi/field-marks/commit/5885e35e3f4a843a7d5d49bb14a054279b51be437e1404af27af2abf3de2e845))
+* show the goal, brand and over-limit meters on the site ([#79](https://github.com/a-goodarzi/field-marks/issues/79)) ([8a64f9c](https://github.com/a-goodarzi/field-marks/commit/8a64f9cf32aecb1560a51aea62f36aeda337125bda6fc1bd506198d3c6783115))
+
 ## [2.10.0](https://github.com/a-goodarzi/field-marks/compare/v2.9.1...v2.10.0) (2027-01-02)
 
 
