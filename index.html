@@ -46,7 +46,7 @@
   section { margin-top: var(--s6); }
   section > h2 { margin-bottom: var(--s3); }
   section > p:not(.section-label) + *, section > .code + *, section > div + p { margin-top: var(--s3); }
-  main a:not([class]) { color: var(--brand); }
+  main p a:not([class]) { color: var(--brand); }
   .row-wrap { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
   .swatch { display: grid; gap: var(--s1); }
   .swatch i { display: block; width: 4rem; height: 4rem; border-radius: var(--r-s); border: 1px solid var(--line); }
@@ -590,6 +590,20 @@
       </div>
       <p class="muted">The previews are narrow, so the default shows the bottom bar.</p>
       <pre>&lt;html data-nav="left"&gt;</pre>
+    </section>
+
+    <section>
+      <h2>Pagination</h2>
+      <p class="lead">Links or buttons. The current page has <code>aria-current</code>.</p>
+<script type="text/html" data-example="pagination">
+<nav class="pagination" aria-label="Pages">
+  <a aria-disabled="true" aria-label="Previous"><i class="ph ph-caret-left"></i></a>
+  <a href="#" aria-current="page">1</a>
+  <a href="#">2</a>
+  <a href="#">3</a>
+  <a href="#" aria-label="Next"><i class="ph ph-caret-right"></i></a>
+</nav>
+</script>
     </section>
 
     <section>

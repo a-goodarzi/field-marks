@@ -478,6 +478,19 @@ adding a slider from code, call `fieldMarks.fill(slider)`. Without the script th
 
 **`label`** — `--text-2`, `--fs-s`, weight 700. **`form` / `.pair`** — unchanged grid layout.
 
+**`.pagination`** — a `nav` of links or buttons, each at least 44px and `--r-full`. The current page
+(`aria-current="page"`) is `--brand` on `--brand-soft`. For an unavailable arrow use `aria-disabled="true"`
+on a link with no `href`, or `disabled` on a button.
+
+```html
+<nav class="pagination" aria-label="Pages">
+  <a aria-disabled="true" aria-label="Previous"><i class="ph ph-caret-left"></i></a>
+  <a href="?page=1" aria-current="page">1</a>
+  <a href="?page=2">2</a>
+  <a href="?page=2" aria-label="Next"><i class="ph ph-caret-right"></i></a>
+</nav>
+```
+
 **`.segmented`** — pill track (`--surface-2`), buttons transition background/colour/shadow over
 `--dur-1`. Selected (`[aria-pressed=true]`): `--brand-soft` background, `--brand` text, `--shadow`.
 
