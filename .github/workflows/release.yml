@@ -71,7 +71,7 @@ jobs:
     needs: [release-please, publish]
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     permissions: {}
     env:
       VERSION: ${{ needs.release-please.outputs.version }}
@@ -84,15 +84,24 @@ jobs:
             sleep 15
           done
           echo "::error::npm still does not serve $VERSION"; exit 1
+      # one purge is not always enough, so files that are still old get another round
       - name: Purge the CDN cache
         run: |
           range="field-marks@${VERSION%%.*}"
-          files="tokens.css style.css field-marks.js vendor/icons.css vendor/fonts.generated.css"
-          for file in $files; do
-            for path in "$file" "${file%.*}.min.${file##*.}"; do
-              curl -fsS --retry 3 -o /dev/null "https://purge.jsdelivr.net/npm/$range/$path"
-              served=$(curl -fsS --retry 3 -o /dev/null -w '%header{x-jsd-version}' "https://cdn.jsdelivr.net/npm/$range/$path")
-              echo "$path $served"
-              if [ "$served" != "$VERSION" ]; then echo "::warning::$range/$path still serves $served"; fi
-            done
+          left=""
+          for file in tokens.css style.css field-marks.js vendor/icons.css vendor/fonts.generated.css; do
+            left="$left $file ${file%.*}.min.${file##*.}"
           done
+          for try in $(seq 1 10); do
+            old=""
+            for path in $left; do
+              curl -fsS --retry 3 -o /dev/null "https://purge.jsdelivr.net/npm/$range/$path" || true
+              served=$(curl -fsS --retry 3 -o /dev/null -w '%header{x-jsd-version}' "https://cdn.jsdelivr.net/npm/$range/$path" || true)
+              echo "round $try: $path $served"
+              if [ "$served" != "$VERSION" ]; then old="$old $path"; fi
+            done
+            left="$old"
+            if [ -z "$left" ]; then echo "$range serves $VERSION"; exit 0; fi
+            if [ "$try" -lt 10 ]; then sleep 60; fi
+          done
+          for path in $left; do echo "::warning::$range/$path is still not $VERSION"; done
