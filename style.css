@@ -32,7 +32,7 @@ ul { list-style: none; }
 h1 { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
 h2 { font-family: var(--font-display); font-size: var(--fs-m); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
 h3 { margin-top: var(--s4); font-size: var(--fs-m); font-weight: 800; }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .muted { color: var(--text-2); font-size: var(--fs-s); }
 .num { font-variant-numeric: tabular-nums; }
 /* .off and .bare are old: use the hidden attribute; they go in 3.0 */
