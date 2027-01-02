@@ -7,6 +7,13 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.7.0](https://github.com/a-goodarzi/field-marks/compare/v2.6.0...v2.7.0) (2027-01-02)
+
+
+### Features
+
+* style checkbox, radio, switch, slider and file inputs ([#57](https://github.com/a-goodarzi/field-marks/issues/57)) ([77f381b](https://github.com/a-goodarzi/field-marks/commit/77f381b36b285c21bcb9318c4793ac332178092bb8d51717fbb653cbd5196526))
+
 ## [2.6.0](https://github.com/a-goodarzi/field-marks/compare/v2.5.0...v2.6.0) (2027-01-01)
 
 
