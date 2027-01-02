@@ -343,6 +343,30 @@ input[list]::-webkit-calendar-picker-indicator { display: none !important; }
 .menu > .danger { color: var(--danger); }
 .menu > hr { width: 100%; margin: var(--s1) 0; border: 0; border-top: 1px solid var(--line); }
 
+/* search: a pill field with a magnifier, and a clear button that shows once something is typed */
+.search { position: relative; display: flex; align-items: center; }
+.search > i { position: absolute; inset-inline-start: var(--s4); color: var(--text-2); font-size: 1.25rem; pointer-events: none; }
+.search input { padding-inline: 3rem; border-radius: var(--r-full); }
+.search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { appearance: none; }
+.search > [data-clear] { position: absolute; inset-inline-end: 0.125rem; }
+.search input:placeholder-shown ~ [data-clear] { display: none; }
+
+/* number stepper: minus, the number, plus, on one track that rounds like the segmented control */
+.stepper { display: inline-flex; align-items: center; justify-self: start; gap: var(--s1); padding: var(--s1); border-radius: min(var(--r-full) + var(--s1), var(--r-full) * 2); background: var(--surface-2); }
+.stepper button { display: grid; place-items: center; width: var(--tap); height: var(--tap); flex: none; border: 0; border-radius: var(--r-full); background: var(--surface); color: var(--text); font-size: 1.1rem; cursor: pointer; transition: transform var(--dur-1) var(--ease-snap); }
+.stepper button:active { transform: scale(0.9); }
+.stepper button:is(:disabled, [aria-disabled="true"]) { opacity: 0.35; cursor: default; transform: none; }
+.stepper input { width: 4.5rem; min-height: var(--tap); padding: 0; border: 0; border-radius: var(--r-full); background: none; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.stepper input:focus-visible { outline: 2px solid var(--brand); }
+
+/* avatar group: overlapping circles, each ringed in the colour behind it */
+.avatar-group { display: flex; align-items: center; isolation: isolate; }
+.avatar-group > .avatar { box-shadow: 0 0 0 2px var(--ring, var(--bg)); }
+.avatar-group > .avatar + .avatar { margin-inline-start: calc(var(--s3) * -1); }
+.avatar-group > .avatar.more { background: var(--surface-2); color: var(--text); font-size: var(--fs-s); }
+.card .avatar-group { --ring: var(--surface); }
+
 /* ---- 14. Dialog: bottom sheet, centred on wide screens ---- */
 dialog { width: min(30rem, 100%); max-width: 100%; max-height: 92dvh; margin: auto auto 0; padding: var(--s5) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom)); border: 0; border-radius: var(--r-l) var(--r-l) 0 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-raised); }
 :where(dialog[open]) { animation: up calc(var(--anim-duration, var(--dur-2)) * var(--anim-scale, 1)) var(--anim-ease, var(--ease-snap)) var(--anim-delay, 0s) both; } /* zero weight: an .anim-* class replaces it */

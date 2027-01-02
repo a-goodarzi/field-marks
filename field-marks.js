@@ -5,6 +5,8 @@
    .btn.toggle           flips aria-pressed
    .segmented            keeps one button pressed; data-choose gives any other group the same behaviour
    .menu[popover]        is placed next to the button that opened it, and closes when an item is picked
+   data-clear            empties the field in the same .search
+   data-step="1"         raises (or with -1 lowers) the number in the same .stepper
    input[type=range]     gets --fill, so the part before the thumb is coloured
 
    Toggles and choices fire a bubbling "change" event, so the page can react.
@@ -51,15 +53,49 @@
   }
   function fillAll(root) { root.querySelectorAll('input[type="range"]').forEach(fill); }
 
+  // a stepper button that cannot go further says so. aria-disabled, not disabled: focus stays on it
+  function limits(input) {
+    var box = input.closest(".stepper");
+    if (!box) return;
+    box.querySelectorAll("[data-step]").forEach(function (button) {
+      var end = Number(button.dataset.step) < 0 ? input.min : input.max;
+      var reached = end !== "" && input.value !== "" && (Number(button.dataset.step) < 0 ? Number(input.value) <= Number(end) : Number(input.value) >= Number(end));
+      button.setAttribute("aria-disabled", reached);
+    });
+  }
+  function changed(input) {
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  function step(button) {
+    var input = button.closest(".stepper") && button.closest(".stepper").querySelector("input");
+    if (!input || input.disabled || input.readOnly) return;
+    var by = Number(button.dataset.step), before = input.value;
+    if (by > 0) input.stepUp(by); else input.stepDown(-by);
+    if (input.value !== before) changed(input);
+  }
+  function clear(button) {
+    var input = button.closest(".search") && button.closest(".search").querySelector("input");
+    if (!input) return;
+    input.value = "";
+    changed(input);
+    input.focus();
+  }
+
   document.addEventListener("input", function (event) {
     if (event.target.type === "range") fill(event.target);
+    if (event.target.type === "number") limits(event.target);
   });
   // the values change after a reset event, not during it
   document.addEventListener("reset", function (event) {
-    setTimeout(function () { fillAll(event.target); });
+    setTimeout(function () { ready(event.target); });
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { fillAll(document); });
-  else fillAll(document);
+  function ready(root) {
+    fillAll(root);
+    root.querySelectorAll(".stepper input").forEach(limits);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { ready(document); });
+  else ready(document);
 
   // a .menu sits under the button that opened it, or above when there is no room below
   var openers = new WeakMap(), openMenus = new Set();
@@ -96,6 +132,8 @@
     if (button.matches(".segmented button, [data-choose] button, .btn.toggle")) press(button);
     if (button.hasAttribute("data-close")) close(button.closest("dialog, .toast, .banner"));
     if (button.dataset.open) open(button.dataset.open);
+    if (button.dataset.step) step(button);
+    if (button.hasAttribute("data-clear")) clear(button);
   });
 
   window.fieldMarks = { open: open, close: close, fill: fill };
