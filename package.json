@@ -1,6 +1,6 @@
 {
   "name": "field-marks",
-  "version": "2.9.1",
+  "version": "2.10.0",
   "description": "A design system built so any agent or developer can build matching UI without guessing values: every colour, size, radius and motion value is a named token, not a one-off pick. Warm neutral palette, one type scale, pills for anything tappable, rounded tiles for anything read as a surface.",
   "license": "MIT",
   "files": [

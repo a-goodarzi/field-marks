@@ -7,6 +7,19 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.10.0](https://github.com/a-goodarzi/field-marks/compare/v2.9.1...v2.10.0) (2027-01-02)
+
+
+### Features
+
+* add search field, number stepper, avatar group, a component search on the site and browser tests ([#75](https://github.com/a-goodarzi/field-marks/issues/75)) ([6c8799d](https://github.com/a-goodarzi/field-marks/commit/6c8799de75679073f3c4d03e0ad7a71c0052058b3b7720e2c50c24996e426364))
+
+
+### Bug Fixes
+
+* code under each preview matches what it shows ([#77](https://github.com/a-goodarzi/field-marks/issues/77)) ([73089d5](https://github.com/a-goodarzi/field-marks/commit/73089d519ead806a07fb42ed7888c0c7cacb5d06d61709ffac5d282d048eb9e1))
+* demos for every component, and plain button rows in folds ([#73](https://github.com/a-goodarzi/field-marks/issues/73)) ([895f63f](https://github.com/a-goodarzi/field-marks/commit/895f63f310471eb81f9d34f39adcbea265468ffd7619b092608806b915d67892))
+
 ## [2.9.1](https://github.com/a-goodarzi/field-marks/compare/v2.9.0...v2.9.1) (2027-01-02)
 
 
