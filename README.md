@@ -75,7 +75,7 @@ yarn add field-marks
 
 | | |
 |---|---|
-| **Components** | buttons, chips, tags, cards, hero, stats, rows, inputs, checkbox, radio, switch, slider, file, segmented control, dialog and bottom sheet, toast, banner, FAB, tab bar and sidebar, meter, scale |
+| **Components** | buttons, chips, tags, cards, hero, stats, rows, inputs, checkbox, radio, switch, slider, file, segmented control, dialog and bottom sheet, toast, banner, FAB, tab bar and sidebar, meter, scale, table, skeleton, progress bar, breadcrumbs, pagination, dropdown menu, tooltip |
 | **Animations** | `.anim-` fade, rise, drop, slide, slide-end, zoom, flip, blur, pop, shake, swing, wiggle, pulse, bounce, float, beat, blink, spin, shimmer, with speed, delay, repeat, easing and stagger controls |
 | **Themes** | light, dark and 12 accents |
 | **Type** | Figtree and Bricolage Grotesque, Vazirmatn and Estedad for Farsi |
