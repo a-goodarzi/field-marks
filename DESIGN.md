@@ -574,6 +574,17 @@ default, `.short` for a last line, `.block` for a card or picture, `.circle` for
 </div>
 ```
 
+**`dialog.drawer`** — a dialog from the side: full height, `--r-l` on its inner corners, for filters or a
+secondary menu. It comes from the end side, `.start` from the other, and both mirror in RTL. It opens,
+closes and animates like any dialog.
+
+```html
+<button type="button" class="btn" data-open="filters">Filters</button>
+<dialog class="drawer" id="filters" aria-label="Filters">
+  <button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button>
+</dialog>
+```
+
 **`.spinner`** — a plain rotating ring (`border-top-color: var(--brand)`, `--ease-linear`). Show it
 only while real work is running.
 

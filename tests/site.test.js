@@ -129,6 +129,20 @@ for (const width of [360, 1280]) {
       assert.ok(await $("#update").isVisible());
     });
 
+    test("drawers open at their side and close", async () => {
+      for (const [id, atStart] of [["filters", false], ["filters-start", true]]) {
+        await $("[data-open=" + id + "]").click();
+        const drawer = $("#" + id);
+        await page.waitForFunction(([id, atStart, width]) => {
+          const box = document.getElementById(id).getBoundingClientRect();
+          return Math.abs(atStart ? box.left : box.right - width) < 2;
+        }, [id, atStart, await page.evaluate(() => document.documentElement.clientWidth)]);
+        assert.ok(await drawer.isVisible());
+        await drawer.locator("[data-close]").click();
+        assert.ok(await drawer.isHidden());
+      }
+    });
+
     test("segmented control and panels", async () => {
       await $("[data-panel=panel-week]").click();
       assert.ok(await $("#panel-week").isVisible());
