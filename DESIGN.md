@@ -499,6 +499,14 @@ adding a slider from code, call `fieldMarks.fill(slider)`. Without the script th
 <label>Photo<input type="file" accept="image/*"></label>
 ```
 
+**Date and time** — native `type="date"`, `"time"` and `"datetime-local"` inputs, styled as fields. The
+calendar or clock that opens belongs to the browser; don't rebuild it.
+
+```html
+<label>Day<input type="date"></label>
+<label>Start<input type="time"></label>
+```
+
 **`.search`** — a pill field with a magnifier. Keep a `placeholder`: the clear button (`data-clear`) shows
 only when something is typed. `field-marks.js` empties the field, fires `input` and `change`, and keeps
 the focus there.

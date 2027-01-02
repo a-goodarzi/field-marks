@@ -301,6 +301,10 @@ input, select { width: 100%; min-width: 0; min-height: 3rem; padding: 0 var(--s4
 input:focus, select:focus { border-color: var(--brand); outline: none; }
 input:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
+/* date and time: the browser's own picker, on the same field. iOS would centre the value */
+input:is([type="date"], [type="time"], [type="datetime-local"]) { display: block; accent-color: var(--brand); text-align: start; }
+input::-webkit-date-and-time-value { text-align: start; }
+input:is([type="date"], [type="time"], [type="datetime-local"])::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; }
 input.big { min-height: 4.5rem; text-align: center; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 800; }
 
 /* checkbox, radio and switch: the native input, redrawn. A checkbox stays a rounded square and a radio
