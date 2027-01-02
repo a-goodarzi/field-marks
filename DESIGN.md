@@ -449,6 +449,33 @@ Error: `[aria-invalid="true"]` sets the border to `--danger` (ready for forms to
 adjacent `.error` paragraph still carries the message, unchanged). `input.big` (one number that matters):
 `--font-display` at `--fs-xl`.
 
+**Checkbox, radio, switch** — the native inputs, redrawn; no class needed. 1.25rem, 2px `--text-2` border.
+Checked: `--brand` fill (checkbox) or dot (radio), the mark in `--bg`. A checkbox has `--r-2` corners and
+a radio is always a circle, whatever the radius setting, so the two are never confused.
+`role="switch"` on a checkbox makes it a switch: a `--r-full` track that follows the radius setting.
+Wrap one in `label.check` to put its text beside it; the row is a 44px target. With the text in a `span`
+before the input, the control sits at the far end:
+
+```html
+<label class="check"><input type="checkbox">Remember me</label>
+<label class="check"><input type="radio" name="plan">Monthly</label>
+<label class="check"><span>Notifications</span><input type="checkbox" role="switch"></label>
+```
+
+**Slider (`input[type=range]`)** — `--r-full` track and thumb, `--brand` before the thumb. Firefox colours
+that part itself. Elsewhere `field-marks.js` sets `--fill` as the person drags; after setting a value or
+adding a slider from code, call `fieldMarks.fill(slider)`. Without the script there is no coloured part.
+
+```html
+<label>Volume<input type="range" min="0" max="100" value="40"></label>
+```
+
+**File (`input[type=file]`)** — a normal field whose button is a pill in `--brand-soft`.
+
+```html
+<label>Photo<input type="file" accept="image/*"></label>
+```
+
 **`label`** — `--text-2`, `--fs-s`, weight 700. **`form` / `.pair`** — unchanged grid layout.
 
 **`.segmented`** — pill track (`--surface-2`), buttons transition background/colour/shadow over
@@ -553,6 +580,7 @@ The old names still work and will be removed in 3.0.
 | `data-duration="4000"` on a `.toast` | how long it stays, 2000 ms by default |
 | `.btn.toggle` | flips `aria-pressed` |
 | `.segmented`, or `data-choose` on any group | keeps one button pressed |
+| `input[type=range]` | colours the part before the thumb (`--fill`) |
 
 ```html
 <button type="button" class="btn primary" data-open="entry">Add</button>
