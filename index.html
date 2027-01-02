@@ -34,6 +34,7 @@
   .hl-key { color: color-mix(in oklab, var(--blue) 80%, var(--text)); }
   .hl-num { color: color-mix(in oklab, var(--amber) 80%, var(--text)); }
   .demo { margin-top: var(--s3); }
+  .demo > ul.card { list-style: none; }
   .demo form, .demo .segmented, .demo > label { max-width: 24rem; }
   .demo.framed { position: relative; height: 10rem; transform: translateZ(0); } /* keeps a fixed element inside */
   .anim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--s3); }
@@ -79,8 +80,8 @@
   main > .code + .muted { margin-top: var(--s2); }
   .lead { color: var(--text-2); }
   .type-row > span { color: var(--text-2); }
-  main .section-label:not(:first-child) { margin: var(--s5) 0 var(--s2); }
-  main .section-label { margin: 0 0 var(--s2); }
+  main > .section-label:not(:first-child), section > .section-label:not(:first-child) { margin: var(--s5) 0 var(--s2); }
+  main > .section-label, section > .section-label { margin: 0 0 var(--s2); }
   [data-setting="theme"] { max-width: 20rem; }
   [data-setting="radius"] { max-width: 28rem; }
   #version { --tone: var(--text-2); vertical-align: middle; }
@@ -261,6 +262,11 @@
   <button type="button" class="btn plain">Plain</button>
 </div>
 </script>
+      <h3>Wide button</h3>
+      <p class="muted"><code>.wide</code> takes the full width, for the one action of a card.</p>
+<script type="text/html" data-example="wide">
+<button type="button" class="btn primary wide">Log this meal</button>
+</script>
       <h3>Icon buttons</h3>
 <script type="text/html" data-example="icon-buttons">
 <div class="chips">
@@ -308,6 +314,31 @@
   <span class="tag" style="--tone: var(--brand)">Current</span>
   <span class="tag done">Done</span>
 </div>
+</script>
+    </section>
+
+    <section>
+      <h2>Avatar &amp; thumbnail</h2>
+      <p class="lead">An avatar is always a circle. A thumbnail follows the radius setting.</p>
+      <h3>Avatar</h3>
+<script type="text/html" data-example="avatar">
+<div class="chips">
+  <span class="avatar">AK</span>
+  <span class="avatar avatar-lg">AK</span>
+</div>
+</script>
+      <h3>Thumbnail</h3>
+<script type="text/html" data-example="thumb">
+<img class="thumb" alt="A hill"
+  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath fill='%237c93ab' d='M0 0h4v4H0z'/%3E%3Cpath fill='%23c9d6c1' d='M0 4l2-2 2 2z'/%3E%3C/svg%3E">
+</script>
+    </section>
+
+    <section>
+      <h2>Spinner</h2>
+      <p class="lead">Show it only while real work is running.</p>
+<script type="text/html" data-example="spinner">
+<div class="spinner" role="status" aria-label="Loading"></div>
 </script>
     </section>
 
@@ -383,12 +414,53 @@
     </section>
 
     <section>
+      <h2>Panels</h2>
+      <p class="lead">One <code>.panel</code> shows at a time, picked by a segmented control. <code>.view</code> is the same fade-in for a whole screen.</p>
+<script type="text/html" data-example="panels">
+<div class="view">
+  <div class="segmented" id="period-tabs">
+    <button type="button" aria-pressed="true"
+      data-panel="panel-day">Day</button>
+    <button type="button" aria-pressed="false"
+      data-panel="panel-week">Week</button>
+  </div>
+  <div class="panel" id="panel-day">
+    <div class="card">Today: 12</div>
+  </div>
+  <div class="panel" id="panel-week" hidden>
+    <div class="card">This week: 84</div>
+  </div>
+</div>
+</script>
+      <p class="muted">The script:</p>
+<script type="text/html" data-example="panels-script" data-code-only data-run>
+document.getElementById("period-tabs")
+  .addEventListener("change", function (event) {
+    var picked = event.target.dataset.panel;
+    ["panel-day", "panel-week"].forEach(function (id) {
+      document.getElementById(id).hidden = id !== picked;
+    });
+  });
+</script>
+    </section>
+
+    <section>
       <h2>Cards, hero &amp; stats</h2>
       <h3>Hero</h3>
 <script type="text/html" data-example="hero">
 <div class="hero">
   <small>Current total</small>
   <div class="value num">148</div>
+</div>
+</script>
+      <h3>Pill on a hero</h3>
+<script type="text/html" data-example="pill">
+<div class="hero">
+  <small>Current total</small>
+  <div class="value num">148</div>
+  <span class="pill">
+    <i class="ph ph-trend-up"></i>4 this week
+  </span>
 </div>
 </script>
       <h3>Card with stats</h3>
@@ -456,6 +528,82 @@
     </section>
 
     <section>
+      <h2>Facts &amp; records</h2>
+      <p class="lead"><code>.facts</code> are small tags under a name. <code>.record</code> is the value at the end of a row.</p>
+<script type="text/html" data-example="facts">
+<a class="row" href="#">
+  <span class="grow">
+    <strong>Morning walk</strong>
+    <span class="facts">
+      <span>5 km</span>
+      <span class="warning">Low battery</span>
+      <span class="danger">Not saved</span>
+    </span>
+  </span>
+  <span class="record num">52 min</span>
+</a>
+</script>
+    </section>
+
+    <section>
+      <h2>Stat rows</h2>
+      <p class="lead">One line per thing, and the whole line is a button.</p>
+<script type="text/html" data-example="stat-rows">
+<ul class="card">
+  <li>
+    <button type="button" class="stat-row">
+      <span>Steps<span class="muted">Daily average</span></span>
+      <span class="record num">8,400</span>
+    </button>
+  </li>
+  <li>
+    <button type="button" class="stat-row">
+      <span>Sleep<span class="muted">Daily average</span></span>
+      <span class="record num">7 h</span>
+    </button>
+  </li>
+</ul>
+</script>
+    </section>
+
+    <section>
+      <h2>Fold</h2>
+      <p class="lead">More to see is a row with a caret that opens a sheet.</p>
+<script type="text/html" data-example="fold">
+<div class="card">
+  <div class="fold">
+    <button type="button" class="row" data-open="notes">
+      <strong class="grow">Notes</strong>
+      <i class="ph ph-caret-right"></i>
+    </button>
+    <dialog id="notes" aria-label="Notes">
+      <div class="sheet-head">
+        <h2>Notes</h2>
+        <button type="button" class="icon-btn" data-close
+          aria-label="Close"><i class="ph ph-x"></i></button>
+      </div>
+      <p>Nothing yet.</p>
+    </dialog>
+  </div>
+  <div class="fold">
+    <button type="button" class="row" data-open="history">
+      <strong class="grow">History</strong>
+      <i class="ph ph-caret-right"></i>
+    </button>
+    <dialog id="history" aria-label="History">
+      <div class="sheet-head">
+        <h2>History</h2>
+        <button type="button" class="icon-btn" data-close
+          aria-label="Close"><i class="ph ph-x"></i></button>
+      </div>
+      <p>Saved today.</p>
+    </dialog>
+  </div>
+</div>
+</script>
+    </section>
+
+    <section>
       <h2>Tiles</h2>
       <p class="muted">One number each. <code>.warning</code> is close to a limit, <code>.danger</code> is past it.</p>
 <script type="text/html" data-example="tiles">
@@ -495,6 +643,10 @@
   <span></span>
   <b style="left: 45%"></b>
 </div>
+<div class="scale-labels">
+  <span>Low</span><span>Normal</span>
+  <span>High</span><span>Very high</span>
+</div>
 </script>
     </section>
 
@@ -532,6 +684,51 @@
 </form>
 </script>
       <p class="muted"><code>.pair</code> puts two related fields side by side. Keep full-width fields outside it.</p>
+    </section>
+
+    <section>
+      <h2>Section label</h2>
+      <p class="lead">A small heading between cards.</p>
+<script type="text/html" data-example="section-label">
+<h3 class="section-label">Today</h3>
+<div class="card">Nothing planned.</div>
+</script>
+    </section>
+
+    <section>
+      <h2>Steps &amp; advice</h2>
+      <p class="lead">Numbered steps, and a short note that needs attention.</p>
+      <h3>Steps</h3>
+<script type="text/html" data-example="steps">
+<ol class="steps">
+  <li>Fill the bottle.</li>
+  <li>Put your shoes on.</li>
+</ol>
+</script>
+      <h3>Advice</h3>
+<script type="text/html" data-example="advice">
+<p class="advice">Drink water before you start.</p>
+</script>
+    </section>
+
+    <section>
+      <h2>Rendered text</h2>
+      <p class="lead">Put HTML made from Markdown inside <code>.md</code>.</p>
+<script type="text/html" data-example="markdown">
+<div class="card md">
+  <h3>Before you start</h3>
+  <p>Check <strong>two things</strong> first.</p>
+  <ul>
+    <li>Your water</li>
+    <li>Your <code>keys</code></li>
+  </ul>
+  <ol>
+    <li>Warm up.</li>
+    <li>Walk.</li>
+  </ol>
+  <blockquote>Stop if it hurts.</blockquote>
+</div>
+</script>
     </section>
 
     <section>
@@ -587,6 +784,43 @@
     </section>
 
     <section>
+      <h2>Select</h2>
+      <p class="lead">A value with a caret. Your own script offers the choices and writes the pick back.</p>
+<script type="text/html" data-example="select">
+<span class="select">
+  <button type="button" class="select-value"
+    data-open="period">
+    <span>Weekly</span>
+    <i class="ph ph-caret-down"></i>
+  </button>
+  <select aria-hidden="true" tabindex="-1">
+    <option>Weekly</option>
+    <option>Monthly</option>
+  </select>
+</span>
+<dialog id="period" aria-label="How often">
+  <div class="stack">
+    <button type="button" class="btn"
+      data-close value="Weekly">Weekly</button>
+    <button type="button" class="btn"
+      data-close value="Monthly">Monthly</button>
+  </div>
+</dialog>
+</script>
+      <p class="muted">The script:</p>
+<script type="text/html" data-example="select-script" data-code-only data-run>
+document.getElementById("period")
+  .addEventListener("click", function (event) {
+    var choice = event.target.closest("button[value]");
+    if (!choice) return;
+    var box = document.querySelector(".select");
+    box.querySelector("span").textContent = choice.value;
+    box.querySelector("select").value = choice.value;
+  });
+</script>
+    </section>
+
+    <section>
       <h2>Animation</h2>
       <p class="lead">Add one class. Press a name to play it again and see its code. The timing buttons change all of them.</p>
       <div class="stack">
@@ -629,6 +863,20 @@
     </section>
 
     <section>
+      <h2>App bar</h2>
+      <p class="lead">The top of a screen: a title, a line under it, and one thing on the side.</p>
+<script type="text/html" data-example="appbar">
+<header class="appbar">
+  <div>
+    <h1>Good morning</h1>
+    <p>Friday</p>
+  </div>
+  <span class="avatar">AK</span>
+</header>
+</script>
+    </section>
+
+    <section>
       <h2>Menu placement</h2>
       <p class="lead">The menu is a bottom bar on narrow screens and a sidebar from <code>60rem</code>.
         To force a placement, add one of these to <code>&lt;html&gt;</code>:</p>
@@ -639,6 +887,8 @@
   <a href="#" aria-current="true"><i class="ph ph-house"></i>Home</a>
   <a href="#"><i class="ph ph-star"></i>Saved</a>
   <a href="#"><i class="ph ph-chart-line-up"></i>Progress</a>
+  <a href="#" class="wide-only"><i class="ph ph-gear"></i>Settings</a>
+  <a href="#"><span class="avatar avatar-tab">AK</span>You</a>
 </nav>
 </script>
       <div class="grid-demo">
@@ -798,6 +1048,9 @@
   window.addEventListener("click", function (event) {
     if (event.target.closest('.demo a[href="#"]')) event.preventDefault();
   });
+
+  // a script shown as an example also runs here, so the preview does what the code says
+  document.querySelectorAll("[data-run]").forEach(function (source) { new Function(source.textContent)(); });
 
   // Each preview is a full, independent document, the rules it demonstrates (data-nav, data-float,
   // dir, data-accent, data-radius) are keyed to <html> itself, so a scoped wrapper div can't trigger

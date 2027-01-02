@@ -447,6 +447,9 @@ hover, and screen readers don't rely on it, so an icon button still needs its `a
 
 **`.stat`** — tile inside a card; `strong` uses `--font-display` at `--fs-l`.
 
+**`.avatar`** — a `--tap` circle with white initials on `--gradient-strong`. **`.thumb`** — a `--tap`
+picture, `--r-s`, cropped to fill.
+
 **`.avatar-lg`** — a larger `.avatar` (still a gradient-filled circle with white text) for the one
 place an avatar is the subject of the view.
 
@@ -574,6 +577,28 @@ them; `.card.row` is a single row as its own card.
 </a>
 ```
 
+**`.fold`** — more to see: a `button.row` with a caret, and the `dialog` it opens, in one `div.fold`.
+Folds that follow each other share a card and get a line between them.
+
+```html
+<div class="card">
+  <div class="fold">
+    <button type="button" class="row" data-open="notes"><strong class="grow">Notes</strong><i class="ph ph-caret-right"></i></button>
+    <dialog id="notes" aria-label="Notes">…</dialog>
+  </div>
+</div>
+```
+
+**`.stat-row`** — a whole line as a button: a name over a `.muted` line, the value at the end. In a list,
+rows get a `--line` between them. **`.record`** — that value, in `--font-display`.
+
+**`.steps`** — a numbered `ol` for instructions. **`.advice`** — a short note on an `--amber` tint; empty,
+it shows nothing. **`.pill`** — a small capsule on a darkened scrim, for a `.hero`. **`.scale-labels`** —
+four words under a `.scale`, in the same column widths. **`.wide`** — a full-width button under a card's
+content.
+
+**`.appbar`** — the top of a screen: a `div` with an `h1` and an optional `p`, then one control or avatar.
+
 **`.tile`** — `--surface-2`, `--r-s`, name in `--fs-xs` 800 muted, value in `--font-display` at `--fs-l`.
 Put tiles in a `.tiles` list, two across, or three with `.three`. `.warning` means close to a limit,
 `.danger` past it:
@@ -618,6 +643,9 @@ itself needs to change to support them:
   screen readers only (`font-size: 0`) — "classic bar or floating capsule" is the only choice offered
   as a "look," never combined with a side placement (`data-nav="left"|"right"`).
 - Both attributes compose with `.fab`'s position so it never overlaps a non-bottom nav.
+
+In the menu, `.wide-only` marks a link that only the sidebar shows, and `.avatar.avatar-tab` puts the
+person's avatar where an icon would be.
 
 **`.meter`** — `--r-full` track (`--surface-2`), fill transitions `width` over `--dur-2` with
 `--ease-linear` (continuous, measured — not a snap). `.danger` on the fill: `--danger`. Tones: `.goal` (`--violet`)
