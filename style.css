@@ -102,6 +102,15 @@ html[data-float][data-nav="top"] .tabs { inset: calc(var(--s2) + env(safe-area-i
 .tabs a[aria-current] .avatar-tab { box-shadow: 0 0 0 2px var(--text); }
 @media (min-width: 60rem) { .tabs .avatar-tab { margin-inline: 0.4rem; } }
 
+/* breadcrumbs: where this page sits. The chevron points to the next level, mirrored in RTL */
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); font-weight: 700; }
+.breadcrumbs li { display: flex; align-items: center; min-height: var(--tap); }
+.breadcrumbs li + li::before { content: ""; width: 0.4rem; height: 0.4rem; margin-inline: var(--s2) var(--s3); border: solid var(--text-2); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+html[dir="rtl"] .breadcrumbs li + li::before { border-width: 2px 0 0 2px; transform: rotate(-45deg); }
+.breadcrumbs a { display: flex; align-items: center; min-height: var(--tap); color: var(--text-2); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--brand); }
+.breadcrumbs [aria-current] { color: var(--text); }
+
 /* ---- 4. Floating action button ---- */
 .fab { position: fixed; z-index: 3; inset-inline-end: max(var(--s4), calc(50% - 22rem + var(--s4))); bottom: calc(5.5rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 0; border-radius: var(--r-m); background: var(--gradient); color: #fff; font-size: 1.6rem; cursor: pointer; box-shadow: var(--shadow-brand); transition: transform var(--dur-1) var(--ease-snap), box-shadow var(--dur-1) var(--ease-out); }
 .fab:active { transform: scale(0.9); }

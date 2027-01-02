@@ -46,7 +46,7 @@
   section { margin-top: var(--s6); }
   section > h2 { margin-bottom: var(--s3); }
   section > p:not(.section-label) + *, section > .code + *, section > div + p { margin-top: var(--s3); }
-  main a:not([class]) { color: var(--brand); }
+  main p a:not([class]) { color: var(--brand); }
   .row-wrap { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
   .swatch { display: grid; gap: var(--s1); }
   .swatch i { display: block; width: 4rem; height: 4rem; border-radius: var(--r-s); border: 1px solid var(--line); }
@@ -514,6 +514,20 @@
 </div>
 </script>
       <button type="button" class="btn" id="replay">Play again</button>
+    </section>
+
+    <section>
+      <h2>Breadcrumbs</h2>
+      <p class="lead">Where this page sits. The last item has <code>aria-current</code>.</p>
+<script type="text/html" data-example="breadcrumbs">
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Library</a></li>
+    <li aria-current="page">Photos</li>
+  </ol>
+</nav>
+</script>
     </section>
 
     <section>
