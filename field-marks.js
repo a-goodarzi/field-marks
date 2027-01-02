@@ -4,6 +4,7 @@
    data-close            on a button: closes the dialog, toast or banner around it
    .btn.toggle           flips aria-pressed
    .segmented            keeps one button pressed; data-choose gives any other group the same behaviour
+   .menu[popover]        is placed next to the button that opened it, and closes when an item is picked
    input[type=range]     gets --fill, so the part before the thumb is coloured
 
    Toggles and choices fire a bubbling "change" event, so the page can react.
@@ -60,9 +61,38 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { fillAll(document); });
   else fillAll(document);
 
+  // a .menu sits under the button that opened it, or above when there is no room below
+  var openers = new WeakMap(), openMenus = new Set();
+  function place(menu) {
+    var opener = openers.get(menu) || document.querySelector('[popovertarget="' + menu.id + '"]');
+    if (!opener) return;
+    var at = opener.getBoundingClientRect(), gap = 4, edge = 8;
+    var width = menu.offsetWidth, height = menu.offsetHeight, root = document.documentElement;
+    var left = getComputedStyle(opener).direction === "rtl" ? at.right - width : at.left;
+    var top = at.bottom + gap;
+    if (top + height > root.clientHeight - edge && at.top - gap - height >= edge) top = at.top - gap - height;
+    menu.style.margin = "0";
+    menu.style.inset = "auto";
+    menu.style.left = Math.max(edge, Math.min(left, root.clientWidth - width - edge)) + "px";
+    menu.style.top = Math.max(edge, Math.min(top, root.clientHeight - height - edge)) + "px";
+  }
+  // toggle does not bubble, so listen on the way down
+  document.addEventListener("toggle", function (event) {
+    var menu = event.target;
+    if (!menu.classList || !menu.classList.contains("menu")) return;
+    if (event.newState === "open") { openMenus.add(menu); place(menu); } else openMenus.delete(menu);
+  }, true);
+  function replaceMenus() { openMenus.forEach(place); }
+  window.addEventListener("scroll", replaceMenus, true);
+  window.addEventListener("resize", replaceMenus);
+
   document.addEventListener("click", function (event) {
-    var button = event.target.closest && event.target.closest("button, [data-open], [data-close]");
+    var button = event.target.closest && event.target.closest("button, [data-open], [data-close], .menu a");
     if (!button || event.defaultPrevented) return;
+    var target = button.getAttribute("popovertarget");
+    if (target && document.getElementById(target)) openers.set(document.getElementById(target), button);
+    var menu = button.closest(".menu[popover]");
+    if (menu && menu.matches(":popover-open")) menu.hidePopover();
     if (button.matches(".segmented button, [data-choose] button, .btn.toggle")) press(button);
     if (button.hasAttribute("data-close")) close(button.closest("dialog, .toast, .banner"));
     if (button.dataset.open) open(button.dataset.open);

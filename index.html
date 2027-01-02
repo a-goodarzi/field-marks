@@ -657,6 +657,24 @@
     </section>
 
     <section>
+      <h2>Dropdown menu</h2>
+      <p class="lead">A button with <code>popovertarget</code> opens the <code>.menu</code> with that id. It closes on a pick, <code>Esc</code> or a click outside.</p>
+<script type="text/html" data-example="menu">
+<button type="button" class="btn" popovertarget="actions">
+  Actions <i class="ph ph-caret-down"></i>
+</button>
+<div class="menu" id="actions" popover>
+  <button type="button"><i class="ph ph-star"></i>Save</button>
+  <a href="#"><i class="ph ph-house"></i>Home</a>
+  <hr>
+  <button type="button" class="danger">
+    <i class="ph ph-trash"></i>Delete
+  </button>
+</div>
+</script>
+    </section>
+
+    <section>
       <h2>FAB, dialog &amp; toast</h2>
       <p class="lead"><code>data-open</code> opens the element with that id. <code>data-close</code> closes the one around it.</p>
       <h3>FAB</h3>

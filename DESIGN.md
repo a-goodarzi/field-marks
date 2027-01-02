@@ -509,6 +509,20 @@ on a link with no `href`, or `disabled` on a button.
 `.segmented` control and one `.panel` per group (`hidden` on every panel but the first), instead of one
 long scroll. Anything that applies to every group sits above the control, outside the panels.
 
+**`.menu`** — a dropdown: a native `popover` holding plain buttons and links, `--surface`, 44px rows.
+`.danger` for a destructive item, `hr` between groups. The browser opens it from `popovertarget`, and
+closes it on `Esc` or a click outside. `field-marks.js` puts it under its button (above when there is no
+room) and closes it when an item is picked; without the script it opens centred. It animates like a
+dialog: add an `.anim-*` class. It is a list of buttons reached with Tab, so don't add `role="menu"`.
+
+```html
+<button type="button" class="btn" popovertarget="actions">Actions</button>
+<div class="menu" id="actions" popover>
+  <button type="button">Save</button>
+  <button type="button" class="danger">Delete</button>
+</div>
+```
+
 **`dialog`** (bottom sheet / centred dialog ≥ 40rem) — `--surface`, `--r-l` (top corners only on
 mobile), `--shadow-raised`. Entrance: `up` keyframe over `--dur-2` with `--ease-snap` (the "catch").
 Backdrop: `oklch(14% .02 45 / 55%)` + blur.
@@ -662,6 +676,7 @@ The old names still work and will be removed in 3.0.
 | `data-duration="4000"` on a `.toast` | how long it stays, 2000 ms by default |
 | `.btn.toggle` | flips `aria-pressed` |
 | `.segmented`, or `data-choose` on any group | keeps one button pressed |
+| `popovertarget` and `.menu[popover]` | places the menu by its button and closes it on a pick |
 | `input[type=range]` | colours the part before the thumb (`--fill`) |
 
 ```html
