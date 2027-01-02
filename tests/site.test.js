@@ -82,6 +82,14 @@ for (const width of [360, 1280]) {
       assert.equal(await fill(), "100%");
     });
 
+    test("a focused field keeps its corners", async () => {
+      const field = $(".demo input[type=text]").first();
+      const radius = () => field.evaluate((e) => getComputedStyle(e).borderRadius);
+      const before = await radius();
+      await field.focus();
+      assert.equal(await radius(), before);
+    });
+
     test("search field", async () => {
       const input = demo(".search input"), clear = demo(".search [data-clear]");
       assert.ok(await clear.isHidden());
