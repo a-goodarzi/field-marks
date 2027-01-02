@@ -427,6 +427,35 @@
     </section>
 
     <section>
+      <h2>List row</h2>
+      <p class="lead">An icon, a name with a short line under it, and a caret. <code>.grow</code> takes the space between.</p>
+      <h3>One row</h3>
+<script type="text/html" data-example="row">
+<a class="row" href="#">
+  <span class="chip"><i class="ph ph-star"></i></span>
+  <span class="grow"><strong>Saved items</strong><span class="muted">12 total</span></span>
+  <i class="ph ph-caret-right"></i>
+</a>
+</script>
+      <h3>Rows in a card</h3>
+      <p class="muted">A line separates rows that follow each other.</p>
+<script type="text/html" data-example="rows">
+<div class="card">
+  <a class="row" href="#">
+    <span class="chip blue"><i class="ph ph-gauge"></i></span>
+    <span class="grow"><strong>Storage</strong><span class="muted">12 GB used</span></span>
+    <i class="ph ph-caret-right"></i>
+  </a>
+  <a class="row" href="#">
+    <span class="chip green"><i class="ph ph-check-circle"></i></span>
+    <span class="grow"><strong>Backup</strong><span class="muted">Done today</span></span>
+    <i class="ph ph-caret-right"></i>
+  </a>
+</div>
+</script>
+    </section>
+
+    <section>
       <h2>Tiles</h2>
       <p class="muted">One number each. <code>.warning</code> is close to a limit, <code>.danger</code> is past it.</p>
 <script type="text/html" data-example="tiles">
@@ -646,14 +675,6 @@
         <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa"></iframe></div>
       </div>
       <pre>&lt;html dir="rtl" lang="fa"&gt;</pre>
-      <h3>List row</h3>
-<script type="text/html" data-example="row" data-code-only>
-<a class="row" href="#">
-  <span class="chip"><i class="ph ph-star"></i></span>
-  <span class="grow"><strong>Saved items</strong><span class="muted">12 total</span></span>
-  <i class="ph ph-caret-right"></i>
-</a>
-</script>
     </section>
 
     <section>
@@ -771,6 +792,11 @@
     }
     pre.id = source.dataset.example + "-example";
     source.after(pre);
+  });
+
+  // the demo links go nowhere: don't jump to the top of the page
+  window.addEventListener("click", function (event) {
+    if (event.target.closest('.demo a[href="#"]')) event.preventDefault();
   });
 
   // Each preview is a full, independent document, the rules it demonstrates (data-nav, data-float,
