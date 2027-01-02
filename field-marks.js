@@ -3,6 +3,7 @@
    data-open="id"        on a button: opens that <dialog>, or shows that .toast for a moment
    data-close            on a button: closes the dialog, toast or banner around it
    .btn.toggle           flips aria-pressed
+   data-prev, data-next  move the .carousel with that id by one item
    .segmented            keeps one button pressed; data-choose gives any other group the same behaviour
    .menu[popover]        is placed next to the button that opened it, and closes when an item is picked
    data-clear            empties the field in the same .search
@@ -122,6 +123,13 @@
   window.addEventListener("scroll", replaceMenus, true);
   window.addEventListener("resize", replaceMenus);
 
+  function slide(id, by) {
+    var row = document.getElementById(id), item = row && row.firstElementChild;
+    if (!item) return;
+    var step = item.getBoundingClientRect().width + (parseFloat(getComputedStyle(row).columnGap) || 0);
+    row.scrollBy({ left: by * step * (getComputedStyle(row).direction === "rtl" ? -1 : 1) });
+  }
+
   document.addEventListener("click", function (event) {
     var button = event.target.closest && event.target.closest("button, [data-open], [data-close], .menu a");
     if (!button || event.defaultPrevented) return;
@@ -132,6 +140,8 @@
     if (button.matches(".segmented button, [data-choose] button, .btn.toggle")) press(button);
     if (button.hasAttribute("data-close")) close(button.closest("dialog, .toast, .banner"));
     if (button.dataset.open) open(button.dataset.open);
+    if (button.dataset.prev) slide(button.dataset.prev, -1);
+    if (button.dataset.next) slide(button.dataset.next, 1);
     if (button.dataset.step) step(button);
     if (button.hasAttribute("data-clear")) clear(button);
   });
