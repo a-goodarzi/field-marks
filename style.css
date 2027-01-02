@@ -242,6 +242,13 @@ li + li > .stat-row { border-top: 1px solid var(--line); }
 .segmented button { min-height: var(--tap); border: 0; border-radius: var(--r-full); background: none; color: var(--text-2); font: 800 var(--fs-s) var(--font); cursor: pointer; transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
 .segmented button[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); box-shadow: var(--shadow); }
 
+/* pagination: one target per page, shaped like any other pill */
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.pagination :is(a, button) { display: grid; place-items: center; min-width: var(--tap); height: var(--tap); padding: 0 var(--s2); border: 0; border-radius: var(--r-full); background: none; color: var(--text-2); font: 800 var(--fs-s) var(--font); font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer; transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.pagination :is(a, button):hover { background: var(--surface-2); color: var(--text); }
+.pagination [aria-current] { background: var(--brand-soft); color: var(--brand); }
+.pagination :is([aria-disabled="true"], :disabled) { opacity: 0.3; pointer-events: none; }
+
 /* ---- 13. Fields ---- */
 .check { display: flex; flex-direction: row; align-items: center; gap: var(--s3); min-height: var(--tap); padding: var(--s2) 0; }
 .check input:is([type="checkbox"], [type="radio"]) { flex: none; }
