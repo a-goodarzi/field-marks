@@ -500,6 +500,19 @@ so a forced theme never flashes the other one on load.
 **`.toast`** — pill, `--text`/`--bg` inverted, `--shadow-raised` plus an inset top hairline in
 `--volt` (every save is a small win). Entrance: `toast-in` keyframe, `--dur-2`/`--ease-snap`.
 
+**`.banner`** — a message that stays on the page: `--r-s`, its tone at 14% behind `--text`, the icon in the
+tone. `--blue` for information by default, `.success` (`--green`), `.warning` (`--amber`), `.danger`
+(`--danger`). Use `role="status"`, or `role="alert"` for `.danger`. A toast confirms something that just
+happened and leaves by itself; a banner stays until it no longer applies. A close button is optional:
+
+```html
+<div class="banner warning" role="status">
+  <i class="ph ph-warning"></i>
+  <div><strong>Storage is almost full</strong>Delete a few photos.</div>
+  <button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button>
+</div>
+```
+
 **`.tile`** — `--surface-2`, `--r-s`, name in `--fs-xs` 800 muted, value in `--font-display` at `--fs-l`.
 Put tiles in a `.tiles` list, two across, or three with `.three`. `.warning` means close to a limit,
 `.danger` past it:
@@ -575,8 +588,8 @@ The old names still work and will be removed in 3.0.
 
 | HTML | What it does |
 |---|---|
-| `data-open="id"` on a button | opens the `dialog` with that id, or shows the `.toast` with that id |
-| `data-close` on a button | closes the dialog or toast around it |
+| `data-open="id"` on a button | opens the `dialog` with that id, or shows the `.toast` or `.banner` with that id |
+| `data-close` on a button | closes the dialog, toast or banner around it |
 | `data-duration="4000"` on a `.toast` | how long it stays, 2000 ms by default |
 | `.btn.toggle` | flips `aria-pressed` |
 | `.segmented`, or `data-choose` on any group | keeps one button pressed |

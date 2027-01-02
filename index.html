@@ -108,7 +108,7 @@
 &lt;link rel="stylesheet" href="node_modules/field-marks/tokens.css"&gt;
 &lt;link rel="stylesheet" href="node_modules/field-marks/style.css"&gt;
 &lt;script src="node_modules/field-marks/field-marks.js" defer&gt;&lt;/script&gt;</pre>
-    <p class="muted">The script is optional. It runs dialogs, toasts, toggles and segmented controls.</p>
+    <p class="muted">The script is optional. It runs dialogs, toasts, banners, toggles, sliders and segmented controls.</p>
     <div class="links">
       <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
       <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
@@ -290,6 +290,66 @@
   <span class="tag" style="--tone: var(--amber)">Needs attention</span>
   <span class="tag" style="--tone: var(--brand)">Current</span>
   <span class="tag done">Done</span>
+</div>
+</script>
+    </section>
+
+    <section>
+      <h2>Banner</h2>
+      <p class="lead">A message that stays on the page. It is blue unless you add <code>.success</code>,
+        <code>.warning</code> or <code>.danger</code>.</p>
+      <h3>Info</h3>
+<script type="text/html" data-example="banner-info">
+<div class="banner" role="status">
+  <i class="ph ph-info"></i>
+  <div>
+    A new version is ready.
+  </div>
+</div>
+</script>
+      <h3>Success</h3>
+<script type="text/html" data-example="banner-success">
+<div class="banner success" role="status">
+  <i class="ph ph-check-circle"></i>
+  <div>
+    Your changes are saved.
+  </div>
+</div>
+</script>
+      <h3>Warning</h3>
+<script type="text/html" data-example="banner-warning">
+<div class="banner warning" role="status">
+  <i class="ph ph-warning"></i>
+  <div>
+    Storage is almost full.
+  </div>
+</div>
+</script>
+      <h3>Danger</h3>
+<script type="text/html" data-example="banner-danger">
+<div class="banner danger" role="alert">
+  <i class="ph ph-warning-octagon"></i>
+  <div>
+    <strong>Upload failed</strong>
+    Try again.
+  </div>
+</div>
+</script>
+      <h3>Banner you can close</h3>
+      <p class="muted"><code>data-close</code> hides it. <code>data-open</code> with its id shows it again.</p>
+<script type="text/html" data-example="banner-close">
+<div class="stack">
+  <div class="banner" id="update" role="status">
+    <i class="ph ph-info"></i>
+    <div>Update ready.</div>
+    <button type="button"
+      class="icon-btn" data-close
+      aria-label="Close">
+      <i class="ph ph-x"></i>
+    </button>
+  </div>
+  <button type="button" class="btn"
+    data-open="update">Show it again</button>
 </div>
 </script>
     </section>

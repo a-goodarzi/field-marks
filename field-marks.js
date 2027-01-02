@@ -1,7 +1,7 @@
 /* Optional behaviour for Field Marks. Load it once; the CSS works without it.
 
    data-open="id"        on a button: opens that <dialog>, or shows that .toast for a moment
-   data-close            on a button: closes the dialog or toast around it
+   data-close            on a button: closes the dialog, toast or banner around it
    .btn.toggle           flips aria-pressed
    .segmented            keeps one button pressed; data-choose gives any other group the same behaviour
    input[type=range]     gets --fill, so the part before the thumb is coloured
@@ -64,7 +64,7 @@
     var button = event.target.closest && event.target.closest("button, [data-open], [data-close]");
     if (!button || event.defaultPrevented) return;
     if (button.matches(".segmented button, [data-choose] button, .btn.toggle")) press(button);
-    if (button.hasAttribute("data-close")) close(button.closest("dialog, .toast"));
+    if (button.hasAttribute("data-close")) close(button.closest("dialog, .toast, .banner"));
     if (button.dataset.open) open(button.dataset.open);
   });
 
