@@ -173,6 +173,15 @@ for (const width of [360, 1280]) {
       assert.ok(await noSidewaysScroll());
     });
 
+    test("accordion opens one at a time, and the empty state shows", async () => {
+      const items = $(".demo details.accordion");
+      await items.nth(0).locator("summary").click();
+      assert.ok(await items.nth(0).evaluate((e) => e.open));
+      await items.nth(1).locator("summary").click();
+      await page.waitForFunction(() => { const all = document.querySelectorAll(".demo details.accordion"); return !all[0].open && all[1].open; });
+      assert.ok(await demo(".empty .btn").isVisible());
+    });
+
     test("browse the components", async () => {
       await $("#browse-button").click();
       const shown = () => $("#browse-list a:visible").allTextContents();
