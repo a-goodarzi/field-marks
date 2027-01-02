@@ -331,6 +331,17 @@ dialog::backdrop { background: oklch(14% 0.02 45 / 55%); backdrop-filter: blur(4
 .banner > [data-close] { margin-block: calc(var(--s3) * -1); margin-inline-end: calc(var(--s3) * -1); }
 .advice:not(:empty) { padding: var(--s3); border-radius: var(--r-s); background: color-mix(in srgb, var(--amber) 18%, transparent); }
 
+/* tooltip: a short name for a button or link, shown on hover and keyboard focus. It exists only while
+   shown, so it never widens the page. :where keeps the position of .fab and friends */
+:where([data-tip]) { position: relative; }
+[data-tip]:is(:hover, :focus-visible)::after { content: attr(data-tip); position: absolute; z-index: 5; bottom: calc(100% + var(--s2)); left: 50%; translate: -50% 0; width: max-content; max-width: 14rem; padding: var(--s2) var(--s3); border-radius: min(var(--r-s), var(--s3)); background: var(--text); color: var(--bg); font: 700 var(--fs-xs) / 1.4 var(--font); text-align: center; white-space: normal; pointer-events: none; animation: tip var(--dur-1) var(--ease-out) 0.3s both; }
+[data-tip][data-tip-at="bottom"]::after { top: calc(100% + var(--s2)); bottom: auto; }
+/* for a button at an edge of the screen: line the tip up with that side of it */
+[data-tip][data-tip-align="start"]::after { inset-inline: 0 auto; translate: none; }
+[data-tip][data-tip-align="end"]::after { inset-inline: auto 0; translate: none; }
+@keyframes tip { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-tip]::after { animation: none !important; } }
+
 /* ---- 16. Animation ---- */
 /* add one class. Timing comes from --anim-duration, --anim-delay, --anim-ease and --anim-repeat */
 :where(i[class*="anim-"], span[class*="anim-"]) { display: inline-block; } /* transforms need a box; a component's own display still wins */

@@ -425,6 +425,17 @@ Active: `brightness(0.94)` + the inherited `scale(0.96)`.
 colour. Active: `scale(0.88)`. Disabled: `opacity: .3`, default cursor (existing rule).
 `.icon-btn.ticked`: `--green` (medicine taken).
 
+**`data-tip`** — a tooltip on a button or link, CSS only: `--text`/`--bg` inverted, shown on hover and
+keyboard focus after a short pause. Above by default, `data-tip-at="bottom"` for below;
+`data-tip-align="start"` or `"end"` near a screen edge. Keep it to a few words. Touch screens have no
+hover, and screen readers don't rely on it, so an icon button still needs its `aria-label`.
+
+```html
+<button type="button" class="icon-btn" aria-label="Delete" data-tip="Delete">
+  <i class="ph ph-trash"></i>
+</button>
+```
+
 **`.chip`** — `--tap` square, `--r-s`, `color: var(--tone, var(--brand))`,
 `background: color-mix(var(--tone) 14%, transparent)`. Tone modifiers: `.blue .green .amber .violet
 .volt` (`.volt` only on a personal-record marker — see Colour system above).
