@@ -243,8 +243,9 @@ li + li > .stat-row { border-top: 1px solid var(--line); }
 .segmented button[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); box-shadow: var(--shadow); }
 
 /* ---- 13. Fields ---- */
-.check { display: flex; flex-direction: row; align-items: center; gap: var(--s3); padding: var(--s2) 0; }
-.check input { width: 1.25rem; height: 1.25rem; min-height: 0; flex: none; }
+.check { display: flex; flex-direction: row; align-items: center; gap: var(--s3); min-height: var(--tap); padding: var(--s2) 0; }
+.check input:is([type="checkbox"], [type="radio"]) { flex: none; }
+.check > span + input { margin-inline-start: auto; } /* text first: the control sits at the far end */
 label { display: grid; gap: var(--s1); color: var(--text-2); font-size: var(--fs-s); font-weight: 700; }
 textarea { width: 100%; padding: var(--s3) var(--s4); border: 1px solid transparent; border-radius: var(--r-s); background: var(--surface-2); color: var(--text); font: 600 var(--fs-m) var(--font); resize: vertical; transition: border-color var(--dur-1) var(--ease-out); }
 textarea:focus { border-color: var(--brand); outline: none; }
@@ -254,6 +255,38 @@ input:focus, select:focus { border-color: var(--brand); outline: none; }
 input:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
 input.big { min-height: 4.5rem; text-align: center; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 800; }
+
+/* checkbox, radio and switch: the native input, redrawn. A checkbox stays a rounded square and a radio
+   stays a circle at every radius level, so the two are never confused; the switch is a pill */
+input[type="checkbox"], input[type="radio"] { appearance: none; display: inline-grid; place-content: center; flex: none; width: 1.25rem; min-width: 0; height: 1.25rem; min-height: 0; margin: 0; padding: 0; border: 2px solid var(--text-2); background: var(--surface); cursor: pointer; transition: background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out); }
+input[type="checkbox"] { border-radius: var(--r-2); }
+input[type="radio"] { border-radius: 50%; }
+input[type="checkbox"]:checked, input[type="checkbox"]:indeterminate { border-color: var(--brand); background: var(--brand); }
+input[type="checkbox"]:checked::before { content: ""; width: 0.3rem; height: 0.6rem; margin-top: -0.125rem; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+input[type="checkbox"]:indeterminate::before { content: ""; width: 0.6rem; height: 2px; border: 0; background: var(--bg); transform: none; }
+input[type="radio"]:checked { border-color: var(--brand); }
+input[type="radio"]:checked::before { content: ""; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--brand); }
+input[type="checkbox"][role="switch"] { place-content: center start; width: 2.75rem; height: 1.5rem; border-color: var(--text-2); border-radius: var(--r-full); background: var(--surface-2); }
+input[type="checkbox"][role="switch"]::before { content: ""; width: 1rem; height: 1rem; margin-inline-start: 0.125rem; border: 0; border-radius: max(0px, var(--r-full) - 2px); background: var(--text-2); transform: none; transition: margin var(--dur-2) var(--ease-snap), background var(--dur-1) var(--ease-out); }
+input[type="checkbox"][role="switch"]:checked { border-color: var(--brand); background: var(--brand); }
+input[type="checkbox"][role="switch"]:checked::before { margin-inline-start: 1.375rem; background: var(--bg); }
+
+/* slider: --fill is how far along it is. Firefox draws that itself; elsewhere field-marks.js sets it */
+input[type="range"] { appearance: none; height: var(--tap); min-height: 0; padding: 0; border: 0; border-radius: var(--r-full); background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 0.375rem; border-radius: var(--r-full); background: linear-gradient(to right, var(--brand) var(--fill, 0%), var(--surface-2) var(--fill, 0%)); }
+html[dir="rtl"] input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to left, var(--brand) var(--fill, 0%), var(--surface-2) var(--fill, 0%)); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.25rem; height: 1.25rem; margin-top: -0.4375rem; border: 3px solid var(--brand); border-radius: var(--r-full); background: var(--surface); }
+input[type="range"]::-moz-range-track { height: 0.375rem; border-radius: var(--r-full); background: var(--surface-2); }
+input[type="range"]::-moz-range-progress { height: 0.375rem; border-radius: var(--r-full); background: var(--brand); }
+input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 1.25rem; height: 1.25rem; border: 3px solid var(--brand); border-radius: var(--r-full); background: var(--surface); }
+input:is([type="checkbox"], [type="radio"], [type="range"]):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+input[type="file"] { padding: var(--s1); color: var(--text-2); font-size: var(--fs-s); line-height: 2.25rem; cursor: pointer; }
+input[type="file"]::file-selector-button { height: 2.25rem; margin-inline-end: var(--s3); padding: 0 var(--s4); border: 0; border-radius: var(--r-full); background: var(--brand-soft); color: var(--brand); font: 800 var(--fs-s) var(--font); cursor: pointer; }
+input[type="file"]:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* high contrast mode drops backgrounds, so hand these back to the browser there */
+@media (forced-colors: active) { input:is([type="checkbox"], [type="radio"], [type="range"]) { appearance: auto; } }
 form { display: grid; gap: var(--s4); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: end; }
 .pair:has(input.big) input { min-height: 4.5rem; }
@@ -351,7 +384,7 @@ html[dir="rtl"] .anim-slide-end { animation-name: slide; }
 :where(.anim-stagger > :nth-child(7)) { --anim-delay: calc(var(--anim-step, 80ms) * 6); }
 :where(.anim-stagger > :nth-child(n+8)) { --anim-delay: calc(var(--anim-step, 80ms) * 7); }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
 /* ---- 17. Running prose, such as rendered Markdown ---- */
 .md { overflow-wrap: anywhere; line-height: 1.6; }

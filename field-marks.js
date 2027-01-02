@@ -4,6 +4,7 @@
    data-close            on a button: closes the dialog or toast around it
    .btn.toggle           flips aria-pressed
    .segmented            keeps one button pressed; data-choose gives any other group the same behaviour
+   input[type=range]     gets --fill, so the part before the thumb is coloured
 
    Toggles and choices fire a bubbling "change" event, so the page can react.
    One listener on the document does it all, so elements added later work too. To handle a click
@@ -40,6 +41,25 @@
     button.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  // how far along a slider is. Firefox colours that part by itself; other browsers need this
+  function fill(slider) {
+    if (typeof slider === "string") slider = document.getElementById(slider);
+    if (!slider) return;
+    var min = Number(slider.min || 0), max = Number(slider.max || 100);
+    slider.style.setProperty("--fill", (max > min ? (slider.value - min) / (max - min) * 100 : 0) + "%");
+  }
+  function fillAll(root) { root.querySelectorAll('input[type="range"]').forEach(fill); }
+
+  document.addEventListener("input", function (event) {
+    if (event.target.type === "range") fill(event.target);
+  });
+  // the values change after a reset event, not during it
+  document.addEventListener("reset", function (event) {
+    setTimeout(function () { fillAll(event.target); });
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { fillAll(document); });
+  else fillAll(document);
+
   document.addEventListener("click", function (event) {
     var button = event.target.closest && event.target.closest("button, [data-open], [data-close]");
     if (!button || event.defaultPrevented) return;
@@ -48,5 +68,5 @@
     if (button.dataset.open) open(button.dataset.open);
   });
 
-  window.fieldMarks = { open: open, close: close };
+  window.fieldMarks = { open: open, close: close, fill: fill };
 })();

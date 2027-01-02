@@ -34,7 +34,7 @@
   .hl-key { color: color-mix(in oklab, var(--blue) 80%, var(--text)); }
   .hl-num { color: color-mix(in oklab, var(--amber) 80%, var(--text)); }
   .demo { margin-top: var(--s3); }
-  .demo form, .demo .segmented { max-width: 24rem; }
+  .demo form, .demo .segmented, .demo > label { max-width: 24rem; }
   .demo.framed { position: relative; height: 10rem; transform: translateZ(0); } /* keeps a fixed element inside */
   .anim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--s3); }
   .anim-grid > * { min-width: 0; }
@@ -374,6 +374,58 @@
 </form>
 </script>
       <p class="muted"><code>.pair</code> puts two related fields side by side. Keep full-width fields outside it.</p>
+    </section>
+
+    <section>
+      <h2>Form controls</h2>
+      <p class="lead">Plain inputs, no extra classes. Wrap one in <code>.check</code> to put its text beside it.</p>
+      <h3>Checkbox</h3>
+<script type="text/html" data-example="checkbox">
+<label class="check">
+  <input type="checkbox" checked>
+  Email me updates
+</label>
+<label class="check">
+  <input type="checkbox">
+  Remember me
+</label>
+<label class="check">
+  <input type="checkbox" disabled>
+  Not available
+</label>
+</script>
+      <h3>Radio</h3>
+<script type="text/html" data-example="radio">
+<label class="check">
+  <input type="radio" name="plan" checked>
+  Monthly
+</label>
+<label class="check">
+  <input type="radio" name="plan">
+  Yearly
+</label>
+</script>
+      <h3>Switch</h3>
+      <p class="muted">A checkbox with <code>role="switch"</code>. Put the text in a <code>span</code> to push the switch to the end.</p>
+<script type="text/html" data-example="switch">
+<label class="check">
+  <span>Notifications</span>
+  <input type="checkbox" role="switch" checked>
+</label>
+<label class="check">
+  <span>Dark map</span>
+  <input type="checkbox" role="switch">
+</label>
+</script>
+      <h3>Slider</h3>
+      <p class="muted">The script colours the part before the thumb. After you set a value from code, call <code>fieldMarks.fill(slider)</code>.</p>
+<script type="text/html" data-example="slider">
+<label>Volume<input type="range" min="0" max="100" value="40"></label>
+</script>
+      <h3>File</h3>
+<script type="text/html" data-example="file">
+<label>Photo<input type="file" accept="image/*"></label>
+</script>
     </section>
 
     <section>
