@@ -179,6 +179,7 @@
           </div>
         </div>
       </div>
+      <pre data-snippet="environments"></pre>
     </section>
 
     <section>
@@ -191,7 +192,7 @@
         <div class="swatch"><i style="background:var(--text-2)"></i><span>--text-2</span></div>
         <div class="swatch"><i style="background:var(--line)"></i><span>--line</span></div>
       </div>
-      <pre>.my-surface { background: var(--surface); color: var(--text); border: 1px solid var(--line); }</pre>
+      <pre data-snippet="neutrals"></pre>
     </section>
 
     <section>
@@ -205,9 +206,17 @@
         <div class="swatch"><i style="background:var(--violet)"></i><span>--violet (Iris)</span></div>
         <div class="swatch"><i style="background:var(--danger)"></i><span>--danger</span></div>
       </div>
+      <pre data-snippet="signal"></pre>
       <p class="muted">These classes set the colour of a <code>.chip</code> or <code>.tag</code>:</p>
-      <div class="codes"><code>.blue</code><code>.green</code><code>.amber</code><code>.violet</code><code>.volt</code></div>
-      <pre>&lt;span class="chip blue"&gt;&lt;i class="ph ph-scales"&gt;&lt;/i&gt;&lt;/span&gt;</pre>
+<script type="text/html" data-example="tones">
+<div class="chips">
+  <span class="chip blue"><i class="ph ph-scales"></i></span>
+  <span class="chip green"><i class="ph ph-scales"></i></span>
+  <span class="chip amber"><i class="ph ph-scales"></i></span>
+  <span class="chip violet"><i class="ph ph-scales"></i></span>
+  <span class="chip volt"><i class="ph ph-scales"></i></span>
+</div>
+</script>
     </section>
 
     <section>
@@ -216,7 +225,7 @@
         Change it with <code>data-accent</code> on <code>&lt;html&gt;</code>:</p>
       <div class="codes"><code>ocean</code><code>forest</code><code>teal</code><code>violet</code><code>indigo</code><code>rose</code><code>slate</code><code>navy</code><code>plum</code><code>gold</code><code>crimson</code></div>
       <p class="lead">Leave the attribute off to get Ember.</p>
-      <pre>&lt;html data-accent="indigo"&gt;</pre>
+      <pre data-snippet="accents"></pre>
       <div class="grid-demo" id="accent-previews"></div>
     </section>
 
@@ -231,7 +240,7 @@
       <div class="type-row"><span class="tok">--fs-s</span><span style="font-size:var(--fs-s)">Muted meta text</span></div>
       <div class="type-row"><span class="tok">--fs-xs</span><span style="font-size:var(--fs-xs)">Fine print</span></div>
       <p class="muted"><code>--font-display</code> is for numbers and titles. <code>--font</code> is for sentences.</p>
-      <pre>&lt;strong style="font: 800 var(--fs-xxl) var(--font-display)"&gt;2,500 pts&lt;/strong&gt;</pre>
+      <pre data-snippet="type"></pre>
     </section>
 
     <section>
@@ -243,6 +252,7 @@
         <div class="swatch" data-radius-of><div class="card" style="border-radius:var(--r-l)">Dialog</div><span>--r-l</span></div>
         <div class="swatch" data-radius-of><button type="button" class="btn primary" style="border-radius:var(--r-full)">Button</button><span>--r-full</span></div>
       </div>
+      <pre data-snippet="shapes"></pre>
       <p class="section-label">All eight steps, at level 5</p>
       <div class="ladder">
         <div class="swatch"><i style="border-radius:0"></i><span>--r-1 · 0px</span></div>
@@ -254,8 +264,7 @@
         <div class="swatch"><i style="border-radius:32px"></i><span>--r-7 · 32px</span></div>
         <div class="swatch"><i style="border-radius:50%"></i><span>--r-8 · round</span></div>
       </div>
-      <pre>.my-card { border-radius: var(--r-m); }
-&lt;html data-radius="7"&gt;</pre>
+      <pre data-snippet="ladder"></pre>
     </section>
 
     <section>
@@ -947,7 +956,7 @@ document.getElementById("period")
         <div><p class="env-label">Floating</p><iframe class="nav-preview" data-float></iframe></div>
       </div>
       <p class="muted">The previews are narrow, so the default shows the bottom bar.</p>
-      <pre>&lt;html data-nav="left"&gt;</pre>
+      <pre data-snippet="nav"></pre>
     </section>
 
     <section>
@@ -972,7 +981,7 @@ document.getElementById("period")
         <div><p class="env-label">LTR</p><iframe class="dir-preview" data-dir="ltr" data-lang="en"></iframe></div>
         <div><p class="env-label">RTL</p><iframe class="dir-preview" data-dir="rtl" data-lang="fa"></iframe></div>
       </div>
-      <pre>&lt;html dir="rtl" lang="fa"&gt;</pre>
+      <pre data-snippet="dir"></pre>
     </section>
 
     <section>
@@ -1257,6 +1266,7 @@ document.getElementById("period")
       showCode(value);
       renderAllPreviews();
       updateRadiusLabels();
+      updateSnippets();
     };
     var current = root.dataset[name] || (name === "radius" ? "5" : ""); // no attribute is level 5
     group.querySelectorAll("button").forEach(function (button) { button.setAttribute("aria-pressed", button.value === current); });
@@ -1316,6 +1326,61 @@ document.getElementById("period")
     pre.textContent = exampleSource("dialog").replace('<dialog id="entry"', '<dialog id="entry"' + attr);
     highlight(pre);
   };
+
+  // Code under the token and page-level previews is read from what is on screen, so the two always agree
+  function all(selector) { return [].slice.call(document.querySelectorAll(selector)); }
+  function tokensOf(pre) { // the swatches in the same section
+    return [].map.call(pre.closest("section").querySelectorAll(".swatch span"), function (span) { return span.textContent.split(" ")[0]; });
+  }
+  var snippets = {
+    environments: function (pre) {
+      return [].map.call(pre.closest("section").querySelectorAll(".envs > div"), function (env) {
+        var hero = env.querySelector(".hero").outerHTML.split("\n").map(function (line) { return line.trim(); });
+        var inner = hero.map(function (line, i) { return (i && i < hero.length - 1 ? "    " : "  ") + line; }).join("\n");
+        return '<div style="' + env.getAttribute("style").replace(":", ": ") + '">\n' + inner + "\n</div>";
+      }).join("\n");
+    },
+    neutrals: function (pre) { return tokensOf(pre).map(function (t) { return "background: var(" + t + ");"; }).join("\n"); },
+    signal: function (pre) { return tokensOf(pre).map(function (t) { return "color: var(" + t + ");"; }).join("\n"); },
+    accents: function () {
+      return accents.map(function (a) { return (a[0] ? '<html data-accent="' + a[0] + '">' : "<html>") + "  <!-- " + a[1] + " -->"; }).join("\n");
+    },
+    type: function () {
+      return all(".type-row .tok").map(function (tok, i) {
+        var name = tok.textContent; // the first five are the display sizes
+        return i < 5 ? "font: 800 var(" + name + ") var(--font-display);" : "font-size: var(" + name + ");";
+      }).join("\n");
+    },
+    shapes: function () {
+      var level = document.documentElement.dataset.radius;
+      return [level ? '<html data-radius="' + level + '">' : "<html>  <!-- level 5 -->"].concat(all("[data-radius-of] span").map(function (span) {
+        var parts = span.textContent.split(" · ");
+        return "border-radius: var(" + parts[0] + "); /* " + parts[1] + " */";
+      })).join("\n");
+    },
+    ladder: function () {
+      return all(".ladder span").map(function (span) {
+        var parts = span.textContent.split(" · ");
+        return "border-radius: var(" + parts[0] + "); /* " + parts[1] + " */";
+      }).join("\n");
+    },
+    nav: function () {
+      return all(".nav-preview").map(function (f) {
+        if ("float" in f.dataset) return "<html data-float>";
+        return f.dataset.nav ? '<html data-nav="' + f.dataset.nav + '">' : "<html>  <!-- default -->";
+      }).join("\n");
+    },
+    dir: function () {
+      return all(".dir-preview").map(function (f) { return '<html dir="' + f.dataset.dir + '" lang="' + f.dataset.lang + '">'; }).join("\n");
+    }
+  };
+  function updateSnippets() {
+    all("[data-snippet]").forEach(function (pre) {
+      pre.textContent = snippets[pre.dataset.snippet](pre);
+      highlight(pre);
+    });
+  }
+  updateSnippets();
 
   // every snippet gets a copy button; it reads the <pre> at click time, so live snippets copy what they show
   document.querySelectorAll("pre").forEach(function (pre) {
