@@ -561,6 +561,15 @@ itself needs to change to support them:
 `--ease-linear` (continuous, measured — not a snap). `.danger` on the fill: `--danger`. Tones: `.goal` (`--violet`)
 and `.brand` (`--brand`, for step progress).
 
+**`progress`** — the native element, no class: `--r-full`, `--brand` on `--surface-2`. Without a `value`
+a highlight keeps moving. Use it for a task that is running; use `.meter` for how much of a target is
+reached.
+
+```html
+<label>Uploading<progress value="60" max="100">60%</progress></label>
+<label>Connecting<progress></progress></label>
+```
+
 **`.scale`** — a bar of four `--tone`-driven segments with a marker.
 
 **`.tally`** — an icon chip beside one big number at `--fs-xxl`.
