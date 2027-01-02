@@ -221,6 +221,12 @@ li + li > .stat-row { border-top: 1px solid var(--line); }
 :is(.tile, .left).danger .meter span { background: var(--danger); }
 :is(.tile, .left) strong, :is(.tile, .left) .tag, .record, .facts span { unicode-bidi: plaintext; } /* the minus stays in front of the number in Farsi too */
 
+/* carousel: a row that scrolls sideways and stops on each item. It swipes without any script */
+.carousel { display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: var(--s3); overflow-x: auto; padding: var(--s2) 0; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; }
+.carousel.full { grid-auto-columns: 100%; }
+.carousel > * { min-width: 0; scroll-snap-align: start; }
+@media (prefers-reduced-motion: reduce) { .carousel { scroll-behavior: auto; } }
+
 /* ---- 9. Chips and tags ---- */
 /* icon chip: the colour says what the thing is */
 .chip { display: grid; place-items: center; width: var(--tap); height: var(--tap); flex: none; border-radius: var(--r-s); font-size: 1.35rem; color: var(--tone, var(--brand)); background: color-mix(in srgb, var(--tone, var(--brand)) 14%, transparent); }

@@ -655,6 +655,18 @@ content.
 
 **`.appbar`** — the top of a screen: a `div` with an `h1` and an optional `p`, then one control or avatar.
 
+**`.carousel`** — a row that scrolls sideways and stops on each item, 80% wide so the next one shows
+(`.full` for one at a time). Swiping needs no script. Give it `tabindex="0"`, `role="region"` and a label.
+`data-prev` and `data-next` on a button move it by one item. It never moves by itself.
+
+```html
+<div class="carousel" id="photos" tabindex="0" role="region" aria-label="Places">
+  <div class="card">Lake</div>
+  <div class="card">Forest</div>
+</div>
+<button type="button" class="icon-btn" data-next="photos" aria-label="Next"><i class="ph ph-caret-right"></i></button>
+```
+
 **`.tile`** — `--surface-2`, `--r-s`, name in `--fs-xs` 800 muted, value in `--font-display` at `--fs-l`.
 Put tiles in a `.tiles` list, two across, or three with `.three`. `.warning` means close to a limit,
 `.danger` past it:

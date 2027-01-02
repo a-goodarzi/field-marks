@@ -146,6 +146,20 @@ for (const width of [360, 1280]) {
       assert.equal(await evaluate(".select select", (e) => e.value), "Monthly");
     });
 
+    test("carousel buttons move one item", async () => {
+      const row = $("#photos");
+      const at = () => row.evaluate((e) => Math.round(e.scrollLeft));
+      assert.equal(await at(), 0);
+      await $("[data-next=photos]").click();
+      await page.waitForFunction(() => {
+        const row = document.getElementById("photos");
+        return Math.abs(row.children[1].getBoundingClientRect().left - row.getBoundingClientRect().left) < 2;
+      });
+      await $("[data-prev=photos]").click();
+      await page.waitForFunction(() => document.getElementById("photos").scrollLeft < 2);
+      assert.ok(await noSidewaysScroll());
+    });
+
     test("dropdown menu", async () => {
       const button = $("[popovertarget=actions]"), menu = $("#actions");
       assert.ok(await menu.isHidden());
