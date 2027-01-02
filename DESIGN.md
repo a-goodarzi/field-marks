@@ -565,6 +565,18 @@ Put tiles in a `.tiles` list, two across, or three with `.three`. `.warning` mea
 tile, since it's the single most important target on the screen and a tile reads "press me" even
 more than a pill at this size), `--gradient`, `--shadow-brand`. Active: `scale(0.9)` via `--ease-snap`.
 
+**`.breadcrumbs`** — a `nav` around an `ol`: links in `--text-2`, the current page (`aria-current="page"`)
+in `--text`, a chevron between that mirrors in RTL. Links are 44px tall and the list wraps.
+
+```html
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li aria-current="page">Photos</li>
+  </ol>
+</nav>
+```
+
 **`.tabs`** — bottom bar (sidebar ≥ 60rem) by default; active icon gets `--brand-soft` background,
 `--brand` colour, transition over `--dur-1`. The sidebar wordmark (`.logo`) sets the app's name in
 `--font-display`.
