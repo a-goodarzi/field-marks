@@ -194,6 +194,26 @@ for (const width of [360, 1280]) {
       assert.ok(await $("#browse").isVisible());
     });
 
+    test("the code under a preview names what the preview shows", async () => {
+      const wrong = await page.$$eval("main > section", (sections) => sections.flatMap((section) => {
+        const code = [...section.querySelectorAll("pre")].map((pre) => pre.textContent).join("\n");
+        const title = section.querySelector("h2").textContent;
+        const tokens = [...section.querySelectorAll(".swatch span, .type-row .tok")].map((e) => e.textContent.split(" ")[0]);
+        const missing = tokens.filter((t) => !code.includes("var(" + t + ")")).map((t) => title + ": " + t);
+        const frames = [...section.querySelectorAll("iframe")].flatMap((f) => ["accent", "nav", "dir"].map((k) => f.dataset[k] && '="' + f.dataset[k] + '"').filter(Boolean));
+        return missing.concat(frames.filter((v) => !code.includes(v)).map((v) => title + ": " + v), code ? [] : [title + ": no code"]);
+      }));
+      assert.deepEqual(wrong, []);
+    });
+
+    test("the radius code follows the setting", async () => {
+      const code = () => $('[data-snippet="shapes"]').textContent();
+      await $('[data-setting=radius] button[value="8"]').click();
+      assert.match(await code(), /data-radius="8"[\s\S]*--r-full\); \/\* 31px/);
+      await $('[data-setting=radius] button[value="1"]').click();
+      assert.match(await code(), /data-radius="1"[\s\S]*--r-full\); \/\* 0px/);
+    });
+
     test("global settings change the whole page", async () => {
       await $('[data-setting=radius] button[value="1"]').click();
       assert.equal(await evaluate(".btn", (e) => getComputedStyle(e).borderTopLeftRadius), "0px");
