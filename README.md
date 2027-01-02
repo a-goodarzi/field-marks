@@ -10,7 +10,7 @@ value is a named token, so people and agents can build matching UI without guess
 
 **[Live demo](https://a-goodarzi.github.io/field-marks/)** · [Design guide](DESIGN.md) · [Changelog](CHANGELOG.md)
 
-![The same screen in light and dark](docs/preview.png)
+![Three screens built with Field Marks, each in light and dark](docs/preview.png)
 
 ## Contents
 
