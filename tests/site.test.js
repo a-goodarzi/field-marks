@@ -82,15 +82,6 @@ for (const width of [360, 1280]) {
       assert.equal(await fill(), "100%");
     });
 
-    test("date and time take a value", async () => {
-      for (const [type, value] of [["date", "2027-05-02"], ["time", "18:45"], ["datetime-local", "2027-05-02T18:45"]]) {
-        const input = demo('input[type="' + type + '"]');
-        await input.fill(value);
-        assert.equal(await input.inputValue(), value);
-        assert.ok((await input.boundingBox()).height >= 44);
-      }
-    });
-
     test("search field", async () => {
       const input = demo(".search input"), clear = demo(".search [data-clear]");
       assert.ok(await clear.isHidden());
@@ -115,6 +106,15 @@ for (const width of [360, 1280]) {
       assert.equal(await page.evaluate(() => window.changes), 6);
       await input.fill("2");
       assert.equal(await more.getAttribute("aria-disabled"), "false");
+    });
+
+    test("date and time take a value", async () => {
+      for (const [type, value] of [["date", "2027-05-02"], ["time", "18:45"], ["datetime-local", "2027-05-02T18:45"]]) {
+        const input = demo('input[type="' + type + '"]');
+        await input.fill(value);
+        assert.equal(await input.inputValue(), value);
+        assert.ok((await input.boundingBox()).height >= 44);
+      }
     });
 
     test("avatar group overlaps", async () => {
