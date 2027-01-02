@@ -585,6 +585,18 @@ so a forced theme never flashes the other one on load.
 **`.toast`** — pill, `--text`/`--bg` inverted, `--shadow-raised` plus an inset top hairline in
 `--volt` (every save is a small win). Entrance: `toast-in` keyframe, `--dur-2`/`--ease-snap`.
 
+**`.empty`** — an icon, a short heading, one muted line and one button, centred. Only for a screen with
+nothing else on it; an empty list inside a screen still shows nothing.
+
+```html
+<div class="empty">
+  <i class="ph ph-bookmark"></i>
+  <h2>No saved places</h2>
+  <p class="muted">Places you save appear here.</p>
+  <button type="button" class="btn primary">Add a place</button>
+</div>
+```
+
 **`.banner`** — a message that stays on the page: `--r-s`, its tone at 14% behind `--text`, the icon in the
 tone. `--blue` for information by default, `.success` (`--green`), `.warning` (`--amber`), `.danger`
 (`--danger`). Use `role="status"`, or `role="alert"` for `.danger`. A toast confirms something that just
@@ -620,6 +632,17 @@ Folds that follow each other share a card and get a line between them.
     <dialog id="notes" aria-label="Notes">…</dialog>
   </div>
 </div>
+```
+
+**`.accordion`** — a native `details` with a `summary` and a caret: opens in place, no script. Items that
+share a `name` close each other. Use it for reading, such as questions and answers; for a form or anything
+long, use `.fold`.
+
+```html
+<details class="accordion" name="help">
+  <summary>Is it free?<i class="ph ph-caret-down"></i></summary>
+  <p>Yes.</p>
+</details>
 ```
 
 **`.stat-row`** — a whole line as a button: a name over a `.muted` line, the value at the end. In a list,
@@ -806,9 +829,9 @@ sentences.**
 - A tag is neutral by default. Colour only when it asks for something (amber), is a real win (volt), or
   is done (green).
 - Delete lives inside the thing it deletes, not as a second icon beside its name in a list.
-- A list with nothing in it shows nothing; no empty-state boxes.
+- A list with nothing in it shows nothing. A whole screen with nothing on it may use `.empty`.
 - No disclosure triangles. Something not always shown is a full-width row with a caret that opens a
-  sheet.
+  sheet (`.fold`). An `.accordion` is for reading only.
 
 ## Translation and RTL
 
