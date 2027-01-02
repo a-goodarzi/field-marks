@@ -28,10 +28,10 @@ jobs:
       # SHA-256 remote ("couldn't find remote ref <64-char sha>") on every push-triggered run.
       GIT_DEFAULT_HASH: sha256
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install
       - run: npm run build
       # Only the files the site actually serves — not node_modules or scripts/. package.json is for the version badge.
@@ -39,7 +39,7 @@ jobs:
           mkdir _site
           cp index.html tokens.css style.css field-marks.js package.json _site/
           cp -r vendor _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -51,4 +51,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
