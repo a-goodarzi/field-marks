@@ -562,6 +562,18 @@ happened and leaves by itself; a banner stays until it no longer applies. A clos
 </div>
 ```
 
+**`.row`** — a list line: a leading chip, `.grow` (a `strong` name over a `.muted` line), then a caret or a
+value. Use an `a` when the whole row opens something. Rows that follow each other get a `--line` between
+them; `.card.row` is a single row as its own card.
+
+```html
+<a class="row" href="/saved">
+  <span class="chip"><i class="ph ph-star"></i></span>
+  <span class="grow"><strong>Saved items</strong><span class="muted">12 total</span></span>
+  <i class="ph ph-caret-right"></i>
+</a>
+```
+
 **`.tile`** — `--surface-2`, `--r-s`, name in `--fs-xs` 800 muted, value in `--font-display` at `--fs-l`.
 Put tiles in a `.tiles` list, two across, or three with `.three`. `.warning` means close to a limit,
 `.danger` past it:
