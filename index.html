@@ -46,7 +46,7 @@
   section { margin-top: var(--s6); }
   section > h2 { margin-bottom: var(--s3); }
   section > p:not(.section-label) + *, section > .code + *, section > div + p { margin-top: var(--s3); }
-  main a:not([class]) { color: var(--brand); }
+  main p a:not([class]) { color: var(--brand); }
   .row-wrap { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
   .swatch { display: grid; gap: var(--s1); }
   .swatch i { display: block; width: 4rem; height: 4rem; border-radius: var(--r-s); border: 1px solid var(--line); }
@@ -556,6 +556,24 @@
   <span class="grow"><strong>Saved items</strong><span class="muted">12 total</span></span>
   <i class="ph ph-caret-right"></i>
 </a>
+</script>
+    </section>
+
+    <section>
+      <h2>Dropdown menu</h2>
+      <p class="lead">A button with <code>popovertarget</code> opens the <code>.menu</code> with that id. It closes on a pick, <code>Esc</code> or a click outside.</p>
+<script type="text/html" data-example="menu">
+<button type="button" class="btn" popovertarget="actions">
+  Actions <i class="ph ph-caret-down"></i>
+</button>
+<div class="menu" id="actions" popover>
+  <button type="button"><i class="ph ph-star"></i>Save</button>
+  <a href="#"><i class="ph ph-house"></i>Home</a>
+  <hr>
+  <button type="button" class="danger">
+    <i class="ph ph-trash"></i>Delete
+  </button>
+</div>
 </script>
     </section>
 
