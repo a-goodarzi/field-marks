@@ -44,7 +44,11 @@
   .anim-stage > .card, .anim-stage > .anim-shimmer { width: 100%; text-align: center; }
   .anim-tile .btn[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); }
   .links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s4) 0; }
-  section { margin-top: var(--s6); }
+  section { margin-top: var(--s6); scroll-margin-top: var(--s4); }
+  #browse[open] { display: flex; flex-direction: column; height: 85dvh; }
+  #browse-list { flex: 1; overflow-y: auto; margin-top: var(--s3); }
+  #browse-list a { display: flex; align-items: center; min-height: var(--tap); padding: 0 var(--s3); border-radius: var(--r-full); color: var(--text); font-weight: 700; text-decoration: none; }
+  #browse-list a:hover { background: var(--surface-2); }
   section > h2 { margin-bottom: var(--s3); }
   section > p:not(.section-label) + *, section > .code + *, section > div + p { margin-top: var(--s3); }
   main p a:not([class]) { color: var(--brand); }
@@ -109,13 +113,17 @@
 &lt;link rel="stylesheet" href="node_modules/field-marks/tokens.css"&gt;
 &lt;link rel="stylesheet" href="node_modules/field-marks/style.css"&gt;
 &lt;script src="node_modules/field-marks/field-marks.js" defer&gt;&lt;/script&gt;</pre>
-    <p class="muted">The script is optional. It runs dialogs, toasts, banners, toggles, sliders and segmented controls.</p>
+    <p class="muted">The script is optional. It runs dialogs, toasts, banners, menus, toggles, sliders, steppers, search fields and segmented controls.</p>
     <div class="links">
       <a class="btn" href="https://github.com/a-goodarzi/field-marks">Source on GitHub</a>
       <a class="btn" href="https://github.com/a-goodarzi/field-marks/blob/main/DESIGN.md">Read DESIGN.md</a>
     </div>
     <p class="muted">MIT licensed. Fonts and icons come from their own OFL or MIT packages
       (<a href="https://github.com/a-goodarzi/field-marks#licenses">licenses</a>).</p>
+
+    <button type="button" class="btn primary wide" data-open="browse">
+      <i class="ph ph-magnifying-glass"></i>Browse components
+    </button>
 
     <section id="settings">
       <h2>Global configuration</h2>
@@ -325,6 +333,17 @@
 <div class="chips">
   <span class="avatar">AK</span>
   <span class="avatar avatar-lg">AK</span>
+</div>
+</script>
+      <h3>Avatar group</h3>
+      <p class="muted">Overlapping avatars. <code>.more</code> counts the rest.</p>
+<script type="text/html" data-example="avatar-group">
+<div class="avatar-group" role="group"
+  aria-label="AK, JM, RS and 4 more">
+  <span class="avatar">AK</span>
+  <span class="avatar">JM</span>
+  <span class="avatar">RS</span>
+  <span class="avatar more">+4</span>
 </div>
 </script>
       <h3>Thumbnail</h3>
@@ -821,6 +840,35 @@ document.getElementById("period")
     </section>
 
     <section>
+      <h2>Search field</h2>
+      <p class="lead">A pill with a magnifier. The clear button shows once you type; the script empties the field.</p>
+<script type="text/html" data-example="search">
+<div class="search">
+  <i class="ph ph-magnifying-glass"></i>
+  <input type="search" placeholder="Search"
+    aria-label="Search">
+  <button type="button" class="icon-btn" data-clear
+    aria-label="Clear"><i class="ph ph-x"></i></button>
+</div>
+</script>
+    </section>
+
+    <section>
+      <h2>Number stepper</h2>
+      <p class="lead">A number with minus and plus. It stops at <code>min</code> and <code>max</code>.</p>
+<script type="text/html" data-example="stepper">
+<div class="stepper">
+  <button type="button" data-step="-1"
+    aria-label="Less"><i class="ph ph-minus"></i></button>
+  <input type="number" value="1" min="0" max="5"
+    inputmode="numeric" aria-label="Servings">
+  <button type="button" data-step="1"
+    aria-label="More"><i class="ph ph-plus"></i></button>
+</div>
+</script>
+    </section>
+
+    <section>
       <h2>Animation</h2>
       <p class="lead">Add one class. Press a name to play it again and see its code. The timing buttons change all of them.</p>
       <div class="stack">
@@ -980,6 +1028,21 @@ document.getElementById("period")
     </section>
   </main>
 
+  <button type="button" class="fab" id="browse-button" data-open="browse" aria-label="Browse components"><i class="ph ph-list"></i></button>
+  <dialog id="browse" aria-label="Browse components">
+    <div class="sheet-head">
+      <h2>Components</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="search">
+      <i class="ph ph-magnifying-glass"></i>
+      <input type="search" id="browse-search" placeholder="Search" aria-label="Search components" autocomplete="off">
+      <button type="button" class="icon-btn" data-clear aria-label="Clear"><i class="ph ph-x"></i></button>
+    </div>
+    <ul id="browse-list"></ul>
+    <p class="muted" id="browse-none" role="status" hidden>No component matches.</p>
+  </dialog>
+
 <script>
   // The repeated parts of the page come from these lists: add a line here to add an accent or an animation.
   var accents = [ // name, label, dot colour
@@ -1047,6 +1110,38 @@ document.getElementById("period")
   // the demo links go nowhere: don't jump to the top of the page
   window.addEventListener("click", function (event) {
     if (event.target.closest('.demo a[href="#"]')) event.preventDefault();
+  });
+
+  // Browse: every section's heading becomes a link. Typing filters by the heading and the classes inside
+  var browse = document.getElementById("browse"), search = document.getElementById("browse-search");
+  var entries = [].map.call(document.querySelectorAll("main > section"), function (section) {
+    var title = section.querySelector("h2").textContent;
+    section.id = section.id || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    var item = document.createElement("li"), link = document.createElement("a");
+    link.href = "#" + section.id;
+    link.textContent = title;
+    item.append(link);
+    document.getElementById("browse-list").append(item);
+    var words = [].map.call(section.querySelectorAll("script[data-example], h3, code"), function (e) { return e.textContent; });
+    return { item: item, link: link, title: title.toLowerCase(), words: words.join(" ").toLowerCase() };
+  });
+  search.addEventListener("input", function () {
+    var typed = search.value.trim().toLowerCase();
+    // names first; only when no name matches, look inside the sections
+    var byName = entries.some(function (e) { return e.title.includes(typed); });
+    entries.forEach(function (e) { e.item.hidden = !(byName ? e.title : e.words).includes(typed); });
+    document.getElementById("browse-none").hidden = entries.some(function (e) { return !e.item.hidden; });
+  });
+  search.addEventListener("keydown", function (event) {
+    var first = entries.find(function (e) { return !e.item.hidden; });
+    if (event.key === "Enter" && first) { event.preventDefault(); first.link.click(); }
+  });
+  browse.addEventListener("click", function (event) { if (event.target.closest("a")) browse.close(); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "/" || event.target.closest("input, textarea, select, dialog")) return;
+    event.preventDefault();
+    browse.showModal();
+    search.focus();
   });
 
   // a script shown as an example also runs here, so the preview does what the code says

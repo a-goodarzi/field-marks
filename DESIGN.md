@@ -450,6 +450,15 @@ hover, and screen readers don't rely on it, so an icon button still needs its `a
 **`.avatar`** — a `--tap` circle with white initials on `--gradient-strong`. **`.thumb`** — a `--tap`
 picture, `--r-s`, cropped to fill.
 
+**`.avatar-group`** — avatars that overlap, each ringed in the colour behind it, with `.avatar.more`
+counting the rest. Say who they are in the group's `aria-label`.
+
+```html
+<div class="avatar-group" role="group" aria-label="AK, JM and 4 more">
+  <span class="avatar">AK</span><span class="avatar">JM</span><span class="avatar more">+4</span>
+</div>
+```
+
 **`.avatar-lg`** — a larger `.avatar` (still a gradient-filled circle with white text) for the one
 place an avatar is the subject of the view.
 
@@ -488,6 +497,30 @@ adding a slider from code, call `fieldMarks.fill(slider)`. Without the script th
 
 ```html
 <label>Photo<input type="file" accept="image/*"></label>
+```
+
+**`.search`** — a pill field with a magnifier. Keep a `placeholder`: the clear button (`data-clear`) shows
+only when something is typed. `field-marks.js` empties the field, fires `input` and `change`, and keeps
+the focus there.
+
+```html
+<div class="search">
+  <i class="ph ph-magnifying-glass"></i>
+  <input type="search" placeholder="Search" aria-label="Search">
+  <button type="button" class="icon-btn" data-clear aria-label="Clear"><i class="ph ph-x"></i></button>
+</div>
+```
+
+**`.stepper`** — a number with minus and plus on one track. `data-step` on a button raises or lowers the
+number by that many `step`s, within `min` and `max`, and fires `input` and `change`. The button at a limit
+gets `aria-disabled`. Use it for small counts; for anything larger let the person type.
+
+```html
+<div class="stepper">
+  <button type="button" data-step="-1" aria-label="Less"><i class="ph ph-minus"></i></button>
+  <input type="number" value="1" min="0" max="10" inputmode="numeric" aria-label="Servings">
+  <button type="button" data-step="1" aria-label="More"><i class="ph ph-plus"></i></button>
+</div>
 ```
 
 **`label`** — `--text-2`, `--fs-s`, weight 700. **`form` / `.pair`** — unchanged grid layout.
@@ -717,6 +750,8 @@ The old names still work and will be removed in 3.0.
 | `.btn.toggle` | flips `aria-pressed` |
 | `.segmented`, or `data-choose` on any group | keeps one button pressed |
 | `popovertarget` and `.menu[popover]` | places the menu by its button and closes it on a pick |
+| `data-clear` on a button | empties the field in the same `.search` |
+| `data-step="1"` or `"-1"` on a button | raises or lowers the number in the same `.stepper` |
 | `input[type=range]` | colours the part before the thumb (`--fill`) |
 
 ```html
