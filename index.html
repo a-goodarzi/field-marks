@@ -1056,6 +1056,37 @@ document.getElementById("period")
     </section>
 
     <section>
+      <h2>Drawer</h2>
+      <p class="lead">A dialog from the side, for filters or a menu. <code>.start</code> puts it on the other side.</p>
+      <h3>From the end</h3>
+<script type="text/html" data-example="drawer">
+<button type="button" class="btn" data-open="filters">Open filters</button>
+<dialog class="drawer" id="filters" aria-label="Filters">
+  <div class="sheet-head">
+    <h2>Filters</h2>
+    <button type="button" class="icon-btn" data-close
+      aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <label class="check"><input type="checkbox">Photos</label>
+  <label class="check"><input type="checkbox">Videos</label>
+</dialog>
+</script>
+      <h3>From the start</h3>
+<script type="text/html" data-example="drawer-start">
+<button type="button" class="btn" data-open="filters-start">Open from the start</button>
+<dialog class="drawer start" id="filters-start" aria-label="Filters">
+  <div class="sheet-head">
+    <h2>Filters</h2>
+    <button type="button" class="icon-btn" data-close
+      aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <label class="check"><input type="checkbox">Photos</label>
+  <label class="check"><input type="checkbox">Videos</label>
+</dialog>
+</script>
+    </section>
+
+    <section>
       <h2>Dropdown menu</h2>
       <p class="lead">A button with <code>popovertarget</code> opens the <code>.menu</code> with that id. It closes on a pick, <code>Esc</code> or a click outside.</p>
 <script type="text/html" data-example="menu">

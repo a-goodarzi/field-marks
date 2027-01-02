@@ -394,6 +394,15 @@ dialog::backdrop { background: oklch(14% 0.02 45 / 55%); backdrop-filter: blur(4
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s4); }
 .sheet-head h2 { font-size: var(--fs-l); }
 
+/* drawer: a dialog that comes in from the side; .start for the side where reading begins */
+dialog.drawer { width: min(22rem, 85%); height: 100dvh; max-height: 100dvh; margin-block: 0; margin-inline: auto 0; overflow-y: auto; padding-top: calc(var(--s5) + env(safe-area-inset-top)); border-radius: 0; border-start-start-radius: var(--r-l); border-end-start-radius: var(--r-l); }
+dialog.drawer.start { margin-inline: 0 auto; border-radius: 0; border-start-end-radius: var(--r-l); border-end-end-radius: var(--r-l); }
+:where(dialog.drawer[open]) { animation-name: from-right; }
+:where(html[dir="rtl"] dialog.drawer[open], dialog.drawer.start[open]) { animation-name: from-left; }
+:where(html[dir="rtl"] dialog.drawer.start[open]) { animation-name: from-right; }
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes from-left { from { transform: translateX(-100%); } }
+
 /* ---- 15. Toast, spinner and messages ---- */
 .toast { position: fixed; z-index: 4; left: 50%; bottom: calc(6rem + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: var(--s2); width: max-content; max-width: calc(100% - 2rem); padding: var(--s3) var(--s5); border-radius: var(--r-full); background: var(--text); color: var(--bg); font-size: var(--fs-s); font-weight: 700; box-shadow: var(--shadow-raised), inset 0 3px 0 0 var(--volt); animation: toast-in var(--dur-2) var(--ease-snap); }
 @keyframes toast-in { from { translate: -50% 0.75rem; opacity: 0; } }
