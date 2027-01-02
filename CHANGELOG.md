@@ -7,6 +7,19 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.9.0](https://github.com/a-goodarzi/field-marks/compare/v2.8.0...v2.9.0) (2027-01-02)
+
+
+### Features
+
+* add a dropdown menu ([#67](https://github.com/a-goodarzi/field-marks/issues/67)) ([a349357](https://github.com/a-goodarzi/field-marks/commit/a349357e50cf858cfb3931b6c1dd6342ba15edc58403290671693e521f251b5a))
+* add a styled progress bar ([#64](https://github.com/a-goodarzi/field-marks/issues/64)) ([94c4261](https://github.com/a-goodarzi/field-marks/commit/94c42618b602f39b470b23594475ba029e8c1d4f81d24180a9f6b62212e6a4a0))
+* add a table component ([#62](https://github.com/a-goodarzi/field-marks/issues/62)) ([3955670](https://github.com/a-goodarzi/field-marks/commit/39556702aa523dc563be5ef51fbaafae863645230cc1b10d93952f24b7337122))
+* add breadcrumbs ([#65](https://github.com/a-goodarzi/field-marks/issues/65)) ([7f5e06d](https://github.com/a-goodarzi/field-marks/commit/7f5e06da5fb1f0802fadcdb1a040522d287e290b126b1bd67406b97c2440027f))
+* add pagination ([#66](https://github.com/a-goodarzi/field-marks/issues/66)) ([d106171](https://github.com/a-goodarzi/field-marks/commit/d106171534f1102311e627a2642c22060018d1d4364da789f858b4ce8259e291))
+* add skeleton placeholders ([#63](https://github.com/a-goodarzi/field-marks/issues/63)) ([d60dcc1](https://github.com/a-goodarzi/field-marks/commit/d60dcc1301411b037a5d82dd274c018d3875297dbeefdf707415931966a54cb0))
+* add tooltips with data-tip ([#68](https://github.com/a-goodarzi/field-marks/issues/68)) ([e4dceb5](https://github.com/a-goodarzi/field-marks/commit/e4dceb5bcce67290a6e4bd2b91b01f58e20377b79659979845bb841b6adc2eed))
+
 ## [2.8.0](https://github.com/a-goodarzi/field-marks/compare/v2.7.0...v2.8.0) (2027-01-02)
 
 
