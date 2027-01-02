@@ -489,6 +489,17 @@ long scroll. Anything that applies to every group sits above the control, outsid
 mobile), `--shadow-raised`. Entrance: `up` keyframe over `--dur-2` with `--ease-snap` (the "catch").
 Backdrop: `oklch(14% .02 45 / 55%)` + blur.
 
+**`.skeleton`** — the shape of something still loading, with the `.anim-shimmer` sweep: a text line by
+default, `.short` for a last line, `.block` for a card or picture, `.circle` for an avatar. Mark skeletons
+`aria-hidden="true"` and put `aria-busy="true"` on the container being filled.
+
+```html
+<div class="stack" aria-hidden="true">
+  <span class="skeleton"></span>
+  <span class="skeleton short"></span>
+</div>
+```
+
 **`.spinner`** — a plain rotating ring (`border-top-color: var(--brand)`, `--ease-linear`). Show it
 only while real work is running.
 

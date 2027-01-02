@@ -50,7 +50,7 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 var(--s4) calc(9rem + env(sa
 }
 .view, .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .view { animation: rise var(--dur-2) var(--ease-out); }
-:is(.view, .panel, .stack) > :empty:not(.anim-shimmer) { display: none; } /* an empty list must not leave a gap; a loading placeholder is empty on purpose */
+:is(.view, .panel, .stack) > :empty:not(.anim-shimmer, .skeleton) { display: none; } /* an empty list must not leave a gap; a loading placeholder is empty on purpose */
 .view[id] { scroll-margin-top: 12rem; } /* opening a tab by its address must not scroll the title away */
 .stack[hidden], .grid-3[hidden] { display: none; }
 .panel { display: grid; gap: var(--s4); animation: rise var(--dur-2) var(--ease-out); }
@@ -355,7 +355,12 @@ html[dir="rtl"] .anim-slide-end { animation-name: slide; }
 .anim-blink { animation: blink calc(var(--anim-duration, 1.2s) * var(--anim-scale, 1)) var(--anim-ease, ease-in-out) var(--anim-delay, 0s) var(--anim-repeat, infinite) both; }
 .anim-spin { animation: spin calc(var(--anim-duration, 0.8s) * var(--anim-scale, 1)) var(--anim-ease, var(--ease-linear)) var(--anim-delay, 0s) var(--anim-repeat, infinite) both; }
 :where(.anim-shimmer) { border-radius: var(--r-s); }
-.anim-shimmer { background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%) 0 0 / 200% 100%; animation: shimmer calc(var(--anim-duration, 1.4s) * var(--anim-scale, 1)) var(--anim-ease, var(--ease-linear)) var(--anim-delay, 0s) var(--anim-repeat, infinite) both; }
+.anim-shimmer, .skeleton { background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%) 0 0 / 200% 100%; animation: shimmer calc(var(--anim-duration, 1.4s) * var(--anim-scale, 1)) var(--anim-ease, var(--ease-linear)) var(--anim-delay, 0s) var(--anim-repeat, infinite) both; }
+/* the shape of something still loading */
+.skeleton { display: block; height: 0.8rem; border-radius: var(--r-full); }
+.skeleton.short { width: 60%; }
+.skeleton.block { height: 6rem; border-radius: var(--r-m); }
+.skeleton.circle { width: var(--tap); height: var(--tap); flex: none; border-radius: 50%; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes drop { from { transform: translateY(-1rem); opacity: 0; } }
 @keyframes slide { from { transform: translateX(-2rem); opacity: 0; } }
