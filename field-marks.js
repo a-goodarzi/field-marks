@@ -5,6 +5,7 @@
    .btn.toggle           flips aria-pressed
    .segmented            keeps one button pressed; data-choose gives any other group the same behaviour
    .menu[popover]        is placed next to the button that opened it, and closes when an item is picked
+   [role=combobox]       suggests from the listbox named by aria-controls, with arrow keys and Enter
    data-clear            empties the field in the same .search
    data-step="1"         raises (or with -1 lowers) the number in the same .stepper
    input[type=range]     gets --fill, so the part before the thumb is coloured
@@ -81,6 +82,73 @@
     changed(input);
     input.focus();
   }
+
+  // autocomplete: the field stays focused, the arrow keys move a highlight through the list
+  var picking = false, made = 0;
+  function listOf(input) {
+    return input.matches && input.matches('[role="combobox"]') && document.getElementById(input.getAttribute("aria-controls"));
+  }
+  function shown(list) { return [].filter.call(list.querySelectorAll('[role="option"]'), function (o) { return !o.hidden; }); }
+  function highlight(input, list, option) {
+    list.querySelectorAll('[role="option"]').forEach(function (o) { o.setAttribute("aria-selected", o === option); });
+    if (!option) return input.removeAttribute("aria-activedescendant");
+    option.id = option.id || list.id + "-option-" + (++made);
+    input.setAttribute("aria-activedescendant", option.id);
+    option.scrollIntoView({ block: "nearest" });
+  }
+  function expand(input, list, open) {
+    list.hidden = !open;
+    input.setAttribute("aria-expanded", open);
+    if (!open) highlight(input, list, null);
+  }
+  function suggest(input, everything) {
+    var list = listOf(input), typed = everything ? "" : input.value.trim().toLowerCase();
+    list.querySelectorAll('[role="option"]').forEach(function (o) { o.hidden = o.textContent.trim().toLowerCase().indexOf(typed) < 0; });
+    highlight(input, list, null);
+    expand(input, list, shown(list).length > 0);
+  }
+  function pick(input, option) {
+    input.value = option.textContent.trim();
+    picking = true; // the input event below must not open the list again
+    changed(input);
+    picking = false;
+    expand(input, listOf(input), false);
+  }
+  document.addEventListener("input", function (event) {
+    if (!picking && listOf(event.target) && event.target === document.activeElement) suggest(event.target);
+  });
+  document.addEventListener("keydown", function (event) {
+    var input = event.target, list = listOf(input);
+    if (!list) return;
+    var options = shown(list), at = options.findIndex(function (o) { return o.id && o.id === input.getAttribute("aria-activedescendant"); });
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (list.hidden) { suggest(input, true); options = shown(list); at = -1; }
+      var next = event.key === "ArrowDown" ? (at + 1) % options.length : (at <= 0 ? options.length : at) - 1;
+      highlight(input, list, options[next]);
+    } else if (event.key === "Enter" && !list.hidden && at >= 0) {
+      event.preventDefault();
+      pick(input, options[at]);
+    } else if (event.key === "Escape" && !list.hidden) {
+      event.preventDefault(); // close the list only, not the dialog around it
+      expand(input, list, false);
+    } else if (event.key === "Tab") expand(input, list, false);
+  });
+  // keep the focus in the field while a suggestion is pressed
+  document.addEventListener("pointerdown", function (event) {
+    if (event.target.closest && event.target.closest('[role="listbox"].options')) event.preventDefault();
+  });
+  document.addEventListener("click", function (event) {
+    var option = event.target.closest && event.target.closest('.options [role="option"]');
+    if (option) {
+      var id = option.closest('[role="listbox"]').id;
+      var input = document.querySelector('[role="combobox"][aria-controls="' + id + '"]');
+      if (input) pick(input, option);
+    } else if (listOf(event.target)) suggest(event.target, true);
+  });
+  document.addEventListener("focusout", function (event) {
+    if (listOf(event.target)) expand(event.target, listOf(event.target), false);
+  });
 
   document.addEventListener("input", function (event) {
     if (event.target.type === "range") fill(event.target);

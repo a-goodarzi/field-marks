@@ -878,6 +878,26 @@ document.getElementById("period")
     </section>
 
     <section>
+      <h2>Autocomplete</h2>
+      <p class="lead">Type to narrow the list, or use the arrow keys and <code>Enter</code>. Needs the script.</p>
+<script type="text/html" data-example="autocomplete">
+<label for="fruit">Fruit</label>
+<div class="combo">
+  <input id="fruit" type="text" role="combobox"
+    aria-controls="fruit-list" aria-expanded="false"
+    aria-autocomplete="list" autocomplete="off">
+  <ul class="options" id="fruit-list" role="listbox" hidden>
+    <li role="option">Apple</li>
+    <li role="option">Apricot</li>
+    <li role="option">Banana</li>
+    <li role="option">Cherry</li>
+    <li role="option">Mango</li>
+  </ul>
+</div>
+</script>
+    </section>
+
+    <section>
       <h2>Animation</h2>
       <p class="lead">Add one class. Press a name to play it again and see its code. The timing buttons change all of them.</p>
       <div class="stack">

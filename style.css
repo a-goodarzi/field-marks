@@ -343,6 +343,12 @@ input[list]::-webkit-calendar-picker-indicator { display: none !important; }
 .menu > .danger { color: var(--danger); }
 .menu > hr { width: 100%; margin: var(--s1) 0; border: 0; border-top: 1px solid var(--line); }
 
+/* autocomplete: a field with its suggestions under it. field-marks.js filters and picks */
+.combo { position: relative; }
+.options { position: absolute; z-index: 6; top: calc(100% + var(--s1)); inset-inline: 0; max-height: 14.5rem; overflow-y: auto; margin: 0; padding: var(--s1); border: 1px solid var(--line); border-radius: min(var(--r-full) + var(--s1), var(--r-full) * 2, 1.625rem); background: var(--surface); box-shadow: var(--shadow-raised); }
+.options [role="option"] { display: flex; align-items: center; min-height: var(--tap); padding: 0 var(--s4); border-radius: var(--r-full); color: var(--text); font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
+.options [role="option"]:is(:hover, [aria-selected="true"]) { background: var(--surface-2); }
+
 /* search: a pill field with a magnifier, and a clear button that shows once something is typed */
 .search { position: relative; display: flex; align-items: center; }
 .search > i { position: absolute; inset-inline-start: var(--s4); color: var(--text-2); font-size: 1.25rem; pointer-events: none; }
