@@ -92,6 +92,27 @@ for (const width of [360, 1280]) {
       assert.ok(await clear.isHidden());
     });
 
+    test("autocomplete filters and picks", async () => {
+      const input = $("#fruit"), list = $("#fruit-list");
+      await input.click();
+      assert.equal(await list.locator("li:visible").count(), 5);
+      await input.fill("ap");
+      assert.deepEqual(await list.locator("li:visible").allTextContents(), ["Apple", "Apricot"]);
+      await input.press("ArrowDown");
+      await input.press("ArrowDown");
+      await input.press("Enter");
+      assert.equal(await input.inputValue(), "Apricot");
+      assert.ok(await list.isHidden());
+      await input.fill("an");
+      await list.locator("li", { hasText: "Mango" }).click();
+      assert.equal(await input.inputValue(), "Mango");
+      await input.fill("zz");
+      assert.ok(await list.isHidden());
+      await input.fill("ch");
+      await input.press("Escape");
+      assert.ok(await list.isHidden());
+    });
+
     test("number stepper", async () => {
       const input = demo(".stepper input"), less = demo('[data-step="-1"]'), more = demo('[data-step="1"]');
       await input.evaluate((e) => { window.changes = 0; e.addEventListener("change", () => window.changes++); });

@@ -511,6 +511,23 @@ the focus there.
 </div>
 ```
 
+**`.combo`** — autocomplete: an `input[role="combobox"]` and a `ul.options[role="listbox"]` it names with
+`aria-controls`. `field-marks.js` shows the options containing what was typed, moves through them with the
+arrow keys, picks with `Enter` or a press, closes on `Escape`, and fires `input` and `change`. The typed
+text stays allowed. It filters the options already in the list; to load them from a server, replace the
+list's items as the person types.
+
+```html
+<label for="fruit">Fruit</label>
+<div class="combo">
+  <input id="fruit" type="text" role="combobox" aria-controls="fruit-list" aria-expanded="false" aria-autocomplete="list" autocomplete="off">
+  <ul class="options" id="fruit-list" role="listbox" hidden>
+    <li role="option">Apple</li>
+    <li role="option">Banana</li>
+  </ul>
+</div>
+```
+
 **`.stepper`** — a number with minus and plus on one track. `data-step` on a button raises or lowers the
 number by that many `step`s, within `min` and `max`, and fires `input` and `change`. The button at a limit
 gets `aria-disabled`. Use it for small counts; for anything larger let the person type.
