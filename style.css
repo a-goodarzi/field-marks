@@ -391,7 +391,7 @@ input[list]::-webkit-calendar-picker-indicator { display: none !important; }
 /* avatar group: overlapping circles, each ringed in the colour behind it */
 .avatar-group { display: flex; align-items: center; isolation: isolate; }
 .avatar-group > .avatar { box-shadow: 0 0 0 2px var(--ring, var(--bg)); }
-.avatar-group > .avatar + .avatar { margin-inline-start: calc(var(--s3) * -1); }
+.avatar-group > .avatar + .avatar { margin-inline-start: calc(var(--s2) * -1); }
 .avatar-group > .avatar.more { background: var(--surface-2); color: var(--text); font-size: var(--fs-s); }
 .card .avatar-group { --ring: var(--surface); }
 
