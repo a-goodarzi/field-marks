@@ -7,6 +7,13 @@ writing any UI — a token's value, a component's markup, or a stated rule may h
 Versions are tagged on GitHub (`vX.Y.Z`) and published as [GitHub Releases](https://github.com/a-goodarzi/field-marks/releases).
 See README.md → Versioning for how to pin one.
 
+## [2.11.1](https://github.com/a-goodarzi/field-marks/compare/v2.11.0...v2.11.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* keep initials readable in the avatar group ([#88](https://github.com/a-goodarzi/field-marks/issues/88)) ([811d27d](https://github.com/a-goodarzi/field-marks/commit/811d27d51db3f0605e5f34eac5cd1256430c2d3c634837b6af8ca79c83c0824f))
+
 ## [2.11.0](https://github.com/a-goodarzi/field-marks/compare/v2.10.0...v2.11.0) (2027-01-02)
 
 
