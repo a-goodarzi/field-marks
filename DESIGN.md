@@ -564,6 +564,19 @@ opens the choices in a sheet:
 </span>
 ```
 
+**`.table`** — a wrapper around a `table`: `--surface-2`, `--r-s`, `--line` between rows, headers in
+`--fs-xs` muted. The wrapper scrolls sideways, not the page; give it `tabindex="0"`, `role="region"` and a
+label so a keyboard can scroll it. `.num` on a `th` or `td` aligns it to the end.
+
+```html
+<div class="table" tabindex="0" role="region" aria-label="Storage">
+  <table>
+    <thead><tr><th>Folder</th><th class="num">Size</th></tr></thead>
+    <tbody><tr><td>Photos</td><td class="num">12 GB</td></tr></tbody>
+  </table>
+</div>
+```
+
 **`.md`** — spacing and type for running prose, such as rendered Markdown.
 
 ### Renamed classes

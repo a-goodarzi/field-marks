@@ -413,11 +413,13 @@ html[dir="rtl"] .anim-slide-end { animation-name: slide; }
 .md ol > li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: 0; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: var(--r-full); background: var(--brand-soft); color: var(--brand); font-size: var(--fs-xs); font-weight: 800; }
 html[lang="fa"] .md ol > li::before { content: counter(step, persian); }
 .md blockquote { margin-inline: 0; padding: var(--s3); border-radius: var(--r-s); background: color-mix(in srgb, var(--amber) 18%, transparent); }
-.md .table { overflow-x: auto; border-radius: var(--r-s); background: var(--surface-2); }
-.md table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
-.md :is(th, td) { padding: var(--s2) var(--s3); text-align: start; vertical-align: top; }
-.md th { color: var(--text-2); font-size: var(--fs-xs); font-weight: 800; }
-.md td { border-top: 1px solid var(--line); }
+/* a table scrolls inside its own box, so the page never scrolls sideways; the same rules inside .md */
+.table { overflow-x: auto; border-radius: var(--r-s); background: var(--surface-2); }
+:is(.table, .md) table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+:is(.table, .md) :is(th, td) { padding: var(--s2) var(--s3); text-align: start; vertical-align: top; }
+:is(.table, .md) th { color: var(--text-2); font-size: var(--fs-xs); font-weight: 800; }
+:is(.table, .md) td { border-top: 1px solid var(--line); }
+:is(.table, .md) :is(th, td).num { text-align: end; }
 .md code { padding: 0 var(--s1); border-radius: var(--s1); background: var(--surface-2); }
 
 /* ---- 18. Right to left ---- */
