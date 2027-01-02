@@ -3,6 +3,9 @@
 [![npm](https://img.shields.io/npm/v/field-marks)](https://www.npmjs.com/package/field-marks)
 [![jsDelivr hits](https://img.shields.io/jsdelivr/npm/hm/field-marks)](https://www.jsdelivr.com/package/npm/field-marks)
 [![release](https://github.com/a-goodarzi/field-marks/actions/workflows/release.yml/badge.svg)](https://github.com/a-goodarzi/field-marks/actions/workflows/release.yml)
+[![tests](https://github.com/a-goodarzi/field-marks/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/a-goodarzi/field-marks/actions/workflows/test.yml)
+[![style.css gzip](https://img.badgesize.io/https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css?compression=gzip&label=style.css%20gzip)](https://cdn.jsdelivr.net/npm/field-marks@2/style.min.css)
+[![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 [![license](https://img.shields.io/npm/l/field-marks)](LICENSE)
 
 A CSS design system with no framework and only optional JavaScript. Every colour, size, radius and motion
